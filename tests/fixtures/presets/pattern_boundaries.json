@@ -1,0 +1,87 @@
+{
+  "acid": {
+    "rubber": "C3! C3 - G3~ C4! _ Bb3 G3 C3! - Eb3 F3~ G3! _ Eb3 -",
+    "chrome": "D3! A3~ C4 D3 F3! - E3 F3 D3! _ A2 C3 D3! F3~ E3 -",
+    "neon": "Bb2! F3 Bb3~ C4 Bb3! - Ab3 F3 Bb2! _ Db3 Eb3 F3! Ab3~ F3 -",
+    "glass": "G3! Bb3 D4 _ C4! Bb3 A3 G3 F3! _ D3 F3 G3! A3~ Bb3 -",
+    "last_train": "E3! G3 B3~ D4 C4! B3 A3 - G3! E3 D3 B2 E3! _ - -",
+    "violet": "C3! Eb3 G3 Bb3 C4! _ Bb3 G3 F3! Eb3 D3 C3 Bb2! G2 Bb2 -",
+    "signal": "F3! Ab3 C4 Eb4 C4! Ab3 G3 - F3! C3 Eb3 F3 Ab3! G3~ F3 _",
+    "velvet": "A2! C3 E3 G3 A3! _ E3 C3 D3! F3 A3 G3 E3! C3~ B2 -",
+    "spiral": "C3! D3 Eb3 G3 Bb3! G3 Eb3 D3 C3! G2 Bb2 C3 Eb3! F3~ G3 -",
+    "horizon": "A2! E3 A3 _ G3! E3 C3 - F3! A3 C4 A3 G3! E3~ C3 -",
+    "echo_steps": "D3! _ A3 _ F3! _ E3 - D3! _ C3 _ A2! C3~ D3 -",
+    "homeward": "C3! G3 Eb3 C3 Bb2! F3 D3 Bb2 Ab2! Eb3 C3 Ab2 G2! Bb2~ C3 _"
+  },
+  "linear": {
+    "floor_ceiling": "C1! C6. C1 C6! _ - C2. C5!",
+    "ghost_ladder": "C3. D3. E3. F3 G3 A3 B3 C4! D4! E4! F4! G4!",
+    "rest_gaps": "G2! - - - A2. - - - B2! - - - C3. - - -",
+    "stairs": "C3 D3 E3 F3 G3 A3 B3 C4"
+  },
+  "banks": [
+    {
+      "bank": 15,
+      "acid": [
+        {"slot": 1, "name": "Rubber Long", "motif": "rubber", "transpose": 2, "repeat": 2},
+        {"slot": 2, "name": "Chrome Waltz", "motif": "chrome", "transpose": 3, "meter": "three_four", "grid": "triplet"},
+        {"slot": 64, "name": "Neon Long", "motif": "neon", "transpose": -2, "repeat": 3},
+        {"slot": 128, "name": "Glass Long", "motif": "glass", "transpose": -5, "repeat": 4}
+      ],
+      "linear": [
+        {"slot": 1, "name": "Floor Ceiling", "phrase": "floor_ceiling"},
+        {"slot": 2, "name": "Ghost Ladder", "phrase": "ghost_ladder", "transpose": 2},
+        {"slot": 64, "name": "Gaps Long", "phrase": "rest_gaps", "repeat": 4},
+        {"slot": 128, "name": "Stairs Long", "phrase": "stairs", "repeat": 4, "transpose": -12}
+      ],
+      "rhythms": [
+        {"slot": 1, "name": "Group End Five", "steps": 15, "pulses": 5, "rotation": 1},
+        {"slot": 2, "name": "Group End Seven", "steps": 15, "pulses": 7, "rotation": 4},
+        {"slot": 64, "name": "Fifteen Sparse", "steps": 15, "pulses": 2, "rotation": 14},
+        {"slot": 128, "name": "Fifteen Dense", "steps": 15, "pulses": 14, "rotation": 7}
+      ]
+    },
+    {
+      "bank": 16,
+      "acid": [
+        {"slot": 1, "name": "Violet Long", "motif": "violet", "transpose": 2, "repeat": 4},
+        {"slot": 2, "name": "Signal Waltz", "motif": "signal", "transpose": -2, "meter": "three_four"},
+        {"slot": 64, "name": "Velvet Long", "motif": "velvet", "transpose": 5, "repeat": 2},
+        {"slot": 128, "name": "Horizon Long", "motif": "horizon", "transpose": 2, "repeat": 3}
+      ],
+      "linear": [
+        {"slot": 1, "name": "Ghost Long", "phrase": "ghost_ladder", "repeat": 4, "transpose": -2},
+        {"slot": 2, "name": "Stairs Low", "phrase": "stairs", "transpose": -12},
+        {"slot": 64, "name": "Gaps Low", "phrase": "rest_gaps", "transpose": -5},
+        {"slot": 128, "name": "Stairs Up", "phrase": "stairs", "transpose": 12}
+      ],
+      "rhythms": [
+        {"slot": 1, "name": "Group Start Six", "steps": 16, "pulses": 6, "rotation": 1},
+        {"slot": 2, "name": "Group Start Ten", "steps": 16, "pulses": 10, "rotation": 4},
+        {"slot": 64, "name": "Sixteen Sparse", "steps": 16, "pulses": 2, "rotation": 15},
+        {"slot": 128, "name": "Sixteen Dense", "steps": 16, "pulses": 15, "rotation": 7}
+      ]
+    },
+    {
+      "bank": 127,
+      "acid": [
+        {"slot": 1, "name": "Homeward Long", "motif": "homeward", "transpose": 7, "repeat": 4},
+        {"slot": 2, "name": "Echo Long", "motif": "echo_steps", "transpose": 7, "repeat": 2},
+        {"slot": 64, "name": "Spiral Triplet", "motif": "spiral", "transpose": 5, "grid": "triplet"},
+        {"slot": 128, "name": "Last Light", "motif": "last_train", "transpose": 5}
+      ],
+      "linear": [
+        {"slot": 1, "name": "Gaps Up", "phrase": "rest_gaps", "transpose": 12, "repeat": 2},
+        {"slot": 2, "name": "Stairs Twice", "phrase": "stairs", "repeat": 2},
+        {"slot": 64, "name": "Ghost High", "phrase": "ghost_ladder", "transpose": 12},
+        {"slot": 128, "name": "Floor Last", "phrase": "floor_ceiling"}
+      ],
+      "rhythms": [
+        {"slot": 1, "name": "Far Seven", "steps": 31, "pulses": 7, "rotation": 30},
+        {"slot": 2, "name": "Far Eleven", "steps": 32, "pulses": 11, "rotation": 31},
+        {"slot": 64, "name": "Far TwentyNine", "steps": 64, "pulses": 29, "rotation": 63},
+        {"slot": 128, "name": "Final Pulse", "steps": 1, "pulses": 1, "rotation": 0}
+      ]
+    }
+  ]
+}

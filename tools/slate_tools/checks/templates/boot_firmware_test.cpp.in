@@ -1,0 +1,154 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "maintenance_install.h"
+#include "application_flash.h"
+#include "fat32_test_device.h"
+#include "memory_layout.h"
+
+namespace {
+using namespace slate;
+using namespace slate::fat32_test;
+constexpr auto first_sector = SLATE_LAYOUT_FLASH_APPLICATION_FIRST_SECTOR_INDEX;
+constexpr auto sector_count = SLATE_LAYOUT_FLASH_APPLICATION_SECTOR_COUNT;
+constexpr auto commit_offset = SLATE_APPLICATION_COMMIT_OFFSET_BYTES;
+constexpr auto head_cluster = 6000u, stride = 3u, last_entry = slate_entries - 4u;
+constexpr auto first_slot = 2u, last_slot = 32u;
+constexpr auto occupied = (uint32_t{1} << (first_slot - 1)) | (uint32_t{1} << (last_slot - 1));
+constexpr auto first_erase_size = SLATE_LAYOUT_APPLICATION_METADATA_SECTOR_SIZE_BYTES;
+constexpr auto large_erase_size = SLATE_LAYOUT_FLASH_SECTOR_GROUP_2_SECTOR_SIZE_BYTES;
+
+struct Machine {
+    uint8_t flash[SLATE_LAYOUT_FLASH_APPLICATION_SIZE_BYTES];
+    uint32_t erases, written, syncs;
+    bool corrupt, detach, committed;
+} machine;
+
+bool current(void*) { return !(machine.detach && machine.written); }
+bool flash_read(void*, uint32_t offset, uint8_t* bytes, uint32_t count) {
+    assert(offset <= sizeof(machine.flash) && count <= sizeof(machine.flash) - offset);
+    std::memcpy(bytes, machine.flash + offset, count);
+    return true;
+}
+bool sector(void* context, uint32_t lba, uint8_t* bytes) {
+    const auto& key = *static_cast<const Device*>(context);
+    assert(lba <= key.media.last_lba);
+    const auto block = key.blocks.find(lba);
+    if (block == key.blocks.end()) std::memset(bytes, 0, msc_sector_bytes);
+    else std::memcpy(bytes, block->second.data(), msc_sector_bytes);
+    return true;
+}
+uint8_t* add_file(Device& key, unsigned index, const char* name, const Bytes& bytes) {
+    auto* p = key.entry(slate_dir, index);
+    std::memset(p, 0, fat::entry_bytes);
+    std::memcpy(p, name, 11);
+    fat::set_first_cluster(p, head_cluster);
+    dword(p + 28, static_cast<uint32_t>(bytes.size()));
+    uint32_t cluster = head_cluster;
+    for (size_t offset = 0; offset < bytes.size(); offset += msc_sector_bytes) {
+        auto& block = key.blocks[key.sector(cluster)];
+        std::copy_n(bytes.data() + offset, std::min<size_t>(msc_sector_bytes, bytes.size() - offset), block.begin());
+        key.link(cluster, offset + msc_sector_bytes < bytes.size() ? cluster + stride : end);
+        cluster += stride;
+    }
+    return p;
+}
+}
+extern "C" void slate_flash_init() {}
+extern "C" bool slate_application_flash_erase(uint32_t sector) {
+    assert(sector == first_sector + machine.erases && machine.erases < sector_count);
+    assert(!machine.written && !machine.committed);
+    const auto start = !machine.erases ? 0 : first_erase_size + (machine.erases - 1) * large_erase_size;
+    const auto size = !machine.erases ? first_erase_size : large_erase_size;
+    std::memset(machine.flash + start, 0xff, size);
+    ++machine.erases;
+    return true;
+}
+extern "C" bool slate_application_flash_program(uint32_t offset, const uint8_t* bytes, uint32_t count) {
+    assert(machine.erases == sector_count && offset == machine.written && !machine.committed);
+    for (uint32_t i = 0; i < count; ++i) {
+        if (offset + i < commit_offset || offset + i >= commit_offset + sizeof(uint32_t))
+            machine.flash[offset + i] = bytes[i];
+    }
+    machine.written += count;
+    return true;
+}
+extern "C" void slate_flash_sync() {
+    ++machine.syncs;
+    if (machine.corrupt && machine.written) machine.flash[machine.written - 1] ^= 1;
+}
+extern "C" bool slate_application_flash_commit() {
+    assert(!machine.committed && machine.syncs == 2 && le32(machine.flash + commit_offset) == UINT32_MAX);
+    dword(machine.flash + commit_offset, SLATE_APPLICATION_COMMIT_VALUE);
+    machine.committed = true;
+    return true;
+}
+int main(int argc, char** argv) {
+    using namespace slate;
+    assert(argc == 2);
+    std::ifstream in(argv[1], std::ios::binary);
+    const Bytes package((std::istreambuf_iterator<char>(in)), {});
+    assert(package.size() > msc_sector_bytes);
+    Device key(1);
+    auto* entry = add_file(key, last_entry, "FW000002BIN", package);
+    auto* high = key.entry(slate_dir, 0);
+    std::memcpy(high, "FW000032BIN", 11);
+    auto* directory = key.entry(slate_dir, 1);
+    std::memcpy(directory, "FW000001BIN", 11);
+    directory[11] = 0x10;
+    auto* lfn = key.entry(slate_dir, 2);
+    std::memcpy(lfn, "FW000003BIN", 11);
+    lfn[11] = 0x0f;
+
+    MaintenanceFiles files{};
+    auto browse = [&] { return files.mount({&key, sector, current}, key.media.last_lba) && files.browse(); };
+    assert(browse() && files.occupied() == occupied);
+    assert(!files.open(1) && !files.open(3) && !files.open(33));
+    char name[MaintenanceFiles::name_bytes + 1];
+    MaintenanceFiles::display_name(first_slot, name);
+    assert(std::strcmp(name, "FW000002.BIN") == 0);
+    MaintenanceFiles::display_name(last_slot, name);
+    assert(std::strcmp(name, "FW000032.BIN") == 0);
+    std::memcpy(high, "FW000002BIN", 11);
+    assert(!browse() && files.occupied() == 0);
+    std::memcpy(high, "FW000032BIN", 11);
+    const uint32_t directory_tail = dir_cluster(slate_dir, slate_entries / 16 - 1);
+    key.link(directory_tail, directory_tail + 1);
+    assert(!browse());
+    key.link(directory_tail, end);
+
+    ImageWorkspace workspace;
+    const ImageReader flash{nullptr, flash_read};
+    auto install = [&] {
+        assert(browse() && files.open(first_slot));
+        return install_firmware(files, flash, workspace);
+    };
+    auto& vector_sector = key.blocks[key.sector(head_cluster)];
+    vector_sector[0] ^= 1;
+    assert(!install() && !machine.erases);
+    vector_sector[0] ^= 1;
+    // Include an extra word in the directory size with the same cluster count.
+    dword(entry + 28, static_cast<uint32_t>(package.size() + sizeof(uint32_t)));
+    assert(!install() && !machine.erases);
+    dword(entry + 28, static_cast<uint32_t>(package.size()));
+    const uint32_t tail = head_cluster + static_cast<uint32_t>((package.size() - 1) / msc_sector_bytes) * stride;
+    key.link(tail, head_cluster);
+    assert(!install() && !machine.erases);
+    key.link(tail, end, 1);
+    assert(!install() && !machine.erases);
+    key.link(tail, end);
+
+    machine.detach = true;
+    assert(!install() && machine.erases == sector_count && !machine.committed);
+    assert(admit_image(flash, workspace).reason == ImageReason::commit);
+    machine = {};
+    machine.corrupt = true;
+    assert(!install() && machine.written == package.size() && !machine.committed);
+    assert(admit_image(flash, workspace).reason == ImageReason::commit);
+    machine = {};
+    assert(install() && machine.committed && machine.written == package.size());
+    assert(std::memcmp(machine.flash, package.data(), package.size()) == 0);
+    assert(admit_image(flash, workspace).reason == ImageReason::valid);
+    assert(key.writes == 0);
+    puts("PASS read-only firmware selection, fragmented package admission, pre-erase rejection and commit-last readback");
+}

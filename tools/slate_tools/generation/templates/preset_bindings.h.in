@@ -1,0 +1,19 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#ifndef SLATE_GENERATED_PRESET_BINDINGS_H
+#define SLATE_GENERATED_PRESET_BINDINGS_H
+
+#include "engine_metadata.h"
+#include "parameters.h"
+
+namespace slate::preset {
+@SCALAR_CODEC@
+struct Field {
+    uint16_t identity, parameter, index;
+    ScalarCodec codec;
+};
+
+@BINDINGS@
+}
+#endif

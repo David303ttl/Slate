@@ -1,0 +1,39 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "reset_contract.h"
+#include <assert.h>
+struct Capture { slate_reset_record record; unsigned count; unsigned barrier; unsigned reset; };
+void write(void* p,uint32_t i,uint32_t value) {
+ auto& c=*static_cast<Capture*>(p);
+ const unsigned expected[]={0,1,2,3,0};assert(c.count<5 && i==expected[c.count]);
+ c.record.words[i]=value;++c.count;
+ if(c.count<5) assert(slate_reset_classify(SLATE_RESET_CAUSE_SOFTWARE,&c.record)==0);
+}
+void barrier(void* p) {auto& c=*static_cast<Capture*>(p);assert(c.count==5);++c.barrier;}
+void reset(void* p) {auto& c=*static_cast<Capture*>(p);assert(c.barrier==1);++c.reset;}
+int main() {
+ for(uint32_t command=1;command<=2;++command) {
+  Capture c={};slate_reset_writer writer={&c,write,barrier,reset};assert(slate_reset_publish(command,&writer));
+  assert(c.reset==1);
+  for(uint32_t causes=0;causes<128;++causes) {
+   const bool accepted=(causes==SLATE_RESET_CAUSE_SOFTWARE || causes==(SLATE_RESET_CAUSE_SOFTWARE|SLATE_RESET_CAUSE_PIN));
+   assert(slate_reset_classify(causes,&c.record)==(accepted?command:0));
+  }
+  for(unsigned i=0;i<4;++i) {
+   auto broken=c.record;broken.words[i]^=1;assert(slate_reset_classify(1,&broken)==0);
+   broken=c.record;broken.words[i]=0;assert(slate_reset_classify(1,&broken)==0);
+  }
+  auto unknown=c.record;
+  unknown.words[SLATE_RESET_WORD_COMMAND]=3;
+  unknown.words[SLATE_RESET_WORD_COMMAND_COMPLEMENT]=~UINT32_C(3);
+  assert(slate_reset_classify(SLATE_RESET_CAUSE_SOFTWARE,&unknown)==SLATE_RESET_NONE);
+  c.count=0;c.barrier=0;c.reset=0;
+  assert(slate_reset_publish(command==1?2:1,&writer));
+  assert(c.reset==1);
+  c.count=0;c.barrier=0;c.reset=0;
+  assert(!slate_reset_publish(3,&writer));assert(c.count==0);
+  c.record={};assert(slate_reset_classify(1,&c.record)==0);
+ }
+ assert(slate_reset_classify(1,nullptr)==0);assert(!slate_reset_publish(1,nullptr));
+}

@@ -1,0 +1,250 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#ifndef SLATE_GENERATED_PARAMETERS_H
+#define SLATE_GENERATED_PARAMETERS_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+@IDENTITIES@
+typedef enum { @TYPE_SYMBOLS@ } slate_parameter_type;
+typedef enum { @LAW_SYMBOLS@ } slate_parameter_law;
+typedef enum { @MORPH_SYMBOLS@ } slate_parameter_morph_kind;
+typedef enum { @UPDATE_SYMBOLS@ } slate_parameter_update;
+typedef enum { @DISPLAY_SYMBOLS@ } slate_parameter_display_projection;
+typedef enum { @PANEL_SYMBOLS@ } slate_parameter_panel_format;
+typedef enum { @SECTION_SYMBOLS@ } slate_parameter_section;
+typedef enum { @ACTION_SYMBOLS@ } slate_parameter_action;
+typedef enum { SLATE_PARAMETER_OPERATION_VALUE, SLATE_PARAMETER_OPERATION_ENGINE_SELECTION }
+    slate_parameter_operation;
+typedef enum { SLATE_PARAMETER_MIDI_SCOPE_TIMBRE, SLATE_PARAMETER_MIDI_SCOPE_PERFORMANCE,
+               SLATE_PARAMETER_MIDI_SCOPE_GLOBAL, SLATE_PARAMETER_MIDI_SCOPE_SYSTEM } slate_parameter_midi_scope;
+typedef enum { @ENVELOPE_ROLE_SYMBOLS@ } slate_envelope_role;
+typedef enum { @GRAPH_SYMBOLS@ } slate_parameter_graph;
+typedef enum { SLATE_MODULATION_SOURCE_DOMAIN_UNIPOLAR, SLATE_MODULATION_SOURCE_DOMAIN_BIPOLAR }
+    slate_modulation_source_domain;
+typedef enum { SLATE_MODULATION_DESTINATION_NONE, SLATE_MODULATION_DESTINATION_ADDITIVE,
+               SLATE_MODULATION_DESTINATION_WAVETABLE_SCAN } slate_modulation_destination_kind;
+typedef struct { slate_modulation_source_domain domain; uint8_t engine_mask; } slate_modulation_source_metadata;
+/* Randomizer policy: the FULL range in native units, SLATE_RANDOMIZE_GROUP_* bits (zero: never written) and
+ * whether the level counts toward SLATE_RANDOMIZE_AUDIBLE_FLOOR. */
+typedef struct { float minimum, maximum; uint8_t groups; bool audible; } slate_parameter_randomize;
+typedef union { float continuous; int32_t discrete; } slate_parameter_value;
+typedef struct { const char *name, *label, *compact_label; uint8_t nrpn_code, name_size; } slate_parameter_choice;
+typedef struct { uint16_t address, span; uint32_t parameter_index; uint8_t engine_mask; }
+    slate_parameter_nrpn_route;
+/* Bank kinds are the codes of the wavetable bank header; bit kind - 1 of kind_mask admits a kind. */
+typedef struct { uint16_t parameter_index, bank_parameter; uint8_t required_kind; }
+    slate_parameter_bank_condition;
+typedef struct { uint16_t parameter_index; uint8_t kind_mask; } slate_parameter_bank_selector;
+typedef struct { uint8_t high_cc, low_cc, engine_mask; uint16_t parameter_index; }
+    slate_parameter_cc_pair;
+typedef enum { SLATE_PARAMETER_GESTURE_TURN, SLATE_PARAMETER_GESTURE_ALTERNATE,
+               SLATE_PARAMETER_GESTURE_THIRD, SLATE_PARAMETER_GESTURE_PUSH } slate_parameter_gesture;
+typedef struct {
+    uint16_t parameter_index, page_index;
+    int16_t provider_choice;
+    uint8_t slot, engine_mask;
+    bool read_only;
+    uint8_t lcd_end_column; /* Exclusive end of the LCD field. */
+    uint8_t gesture;
+    uint8_t member; /* One-based family member on a member-cursor page, otherwise 0. */
+} slate_parameter_ui;
+typedef struct {
+    const char *name, *label, *owner, *state_label;
+    uint8_t section, order, engine_mask;
+    slate_parameter_action action;
+    uint16_t alternate_selector; /* Two- or three-choice field selecting alternate bindings, or SLATE_PARAMETER_COUNT. */
+    uint8_t family;              /* Member-cursor family, or SLATE_PARAMETER_FAMILY_COUNT. */
+    uint8_t family_members;      /* Member count shown through '#' in the label, or 0. */
+    uint8_t graph_view;          /* Contour drawn by the page's graph view, or SLATE_PARAMETER_GRAPH_COUNT. */
+} slate_parameter_page;
+typedef struct { float native; float physical; } slate_parameter_point;
+typedef struct {
+    float value;
+    uint8_t decimals;
+    bool show_positive_sign;
+    const char *unit_suffix;
+} slate_parameter_display_format;
+static inline uint32_t slate_parameter_display_scale(uint8_t decimals) {
+    uint32_t scale = 1;
+    for (uint8_t place = 0; place < decimals; ++place) scale *= SLATE_PARAMETER_DISPLAY_RADIX;
+    return scale;
+}
+typedef enum {
+    SLATE_MODULATION_CAPTURE_NONE = 0,
+    SLATE_MODULATION_CAPTURE_ENTRY = 1,
+    SLATE_MODULATION_CAPTURE_HIT = 2,
+    SLATE_MODULATION_CAPTURE_DECAY = 3
+} slate_modulation_capture_kind;
+typedef enum {
+    SLATE_PARAMETER_CONDITION_ENUM_MASK = 0,
+    SLATE_PARAMETER_CONDITION_CONTINUOUS_EQUAL = 1
+} slate_parameter_condition_kind;
+typedef struct {
+    uint16_t parameter;
+    uint8_t kind;
+    uint8_t invert;
+    bool ignore_cc;
+    uint32_t choice_mask;
+    float value;
+} slate_parameter_condition;
+typedef struct {
+    uint16_t attack_index, decay_index, sustain_index, release_index;
+} slate_engine_envelope_binding;
+#if !defined(SLATE_PARAMETER_HOST_METADATA)
+#if defined(__ARM_ARCH_7EM__)
+#define SLATE_PARAMETER_HOST_METADATA 0
+#else
+#define SLATE_PARAMETER_HOST_METADATA 1
+#endif
+#endif
+typedef struct {
+    const char *display_kind;
+    const char *compact_label;
+    const char *display_unit_suffix;
+    const char *display_off_label;
+    const slate_parameter_choice *choices;
+    const uint8_t *cc;
+    const uint8_t *cc_switch_values;
+    const float *defaults;
+    const slate_parameter_point *points;
+    const float *editor_positions;
+    float minimum, maximum, step, active_minimum;
+    float fixed_value;
+    float composition_minimum, composition_maximum, depth_minimum, depth_maximum;
+    float physical_minimum, physical_maximum;
+    float octave_minimum, octave_span;
+    float editor_step, editor_fine_step;
+    int32_t editor_zero_position;
+    uint16_t choice_count;
+    uint16_t nrpn_span;
+    uint16_t nrpn_index_slot_stride;
+    uint16_t point_count;
+    uint16_t editor_position_count;
+    uint16_t inactive_condition_offset;
+    uint8_t inactive_condition_count;
+    slate_parameter_operation operation;
+    slate_parameter_type type;
+    slate_parameter_midi_scope midi_scope;
+    slate_modulation_destination_kind modulation_kind;
+    uint8_t engine_mask;
+    uint8_t display_decimals;
+    uint8_t display_projection;
+    uint8_t panel_format;
+    uint8_t cc_count;
+    uint8_t cc_switch_controller;
+    uint8_t nrpn_index_domain;
+    uint8_t nrpn_engine_mask, nrpn_value_bits;
+    uint8_t default_count;
+    uint8_t law_kind;
+    uint8_t morph_kind;
+    bool display_signed;
+    bool has_fixed_value;
+    bool cc_native_range;
+    bool midi_nrpn, midi_public_editor;
+    bool nrpn_requires_fine;
+    bool modulation_destination;
+    bool requires_executable;
+    bool inverse;
+#if SLATE_PARAMETER_HOST_METADATA
+    const char *name;
+    const char *declaration_namespace;
+    const char *owner;
+    const char *unit;
+    const char *label;
+    const slate_parameter_ui *ui;
+    size_t ui_count;
+    const char *storage_codec;
+    const char *persistence_scope;
+    const char *physical_unit;
+    uint32_t nrpn_address;
+    uint32_t persistence_id;
+    uint8_t update_class;
+    bool persisted;
+    bool panel, modulation_source;
+#endif
+} slate_parameter_descriptor;
+/* parameters uses engine-local order. local_indices maps catalog IDs to that order. */
+typedef struct {
+    const slate_parameter_descriptor *const *parameters;
+    const uint16_t *local_indices;
+    const uint32_t *default_bits;
+    const uint32_t *continuous_words;
+    uint16_t count;
+    uint8_t engine_mask;
+} slate_engine_parameter_layout;
+extern const slate_parameter_descriptor slate_parameters[SLATE_PARAMETER_COUNT];
+extern const slate_parameter_bank_selector slate_parameter_bank_selectors[SLATE_PARAMETER_BANK_SELECTOR_STORAGE_COUNT];
+extern const slate_parameter_bank_condition slate_parameter_bank_conditions[SLATE_PARAMETER_BANK_CONDITION_STORAGE_COUNT];
+extern const slate_parameter_condition slate_parameter_inactive_conditions[SLATE_PARAMETER_INACTIVE_CONDITION_STORAGE_COUNT];
+extern const slate_parameter_cc_pair slate_parameter_cc_pairs[SLATE_PARAMETER_CC_PAIR_STORAGE_COUNT];
+extern const char *const slate_parameter_contexts[SLATE_PARAMETER_CONTEXT_COUNT];
+extern const slate_engine_parameter_layout slate_engine_parameter_layouts[SLATE_ENGINE_PARAMETER_ENGINE_COUNT];
+extern const slate_engine_envelope_binding slate_engine_envelope_bindings[SLATE_ENGINE_PARAMETER_ENGINE_COUNT][SLATE_ENVELOPE_ROLE_COUNT];
+extern const slate_parameter_page slate_parameter_pages[SLATE_PARAMETER_PAGE_COUNT];
+extern const slate_parameter_ui slate_parameter_ui_bindings[SLATE_PARAMETER_UI_BINDING_COUNT];
+extern const slate_modulation_source_metadata slate_modulation_sources[SLATE_MODULATION_SOURCE_COUNT];
+extern const uint8_t slate_modulation_destination_capture[SLATE_MODULATION_DESTINATION_COUNT];
+extern const uint8_t slate_modulation_destination_is_envelope[SLATE_MODULATION_DESTINATION_COUNT];
+extern const uint16_t slate_modulation_destination_parameters[SLATE_MODULATION_DESTINATION_COUNT];
+extern const uint16_t slate_modulation_route_source_parameters[SLATE_MODULATION_ROUTE_COUNT];
+extern const uint16_t slate_modulation_route_destination_parameters[SLATE_MODULATION_ROUTE_COUNT];
+extern const uint16_t slate_modulation_route_depth_parameters[SLATE_MODULATION_ROUTE_COUNT];
+extern const uint16_t slate_modulation_sequence_step_parameters[SLATE_MODULATION_SEQUENCE_STEP_COUNT];
+extern const uint8_t slate_modulation_eligible_ccs[SLATE_MODULATION_ELIGIBLE_CC_COUNT];
+extern const slate_parameter_randomize slate_parameter_randomize_entries[SLATE_PARAMETER_COUNT];
+/* A capability query is supplied by the executable provider registry. Without
+ * one, executable-dependent choices are unavailable. Curve slots do not use it. */
+typedef bool (*slate_parameter_capability_query)(uint32_t index, uint32_t choice);
+bool slate_parameter_choice_available(uint32_t index, uint32_t choice, slate_parameter_capability_query executable);
+/* Return the bound timbre parameter, or SLATE_PARAMETER_COUNT. */
+uint32_t slate_parameter_cc_binding(uint8_t engine_mask, uint8_t controller);
+uint32_t slate_parameter_cc_pair_binding(uint8_t engine_mask, uint8_t high_cc, uint8_t low_cc);
+bool slate_parameter_cc_defined(uint8_t controller);
+bool slate_parameter_cc_eligible_modulation(uint8_t controller);
+uint8_t slate_parameter_modulation_cc_choice(uint8_t controller);
+bool slate_parameter_cc_value(uint32_t index, uint8_t wire, slate_parameter_value *output);
+bool slate_parameter_cc_route_value(uint32_t index, uint8_t controller, uint8_t wire, slate_parameter_value *output);
+bool slate_parameter_nrpn_binding(uint16_t address, uint32_t *parameter_index, uint16_t *index);
+bool slate_parameter_nrpn_value(uint32_t parameter_index, uint16_t wire, uint8_t bits,
+                                slate_parameter_value *output);
+/* Nearest zero-based grid position of a 7- or 14-bit wire value across positions 0..position_maximum. */
+uint16_t slate_parameter_midi_grid_position(uint16_t wire, uint8_t bits, uint16_t position_maximum);
+const slate_parameter_ui *slate_parameter_page_binding(uint16_t page, uint8_t engine_mask,
+                                                       uint8_t slot, int16_t provider_choice);
+const slate_parameter_ui *slate_parameter_page_gesture_binding(uint16_t page, uint8_t engine_mask,
+    uint8_t slot, int16_t provider_choice, slate_parameter_gesture gesture);
+/* Member-cursor pages bind one-based members; other pages use member 0. A non-null `after` selects the
+ * next match behind that result. */
+const slate_parameter_ui *slate_parameter_page_member_binding(uint16_t page, uint8_t engine_mask,
+    uint8_t slot, int16_t provider_choice, slate_parameter_gesture gesture, uint8_t member,
+    const slate_parameter_ui *after);
+/* Foreground/block preparation only. Numeric projections use float; enum/bool/
+ * discrete base storage uses value.discrete. Invalid calls leave outputs intact. */
+bool slate_parameter_validate(uint32_t index, slate_parameter_value value);
+bool slate_parameter_default(uint32_t index, uint32_t context, slate_parameter_value *output);
+bool slate_parameter_quantize(uint32_t index, float native, float *output);
+bool slate_parameter_to_physical(uint32_t index, float native, float *output);
+bool slate_parameter_from_physical(uint32_t index, float physical, float *output);
+bool slate_parameter_to_wire(uint32_t index, float native, uint8_t bits, uint16_t *output);
+bool slate_parameter_from_wire(uint32_t index, uint16_t wire, uint8_t bits, float *output);
+bool slate_parameter_to_composition(uint32_t index, float native, float *output);
+bool slate_parameter_from_composition(uint32_t index, float composition, float *output);
+/* from_composition followed by to_physical of its native result. */
+bool slate_parameter_composition_to_physical(uint32_t index, float composition,
+                                             float *native, float *physical);
+bool slate_parameter_display_value(uint32_t index, float native, float *output);
+bool slate_parameter_display_format_value(uint32_t index, float native, slate_parameter_display_format *output);
+bool slate_parameter_editor_index(uint32_t index, float native, bool fine, uint16_t *output);
+bool slate_parameter_editor_value(uint32_t index, uint16_t position, bool fine, float *output);
+/* Last editor position of the coarse or fine grid. */
+bool slate_parameter_editor_last(uint32_t index, bool fine, uint16_t *output);
+bool slate_parameter_editor_step(uint32_t index, float native, int32_t detents, bool fine, float *output);
+#ifdef __cplusplus
+}
+#endif
+#endif

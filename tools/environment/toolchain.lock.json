@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "platforms": {
+    "windows-x86_64": {
+      "packages": [
+        {
+          "id": "python-3.15.2",
+          "url": "https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.zip",
+          "sha256": "d6da9c33a32cf111e1d52b91392c83ea6a808545b646e0557f66cb6d9ee76785",
+          "destination": "python",
+          "stripComponents": 0
+        },
+        {
+          "id": "cmake-4.2.1",
+          "url": "https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-windows-x86_64.zip",
+          "sha256": "dfc2b2afac257555e3b9ce375b12b2883964283a366c17fec96cf4d17e4f1677",
+          "destination": "cmake",
+          "stripComponents": 1
+        },
+        {
+          "id": "arm-gnu-toolchain-14.2.rel1",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-mingw-w64-i686-arm-none-eabi.zip",
+          "sha256": "6facb152ce431ba9a4517e939ea46f057380f8f1e56b62e8712b3f3b87d994e1",
+          "destination": "arm",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ninja-1.13.2-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ninja-1.13.2-1-any.pkg.tar.zst",
+          "sha256": "514685563a84a6ebddbbeee7bbafae5f3994e363c49364fc4507fabcaa049f2b",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gcc-15.2.0-13",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gcc-15.2.0-13-any.pkg.tar.zst",
+          "sha256": "cb9fae770fb5f214714ea81a869a779097192fc961032541a6a3300b6aa50eec",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-binutils-2.46-2",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-binutils-2.46-2-any.pkg.tar.zst",
+          "sha256": "e86d1164dd23956242c83fce33ae08cd20058011ab89c38269f0597c020f9d25",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-crt-13.0.0.r560.g3197fc7d6-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-crt-13.0.0.r560.g3197fc7d6-1-any.pkg.tar.zst",
+          "sha256": "80ccd12d63b4d2e5db207ba4dc1c6d68824945c018ddfdaa557eb66a490b0167",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gcc-libs-15.2.0-13",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gcc-libs-15.2.0-13-any.pkg.tar.zst",
+          "sha256": "2529e62407a945761e00749d3f5ea601e68b926f82fc2dad7ba968cebd65d1d7",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+          "sha256": "ba693dda4ac375af76ce481ff3a6e7481286546cc7dc6d56c7021dae34084157",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gmp-6.3.0-2",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any.pkg.tar.zst",
+          "sha256": "e82a75968a556484a50084578238a84eb60fb93e34986fd6695c537975bd39ea",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-headers-13.0.0.r560.g3197fc7d6-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-headers-13.0.0.r560.g3197fc7d6-1-any.pkg.tar.zst",
+          "sha256": "b70ea3b3928887233a965879f1616861625a4a90ad89a3efd840458a669fdfb2",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-isl-0.27-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-isl-0.27-1-any.pkg.tar.zst",
+          "sha256": "f23edcbe1206429e6fdb5f1dfc3053cf08c0d5bd1d8135a948a75146d65ce394",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libiconv-1.19-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libiconv-1.19-1-any.pkg.tar.zst",
+          "sha256": "9a500f38c2b91808741c62fae746b3e9110b33a1ecf5c30fa0c66dbedddf7e16",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libwinpthread-13.0.0.r560.g3197fc7d6-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-13.0.0.r560.g3197fc7d6-1-any.pkg.tar.zst",
+          "sha256": "c1a84fa9f0f3f1dc26c5e9ccc0aae184806985b06dde0984b0521d89e387fe2b",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpc-1.3.1-2",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpc-1.3.1-2-any.pkg.tar.zst",
+          "sha256": "3a464e20548ad82f18000cba25060e71ab852458d61e0546a5cd8804e9b322e5",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpfr-4.2.2-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpfr-4.2.2-1-any.pkg.tar.zst",
+          "sha256": "4cd9f334abed608e2b6c90151a20ee6645ed0a8f9b1fd5a57b0244df2af63a0f",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tzdata-2026a-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tzdata-2026a-1-any.pkg.tar.zst",
+          "sha256": "13ab168e298ef2bc96cb8d85286f7b9689da240a053193356922921cce4f580d",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-windows-default-manifest-6.4-4",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-windows-default-manifest-6.4-4-any.pkg.tar.zst",
+          "sha256": "6d1c9e2ab75aace04d30fb43974b24d5505bfd7872ca23fea773fc9ae70bd248",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-winpthreads-13.0.0.r560.g3197fc7d6-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-winpthreads-13.0.0.r560.g3197fc7d6-1-any.pkg.tar.zst",
+          "sha256": "c66e4198ad82ba9b14c1e91759709f87fbd14d4bc361e5d6cf2683785f726bfb",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zlib-1.3.2-2",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.3.2-2-any.pkg.tar.zst",
+          "sha256": "841401182976d2f9e17e5c0ebaac51f2a8014140ea53d67625e91c8fb3c85ea0",
+          "destination": ".",
+          "stripComponents": 0
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zstd-1.5.7-1",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zstd-1.5.7-1-any.pkg.tar.zst",
+          "sha256": "a05acb75b5f31d1dc27727662c6b60e6cd822fbb1b74261610ff3011de6fadc8",
+          "destination": ".",
+          "stripComponents": 0
+        }
+      ],
+      "toolPaths": {
+        "cmake": "cmake/bin/cmake.exe",
+        "ninja": "ucrt64/bin/ninja.exe",
+        "python": "python/python.exe",
+        "armGcc": "arm/bin/arm-none-eabi-gcc.exe",
+        "armGxx": "arm/bin/arm-none-eabi-g++.exe",
+        "armAr": "arm/bin/arm-none-eabi-ar.exe",
+        "armNm": "arm/bin/arm-none-eabi-nm.exe",
+        "armObjcopy": "arm/bin/arm-none-eabi-objcopy.exe",
+        "armObjdump": "arm/bin/arm-none-eabi-objdump.exe",
+        "armReadelf": "arm/bin/arm-none-eabi-readelf.exe",
+        "armSize": "arm/bin/arm-none-eabi-size.exe",
+        "armRanlib": "arm/bin/arm-none-eabi-ranlib.exe",
+        "hostCc": "ucrt64/bin/gcc.exe",
+        "hostCxx": "ucrt64/bin/g++.exe"
+      },
+      "hostProfile": {
+        "linkFlags": [
+          "-Wl,--out-implib,libslate_toolchain_probe.dll.a",
+          "-Wl,--major-image-version,0,--minor-image-version,0",
+          "-lkernel32",
+          "-luser32",
+          "-lgdi32",
+          "-lwinspool",
+          "-lshell32",
+          "-lole32",
+          "-loleaut32",
+          "-luuid",
+          "-lcomdlg32",
+          "-ladvapi32"
+        ],
+        "targetTriple": "x86_64-w64-mingw32"
+      }
+    },
+    "linux-x86_64": {
+      "packages": [
+        {
+          "id": "python-3.15.2",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "cf892429024476896c5493734be893cef607b0e71b76dde28a84dbad83b1d574",
+          "destination": "python",
+          "stripComponents": 1
+        },
+        {
+          "id": "cmake-4.2.1",
+          "url": "https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-linux-x86_64.tar.gz",
+          "sha256": "c059bff1e97a2b6b5b0c0872263627486345ad0ed083298cb21cff2eda883980",
+          "destination": "cmake",
+          "stripComponents": 1
+        },
+        {
+          "id": "ninja-1.13.2",
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
+          "sha256": "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6",
+          "destination": "ninja",
+          "stripComponents": 0
+        },
+        {
+          "id": "arm-gnu-toolchain-14.2.rel1",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi.tar.xz",
+          "sha256": "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823",
+          "destination": "arm",
+          "stripComponents": 1
+        }
+      ],
+      "toolPaths": {
+        "cmake": "cmake/bin/cmake",
+        "ninja": "ninja/ninja",
+        "python": "python/bin/python3",
+        "armGcc": "arm/bin/arm-none-eabi-gcc",
+        "armGxx": "arm/bin/arm-none-eabi-g++",
+        "armAr": "arm/bin/arm-none-eabi-ar",
+        "armNm": "arm/bin/arm-none-eabi-nm",
+        "armObjcopy": "arm/bin/arm-none-eabi-objcopy",
+        "armObjdump": "arm/bin/arm-none-eabi-objdump",
+        "armReadelf": "arm/bin/arm-none-eabi-readelf",
+        "armSize": "arm/bin/arm-none-eabi-size",
+        "armRanlib": "arm/bin/arm-none-eabi-ranlib"
+      },
+      "systemTools": {
+        "hostCc": {
+          "executable": "gcc",
+          "version": ">=10",
+          "versionPattern": "(?m)^(?:1[0-9]|[2-9][0-9])\\.[0-9]+\\.[0-9]+$"
+        },
+        "hostCxx": {
+          "executable": "g++",
+          "version": ">=10",
+          "versionPattern": "(?m)^(?:1[0-9]|[2-9][0-9])\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "hostProfile": {
+        "linkFlags": [],
+        "targetTriplePattern": "^x86_64-(?:[a-z0-9_]+-)?linux(?:-gnu)?$"
+      }
+    },
+    "linux-aarch64": {
+      "packages": [
+        {
+          "id": "python-3.15.2",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-aarch64-unknown-linux-gnu-install_only.tar.gz",
+          "sha256": "3cc2cca54d2fb9caeae3f0730f5b555c4fe1a46cf4009c0f0583cfdae49abbaf",
+          "destination": "python",
+          "stripComponents": 1
+        },
+        {
+          "id": "cmake-4.2.1",
+          "url": "https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-linux-aarch64.tar.gz",
+          "sha256": "3e178207a2c42af4cd4883127f8800b6faf99f3f5187dccc68bfb2cc7808f5f7",
+          "destination": "cmake",
+          "stripComponents": 1
+        },
+        {
+          "id": "ninja-1.13.2",
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux-aarch64.zip",
+          "sha256": "fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc",
+          "destination": "ninja",
+          "stripComponents": 0
+        },
+        {
+          "id": "arm-gnu-toolchain-14.2.rel1",
+          "url": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-aarch64-arm-none-eabi.tar.xz",
+          "sha256": "87330bab085dd8749d4ed0ad633674b9dc48b237b61069e3b481abd364d0a684",
+          "destination": "arm",
+          "stripComponents": 1
+        }
+      ],
+      "toolPaths": {
+        "cmake": "cmake/bin/cmake",
+        "ninja": "ninja/ninja",
+        "python": "python/bin/python3",
+        "armGcc": "arm/bin/arm-none-eabi-gcc",
+        "armGxx": "arm/bin/arm-none-eabi-g++",
+        "armAr": "arm/bin/arm-none-eabi-ar",
+        "armNm": "arm/bin/arm-none-eabi-nm",
+        "armObjcopy": "arm/bin/arm-none-eabi-objcopy",
+        "armObjdump": "arm/bin/arm-none-eabi-objdump",
+        "armReadelf": "arm/bin/arm-none-eabi-readelf",
+        "armSize": "arm/bin/arm-none-eabi-size",
+        "armRanlib": "arm/bin/arm-none-eabi-ranlib"
+      },
+      "systemTools": {
+        "hostCc": {
+          "executable": "gcc",
+          "version": ">=10",
+          "versionPattern": "(?m)^(?:1[0-9]|[2-9][0-9])\\.[0-9]+\\.[0-9]+$"
+        },
+        "hostCxx": {
+          "executable": "g++",
+          "version": ">=10",
+          "versionPattern": "(?m)^(?:1[0-9]|[2-9][0-9])\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "hostProfile": {
+        "linkFlags": [],
+        "targetTriplePattern": "^aarch64-(?:[a-z0-9_]+-)?linux(?:-gnu)?$"
+      }
+    }
+  },
+  "tools": {
+    "cmake": {
+      "version": "4.2.1",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^cmake version 4\\.2\\.1$",
+      "environmentName": "SLATE_CMAKE"
+    },
+    "ninja": {
+      "version": "1.13.2",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^1\\.13\\.2$",
+      "environmentName": "SLATE_NINJA"
+    },
+    "python": {
+      "version": "3.15.2",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^Python 3\\.15\\.2$",
+      "environmentName": "SLATE_PYTHON"
+    },
+    "armGcc": {
+      "version": "14.2.1",
+      "versionArgs": [
+        "-dumpfullversion"
+      ],
+      "versionPattern": "(?m)^14\\.2\\.1$",
+      "environmentName": "SLATE_ARM_GCC"
+    },
+    "armGxx": {
+      "version": "14.2.1",
+      "versionArgs": [
+        "-dumpfullversion"
+      ],
+      "versionPattern": "(?m)^14\\.2\\.1$",
+      "environmentName": "SLATE_ARM_GXX"
+    },
+    "armAr": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU ar \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_AR"
+    },
+    "armNm": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU nm \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_NM"
+    },
+    "armObjcopy": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU objcopy \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_OBJCOPY"
+    },
+    "armObjdump": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU objdump \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_OBJDUMP"
+    },
+    "armReadelf": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU readelf \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_READELF"
+    },
+    "armSize": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU size \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_SIZE"
+    },
+    "armRanlib": {
+      "version": "2.43.1.20241119",
+      "versionArgs": [
+        "--version"
+      ],
+      "versionPattern": "(?m)^GNU ranlib \\(Arm GNU Toolchain 14\\.2\\.Rel1 \\(Build arm-14\\.52\\)\\) 2\\.43\\.1\\.20241119$",
+      "environmentName": "SLATE_ARM_RANLIB"
+    },
+    "hostCc": {
+      "version": "15.2.0",
+      "versionArgs": [
+        "-dumpfullversion"
+      ],
+      "versionPattern": "(?m)^15\\.2\\.0$",
+      "environmentName": "SLATE_HOST_CC"
+    },
+    "hostCxx": {
+      "version": "15.2.0",
+      "versionArgs": [
+        "-dumpfullversion"
+      ],
+      "versionPattern": "(?m)^15\\.2\\.0$",
+      "environmentName": "SLATE_HOST_CXX"
+    }
+  },
+  "profiles": {
+    "arm": {
+      "targetTriple": "arm-none-eabi",
+      "cpu": "cortex-m4",
+      "instructionSet": "thumb",
+      "fpu": "fpv4-sp-d16",
+      "floatAbi": "hard",
+      "cFlags": [
+        "-std=c11",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard"
+      ],
+      "cxxFlags": [
+        "-std=c++17",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard"
+      ],
+      "probeLinkFlags": [
+        "-nostartfiles",
+        "-Wl,-e,main",
+        "-Wl,--gc-sections"
+      ],
+      "runtimeLibraries": [
+        "libc.a",
+        "libgcc.a"
+      ]
+    },
+    "host": {
+      "cFlags": [
+        "-std=c11"
+      ],
+      "cxxFlags": [
+        "-std=c++17",
+        "-fno-exceptions",
+        "-fno-rtti"
+      ]
+    }
+  },
+  "commonCompileFlags": [
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wpedantic"
+  ],
+  "rejectedEnvironment": [
+    "CFLAGS",
+    "CXXFLAGS",
+    "CPPFLAGS",
+    "LDFLAGS",
+    "GCC_EXEC_PREFIX",
+    "COMPILER_PATH",
+    "LIBRARY_PATH",
+    "CPATH",
+    "C_INCLUDE_PATH",
+    "CPLUS_INCLUDE_PATH",
+    "OBJC_INCLUDE_PATH",
+    "GCC_SPECS",
+    "CMAKE_TOOLCHAIN_FILE",
+    "CMAKE_C_COMPILER_LAUNCHER",
+    "CMAKE_CXX_COMPILER_LAUNCHER",
+    "CMAKE_C_LINKER_LAUNCHER",
+    "CMAKE_CXX_LINKER_LAUNCHER",
+    "GCC_COMPARE_DEBUG"
+  ],
+  "rejectedCMakeProjectHooks": [
+    "CMAKE_PROJECT_INCLUDE",
+    "CMAKE_PROJECT_INCLUDE_BEFORE",
+    "CMAKE_PROJECT_TOP_LEVEL_INCLUDES",
+    "CMAKE_PROJECT_slate_toolchain_qualification_INCLUDE",
+    "CMAKE_PROJECT_slate_toolchain_qualification_INCLUDE_BEFORE"
+  ],
+  "production": {
+    "pathPrefixOptions": [
+      "-ffile-prefix-map=",
+      "-fmacro-prefix-map=",
+      "-fdebug-prefix-map="
+    ],
+    "sharedSources": [
+      "firmware/platform/startup.c",
+      "firmware/platform/section_memory.c",
+      "firmware/platform/vectors.c",
+      "firmware/common/sha256.cpp",
+      "firmware/boot/reset_contract.cpp",
+      "firmware/platform/reset_request.c",
+      "firmware/platform/clock.c",
+      "firmware/platform/diagnostics.c",
+      "firmware/platform/panel.c",
+      "firmware/platform/stack_usage.c"
+    ],
+    "imageSources": {
+      "bootloader": [
+        "firmware/bootloader/entry.cpp",
+        "firmware/boot/image_admission.cpp",
+        "firmware/platform/reset_capture.c",
+        "firmware/platform/transfer.c",
+        "firmware/platform/transfer_cleanup.c",
+        "firmware/platform/display.c",
+        "firmware/boot/control.cpp",
+        "firmware/boot/panel_input.cpp",
+        "firmware/boot/maintenance_display.cpp",
+        "firmware/bootloader/maintenance_runtime.cpp",
+        "firmware/platform/interrupts.c",
+        "firmware/runtime/memory.cpp",
+        "firmware/platform/usb_descriptors.c",
+        "firmware/platform/usb_control.c",
+        "firmware/platform/usb_device.c",
+        "firmware/platform/usb_ep0.c",
+        "firmware/platform/usb_bulk.c",
+        "firmware/platform/usb_host_port.c",
+        "firmware/common/usb_msc.cpp",
+        "firmware/application/fat32_volume.cpp",
+        "firmware/bootloader/maintenance_files.cpp",
+        "firmware/bootloader/maintenance_install.cpp",
+        "firmware/bootloader/maintenance_picker.cpp",
+        "firmware/platform/flash_program.c",
+        "firmware/platform/application_flash.c",
+        "firmware/bootloader/usb_drive.cpp"
+      ],
+      "application": [
+        "firmware/application/entry.cpp",
+        "firmware/application/status.cpp",
+        "firmware/application/status_sampler.cpp",
+        "firmware/platform/display.c",
+        "firmware/generated/parameters/parameters.cpp",
+        "firmware/runtime/math_error.cpp",
+        "firmware/platform/cycles.c",
+        "firmware/platform/audio_ring.c",
+        "firmware/platform/interrupts.c",
+        "firmware/platform/audio.c",
+        "firmware/application/timing.cpp",
+        "firmware/application/diagnostic_snapshot.cpp",
+        "firmware/application/diagnostic_profile.cpp",
+        "firmware/application/diagnostic_midi.cpp",
+        "firmware/application/audio_producer.cpp",
+        "firmware/application/block_handoff.cpp",
+        "firmware/application/generated_midi.cpp",
+        "firmware/application/sequencer_runtime.cpp",
+        "firmware/application/acid_interpreter.cpp",
+        "firmware/application/preset_codec.cpp",
+        "firmware/application/direct_midi_owner.cpp",
+        "firmware/core/envelope.cpp",
+        "firmware/core/output_gain.cpp",
+        "firmware/core/synthesis_kernel.cpp",
+        "firmware/core/control_preparation.cpp",
+        "firmware/core/modulation_program.cpp",
+        "firmware/common/modulation_routes.cpp",
+        "firmware/core/modulation_sources.cpp",
+        "firmware/engines/sub_controls.cpp",
+        "firmware/engines/acid_controls.cpp",
+        "firmware/engines/acid_engine.cpp",
+        "firmware/engines/acid_pitch.cpp",
+        "firmware/engines/sub_engine.cpp",
+        "firmware/application/production_engines.cpp",
+        "firmware/application/synthesis_runtime.cpp",
+        "firmware/core/shared_pitch.cpp",
+        "firmware/engines/articulated_pitch.cpp",
+        "firmware/engines/sub_source.cpp",
+        "firmware/engines/sub_source_controls.cpp",
+        "firmware/engines/wavetable_source.cpp",
+        "firmware/engines/wavetable_engine.cpp",
+        "firmware/core/operator_envelope.cpp",
+        "firmware/engines/fm_source.cpp",
+        "firmware/engines/fm_engine.cpp",
+        "firmware/engines/kick_engine.cpp",
+        "firmware/core/utility_filter.cpp",
+        "firmware/core/utility_filter_controls.cpp",
+        "firmware/core/parameter_controls.cpp",
+        "firmware/core/synthesis_filter.cpp",
+        "firmware/core/synthesis_filter_controls.cpp",
+        "firmware/application/panel_service.cpp",
+        "firmware/application/display_service.cpp",
+        "firmware/application/curve_graph.cpp",
+        "firmware/application/midi_service.cpp",
+        "firmware/application/midi_transmit.cpp",
+        "firmware/application/public_midi.cpp",
+        "firmware/application/public_catalog.cpp",
+        "firmware/application/public_editor.cpp",
+        "firmware/application/public_sysex_service.cpp",
+        "firmware/application/application_sysex.cpp",
+        "firmware/application/storage_fixture.cpp",
+        "firmware/application/public_library.cpp",
+        "firmware/application/midi_edit_dispatcher.cpp",
+        "firmware/application/shared_transport.cpp",
+        "firmware/platform/midi_capture.c",
+        "firmware/platform/din.c",
+        "firmware/runtime/memory.cpp",
+        "firmware/platform/usb_descriptors.c",
+        "firmware/platform/usb_control.c",
+        "firmware/platform/usb_device.c",
+        "firmware/platform/usb_ep0.c",
+        "firmware/platform/usb_bulk.c",
+        "firmware/platform/usb_host_port.c",
+        "firmware/common/usb_msc.cpp",
+        "firmware/application/fat32_volume.cpp",
+        "firmware/application/fat32.cpp",
+        "firmware/application/usb_audio_stream.cpp",
+        "firmware/platform/usb_audio_endpoint.c",
+        "firmware/application/preset_storage.cpp",
+        "firmware/application/wavetable_storage.cpp",
+        "firmware/application/wavetable_residency.cpp",
+        "firmware/application/application_presets.cpp",
+        "firmware/application/preset_lifecycle.cpp",
+        "firmware/application/preset_lifecycle_patterns.cpp",
+        "firmware/application/preset_morph.cpp",
+        "firmware/application/program_randomizer.cpp",
+        "firmware/application/application_banks.cpp",
+        "firmware/application/wave_bank_work.cpp",
+        "firmware/application/midi_recall.cpp",
+        "firmware/application/application_runtime.cpp",
+        "firmware/application/preset_operation.cpp",
+        "firmware/application/public_object_transfer.cpp",
+        "firmware/application/storage_arbiter.cpp",
+        "firmware/common/wavetable_assets.cpp",
+        "firmware/application/sound_panel.cpp"
+      ]
+    },
+    "includeDirectories": [
+      "firmware/common",
+      "firmware/core",
+      "firmware/engines",
+      "firmware/platform",
+      "firmware/generated/target",
+      "firmware/generated/parameters",
+      "firmware/boot",
+      "firmware/generated/boot",
+      "firmware/generated/diagnostics",
+      "firmware/generated/wavetables",
+      "firmware/generated/dsp",
+      "firmware/application",
+      "firmware/generated/common",
+      "firmware/generated/midi"
+    ],
+    "compileFlags": [
+      "-Wdouble-promotion",
+      "-fno-builtin",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-fstack-usage"
+    ],
+    "imageOptimization": {
+      "bootloader": {
+        "c": "-O2",
+        "cxx": "-O2"
+      },
+      "application": {
+        "c": "-O2",
+        "cxx": "-O3"
+      }
+    },
+    "linkFlags": [
+      "-nostdlib",
+      "-Wl,--gc-sections",
+      "-Wl,--fatal-warnings"
+    ],
+    "imageLinkFlags": {
+      "bootloader": [],
+      "application": [
+        "-Wl,--undefined=slate_engine_parameter_layouts",
+        "-Wl,--undefined=slate_parameter_contexts",
+        "-Wl,--undefined=slate_parameters"
+      ]
+    },
+    "imageLibraries": {
+      "bootloader": [],
+      "application": [
+        "m"
+      ]
+    },
+    "runtimeArchiveMembers": {
+      "libm.a": [
+        "libm_a-ef_exp.o",
+        "libm_a-ef_log.o",
+        "libm_a-ef_pow.o",
+        "libm_a-ef_rem_pio2.o",
+        "libm_a-ef_sqrt.o",
+        "libm_a-kf_rem_pio2.o",
+        "libm_a-kf_tan.o",
+        "libm_a-math_errf.o",
+        "libm_a-sf_fabs.o",
+        "libm_a-sf_finite.o",
+        "libm_a-sf_floor.o",
+        "libm_a-sf_nan.o",
+        "libm_a-sf_round.o",
+        "libm_a-sf_scalbn.o",
+        "libm_a-sf_tan.o",
+        "libm_a-wf_exp.o",
+        "libm_a-wf_exp2.o",
+        "libm_a-wf_log.o",
+        "libm_a-wf_pow.o",
+        "libm_a-wf_sqrt.o"
+      ]
+    }
+  },
+  "hostPluginDependencies": {
+    "vst3sdk": {
+      "url": "https://github.com/steinbergmedia/vst3sdk.git",
+      "commit": "3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96",
+      "license": "GPL-3.0-or-later"
+    },
+    "imgui": {
+      "url": "https://github.com/ocornut/imgui.git",
+      "tag": "v1.91.9b",
+      "commit": "f5befd2d29e66809cd1110a152e375a7f1981f06",
+      "license": "MIT"
+    }
+  }
+}

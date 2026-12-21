@@ -1,0 +1,170 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "noreturn_boundary.h"
+#include "recovery.h"
+#include "memory_layout.h"
+#include "registers.h"
+#include "reset_contract.h"
+#include "transfer.h"
+
+#include <assert.h>
+#include <stdio.h>
+#include <stdint.h>
+
+namespace {
+constexpr uint32_t reset_cause_mask = SLATE_RCC_BROWNOUT_RESET | SLATE_RCC_PIN_RESET |
+    SLATE_RCC_POWER_RESET | SLATE_RCC_SOFTWARE_RESET | SLATE_RCC_INDEPENDENT_WATCHDOG_RESET |
+    SLATE_RCC_WINDOW_WATCHDOG_RESET | SLATE_RCC_LOW_POWER_RESET;
+constexpr uint32_t all_reset_cause_mask = SLATE_RESET_CAUSE_SOFTWARE | SLATE_RESET_CAUSE_PIN |
+    SLATE_RESET_CAUSE_POWER | SLATE_RESET_CAUSE_WATCHDOG | SLATE_RESET_CAUSE_LOW_POWER;
+constexpr uint32_t expected_cause_combinations = all_reset_cause_mask + 1;
+struct RegisterSlot { uint32_t address; uint32_t value; };
+RegisterSlot registers[SLATE_RESET_WORD_COUNT + 1] = {};
+uint32_t synchronization_count = 0;
+uint32_t rom_transfer_count = 0;
+slate::test::NoreturnBoundary rom_transfer_boundary;
+
+RegisterSlot& slot(uint32_t address) {
+    for (uint32_t index = 0; index < SLATE_RESET_WORD_COUNT + 1; ++index) {
+        if (registers[index].address == address) return registers[index];
+    }
+    for (uint32_t index = 0; index < SLATE_RESET_WORD_COUNT + 1; ++index) {
+        if (registers[index].address == 0) {
+            registers[index].address = address;
+            return registers[index];
+        }
+    }
+    assert(false);
+    return registers[0];
+}
+
+uint32_t raw_cause_flags(uint32_t causes) {
+    uint32_t flags = 0;
+    if ((causes & SLATE_RESET_CAUSE_SOFTWARE) != 0) flags |= SLATE_RCC_SOFTWARE_RESET;
+    if ((causes & SLATE_RESET_CAUSE_PIN) != 0) flags |= SLATE_RCC_PIN_RESET;
+    if ((causes & SLATE_RESET_CAUSE_POWER) != 0) flags |= SLATE_RCC_BROWNOUT_RESET | SLATE_RCC_POWER_RESET;
+    if ((causes & SLATE_RESET_CAUSE_WATCHDOG) != 0) flags |= SLATE_RCC_INDEPENDENT_WATCHDOG_RESET | SLATE_RCC_WINDOW_WATCHDOG_RESET;
+    if ((causes & SLATE_RESET_CAUSE_LOW_POWER) != 0) flags |= SLATE_RCC_LOW_POWER_RESET;
+    return flags;
+}
+
+void install_record(uint32_t command) {
+    slot(SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + SLATE_RESET_WORD_MAGIC * sizeof(uint32_t)).value = SLATE_RESET_MAGIC;
+    slot(SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + SLATE_RESET_WORD_COMMAND * sizeof(uint32_t)).value = command;
+    slot(SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + SLATE_RESET_WORD_MAGIC_COMPLEMENT * sizeof(uint32_t)).value = ~SLATE_RESET_MAGIC;
+    slot(SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + SLATE_RESET_WORD_COMMAND_COMPLEMENT * sizeof(uint32_t)).value = ~command;
+}
+
+void prepare_capture(uint32_t causes, uint32_t command) {
+    for (uint32_t index = 0; index < SLATE_RESET_WORD_COUNT + 1; ++index) registers[index] = {};
+    slot(SLATE_RCC_CSR).value = raw_cause_flags(causes);
+    install_record(command);
+    synchronization_count = 0;
+    rom_transfer_count = 0;
+}
+
+bool request_is_cleared() {
+    for (uint32_t index = 0; index < SLATE_RESET_WORD_COUNT; ++index) {
+        const uint32_t address = SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + index * sizeof(uint32_t);
+        if (slot(address).value != 0) return false;
+    }
+    return true;
+}
+
+void verify_rom_handoff() {
+    assert(synchronization_count == 1);
+    assert(request_is_cleared());
+    assert((slot(SLATE_RCC_CSR).value & (reset_cause_mask | SLATE_RCC_CLEAR_RESET_FLAGS)) == 0);
+}
+}
+
+extern "C" volatile uint32_t* slate_test_register(uint32_t address) { return &slot(address).value; }
+
+extern "C" void slate_platform_synchronize(void) {
+    ++synchronization_count;
+    assert((slot(SLATE_RCC_CSR).value & SLATE_RCC_CLEAR_RESET_FLAGS) != 0);
+    assert(request_is_cleared());
+    slot(SLATE_RCC_CSR).value &= ~(reset_cause_mask | SLATE_RCC_CLEAR_RESET_FLAGS);
+}
+
+extern "C" [[noreturn]] void slate_platform_rom_dfu(void) {
+    verify_rom_handoff();
+    ++rom_transfer_count;
+    rom_transfer_boundary.jump();
+}
+
+int main() {
+    uint32_t verified_combinations = 0;
+    for (uint32_t causes = 0; causes < expected_cause_combinations; ++causes) {
+        const bool admitted = causes == SLATE_RESET_CAUSE_SOFTWARE ||
+            causes == (SLATE_RESET_CAUSE_SOFTWARE | SLATE_RESET_CAUSE_PIN);
+        prepare_capture(causes, SLATE_RESET_ROM_DFU);
+        if (admitted) {
+            assert(rom_transfer_boundary.run([] { (void)slate_platform_boot_capture(); }));
+            assert(rom_transfer_count == 1);
+        } else {
+            assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+            assert(rom_transfer_count == 0);
+        }
+        assert(slate_platform_saved_reset_flags() == raw_cause_flags(causes));
+        assert(request_is_cleared());
+        assert((slot(SLATE_RCC_CSR).value & reset_cause_mask) == 0);
+        assert(synchronization_count == 1);
+        slot(SLATE_RCC_CSR).value = SLATE_RCC_SOFTWARE_RESET;
+        assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+        assert(slate_platform_saved_reset_flags() == SLATE_RCC_SOFTWARE_RESET);
+        assert(synchronization_count == 2);
+        assert(rom_transfer_count == (admitted ? 1u : 0u));
+        ++verified_combinations;
+    }
+
+    for (uint32_t word = 0; word < SLATE_RESET_WORD_COUNT; ++word) {
+        prepare_capture(SLATE_RESET_CAUSE_SOFTWARE, SLATE_RESET_MAINTENANCE);
+        const uint32_t address = SLATE_LAYOUT_RESET_REQUEST_START_ADDRESS + word * sizeof(uint32_t);
+        slot(address).value ^= UINT32_C(1);
+        assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+        assert(slate_platform_saved_reset_flags() == raw_cause_flags(SLATE_RESET_CAUSE_SOFTWARE));
+        assert(request_is_cleared());
+        assert((slot(SLATE_RCC_CSR).value & reset_cause_mask) == 0);
+    }
+
+    const uint32_t individually_disqualifying_flags[] = {
+        SLATE_RCC_BROWNOUT_RESET,
+        SLATE_RCC_POWER_RESET,
+        SLATE_RCC_INDEPENDENT_WATCHDOG_RESET,
+        SLATE_RCC_WINDOW_WATCHDOG_RESET,
+        SLATE_RCC_LOW_POWER_RESET,
+    };
+    for (uint32_t flag : individually_disqualifying_flags) {
+        prepare_capture(SLATE_RESET_CAUSE_SOFTWARE, SLATE_RESET_ROM_DFU);
+        slot(SLATE_RCC_CSR).value |= flag;
+        assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+        assert(slate_platform_saved_reset_flags() == (SLATE_RCC_SOFTWARE_RESET | flag));
+        assert(request_is_cleared());
+        assert((slot(SLATE_RCC_CSR).value & reset_cause_mask) == 0);
+        assert(rom_transfer_count == 0);
+    }
+
+    prepare_capture(SLATE_RESET_CAUSE_PIN, SLATE_RESET_MAINTENANCE);
+    assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+    assert(slate_platform_saved_reset_flags() == SLATE_RCC_PIN_RESET);
+    assert(request_is_cleared());
+
+    prepare_capture(SLATE_RESET_CAUSE_SOFTWARE, UINT32_C(3));
+    assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+    assert(slate_platform_saved_reset_flags() == SLATE_RCC_SOFTWARE_RESET);
+    assert(request_is_cleared());
+
+    prepare_capture(SLATE_RESET_CAUSE_SOFTWARE, SLATE_RESET_MAINTENANCE);
+    assert(slate_platform_boot_capture() == SLATE_RESET_MAINTENANCE);
+    assert(slate_platform_saved_reset_flags() == SLATE_RCC_SOFTWARE_RESET);
+    assert(request_is_cleared());
+    slot(SLATE_RCC_CSR).value = SLATE_RCC_SOFTWARE_RESET;
+    assert(slate_platform_boot_capture() == SLATE_RESET_NONE);
+    assert(slate_platform_saved_reset_flags() == SLATE_RCC_SOFTWARE_RESET);
+    assert(rom_transfer_count == 0);
+
+    printf("PASS production C11 reset capture: %u cause combinations, malformed records, clear-before-ROM and consume-once\n",
+           static_cast<unsigned>(verified_combinations));
+}

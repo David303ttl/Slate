@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "actions": [
+    {
+      "id": "boot_synth",
+      "label": "Boot Synth",
+      "available": true,
+      "confirmation": false,
+      "unavailable_label": "Boot Synth INVALID"
+    },
+    {
+      "id": "usb_drive",
+      "label": "USB Drive",
+      "available": true,
+      "confirmation": false,
+      "unavailable_label": "USB Drive OFF"
+    },
+    {
+      "id": "firmware_update",
+      "label": "Firmware Update",
+      "available": true,
+      "confirmation": false,
+      "unavailable_label": "Firmware Update OFF"
+    },
+    {
+      "id": "rom_dfu",
+      "label": "ROM DFU",
+      "available": true,
+      "confirmation": true,
+      "unavailable_label": "ROM DFU"
+    }
+  ],
+  "text": {
+    "title": "SLATE MAINTENANCE",
+    "recovery": "SLATE RECOVERY",
+    "unavailable": "UNAVAILABLE",
+    "invalid": "NO VALID APPLICATION",
+    "release": "RELEASE CONTROLS",
+    "rom_title": "ROM DFU",
+    "rom_question": "ENTER USB RECOVERY?",
+    "rom_choice": ">ENTER BACK:CANCEL",
+    "rom_help": "HOST TOOL REQUIRED",
+    "back": "BACK:MAINTENANCE",
+    "platform_error": "PLATFORM ERROR",
+    "drive_title": "USB DRIVE",
+    "drive_wait": "Waiting for USB key",
+    "drive_help": "Eject in Windows",
+    "drive_back": "then press BACK",
+    "firmware_title": "FW FROM USB",
+    "firmware_select": "ENC1: SELECT",
+    "firmware_install": "PUSH INSTALL  BACK",
+    "firmware_empty": "NO FIRMWARE FILES",
+    "firmware_busy": "INSTALLING FIRMWARE",
+    "firmware_error": "FIRMWARE ERROR"
+  },
+  "reasons": [
+    {
+      "id": "valid",
+      "label": "VALID"
+    },
+    {
+      "id": "read_failure",
+      "label": "FLASH READ FAILED"
+    },
+    {
+      "id": "commit",
+      "label": "INVALID COMMIT"
+    },
+    {
+      "id": "format",
+      "label": "INVALID FORMAT"
+    },
+    {
+      "id": "target",
+      "label": "WRONG TARGET"
+    },
+    {
+      "id": "layout",
+      "label": "WRONG LAYOUT"
+    },
+    {
+      "id": "identity",
+      "label": "INVALID IDENTITY"
+    },
+    {
+      "id": "reserved",
+      "label": "RESERVED BYTES"
+    },
+    {
+      "id": "length",
+      "label": "INVALID LENGTH"
+    },
+    {
+      "id": "executable",
+      "label": "EXECUTABLE RANGE"
+    },
+    {
+      "id": "stack",
+      "label": "INVALID STACK"
+    },
+    {
+      "id": "reset",
+      "label": "INVALID RESET"
+    },
+    {
+      "id": "padding",
+      "label": "INVALID PADDING"
+    },
+    {
+      "id": "digest",
+      "label": "DIGEST MISMATCH"
+    }
+  ]
+}

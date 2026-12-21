@@ -1,0 +1,219 @@
+{
+  "application": {
+    "image_format": {
+      "boot_abi_version": 1,
+      "commit_offset_bytes": 764,
+      "commit_value": 1397506388,
+      "digest_offset_bytes": 664,
+      "digest_size_bytes": 32,
+      "erased_byte": 255,
+      "executable_min_offset_bytes": 768,
+      "field_offsets_bytes": {
+        "boot_abi_version": 64,
+        "build_identity": 120,
+        "content_size_bytes": 76,
+        "digest": 152,
+        "executable_offset_bytes": 80,
+        "executable_size_bytes": 84,
+        "image_size_bytes": 72,
+        "layout_identity": 32,
+        "load_address": 68,
+        "magic": 0,
+        "manifest_size_bytes": 12,
+        "schema_version": 8,
+        "source_identity": 88,
+        "target": 16
+      },
+      "header_size_bytes": 184,
+      "image_alignment_bytes": 4,
+      "magic_hex": "534c415445415050",
+      "manifest_offset_bytes": 512,
+      "manifest_size_bytes": 256,
+      "schema_version": 1,
+      "target_size_bytes": 16
+    },
+    "metadata_sector": {
+      "end_address_exclusive": 134348800,
+      "index": 4,
+      "size_bytes": 65536,
+      "start_address": 134283264
+    },
+    "vector_table_address": 134283264
+  },
+  "flash": {
+    "base_address": 134217728,
+    "end_address_exclusive": 135266304,
+    "sector_groups": [
+      {
+        "end_address_exclusive": 134283264,
+        "first_sector_index": 0,
+        "sector_count": 4,
+        "sector_size_bytes": 16384,
+        "start_address": 134217728
+      },
+      {
+        "end_address_exclusive": 134348800,
+        "first_sector_index": 4,
+        "sector_count": 1,
+        "sector_size_bytes": 65536,
+        "start_address": 134283264
+      },
+      {
+        "end_address_exclusive": 135266304,
+        "first_sector_index": 5,
+        "sector_count": 7,
+        "sector_size_bytes": 131072,
+        "start_address": 134348800
+      }
+    ],
+    "sectors": [
+      {
+        "end_address_exclusive": 134234112,
+        "index": 0,
+        "size_bytes": 16384,
+        "start_address": 134217728
+      },
+      {
+        "end_address_exclusive": 134250496,
+        "index": 1,
+        "size_bytes": 16384,
+        "start_address": 134234112
+      },
+      {
+        "end_address_exclusive": 134266880,
+        "index": 2,
+        "size_bytes": 16384,
+        "start_address": 134250496
+      },
+      {
+        "end_address_exclusive": 134283264,
+        "index": 3,
+        "size_bytes": 16384,
+        "start_address": 134266880
+      },
+      {
+        "end_address_exclusive": 134348800,
+        "index": 4,
+        "size_bytes": 65536,
+        "start_address": 134283264
+      },
+      {
+        "end_address_exclusive": 134479872,
+        "index": 5,
+        "size_bytes": 131072,
+        "start_address": 134348800
+      },
+      {
+        "end_address_exclusive": 134610944,
+        "index": 6,
+        "size_bytes": 131072,
+        "start_address": 134479872
+      },
+      {
+        "end_address_exclusive": 134742016,
+        "index": 7,
+        "size_bytes": 131072,
+        "start_address": 134610944
+      },
+      {
+        "end_address_exclusive": 134873088,
+        "index": 8,
+        "size_bytes": 131072,
+        "start_address": 134742016
+      },
+      {
+        "end_address_exclusive": 135004160,
+        "index": 9,
+        "size_bytes": 131072,
+        "start_address": 134873088
+      },
+      {
+        "end_address_exclusive": 135135232,
+        "index": 10,
+        "size_bytes": 131072,
+        "start_address": 135004160
+      },
+      {
+        "end_address_exclusive": 135266304,
+        "index": 11,
+        "size_bytes": 131072,
+        "start_address": 135135232
+      }
+    ],
+    "size_bytes": 1048576
+  },
+  "layout_identity_sha256": "d785bffccbd66fc329c990ca04c2bd25a5a0e5083d4c7281d1e5b7e9b9525e60",
+  "memory_banks": [
+    {
+      "end_address_exclusive": 536985600,
+      "name": "sram1",
+      "size_bytes": 114688,
+      "start_address": 536870912
+    },
+    {
+      "end_address_exclusive": 537001984,
+      "name": "sram2",
+      "size_bytes": 16384,
+      "start_address": 536985600
+    },
+    {
+      "end_address_exclusive": 268500992,
+      "name": "ccm",
+      "size_bytes": 65536,
+      "start_address": 268435456
+    }
+  ],
+  "regions": [
+    {
+      "end_address_exclusive": 134283264,
+      "first_sector_index": 0,
+      "kind": "firmware",
+      "name": "bootloader",
+      "sector_count": 4,
+      "size_bytes": 65536,
+      "start_address": 134217728
+    },
+    {
+      "end_address_exclusive": 135266304,
+      "first_sector_index": 4,
+      "kind": "firmware",
+      "name": "application",
+      "sector_count": 8,
+      "size_bytes": 983040,
+      "start_address": 134283264
+    }
+  ],
+  "required_link_flags": [
+    "--orphan-handling=error"
+  ],
+  "reservations": [
+    {
+      "bank_name": "sram2",
+      "end_address_exclusive": 537001984,
+      "name": "reset_request",
+      "size_bytes": 16,
+      "start_address": 537001968
+    }
+  ],
+  "schema_version": 1,
+  "stack_alignment_bytes": 8,
+  "stacks": [
+    {
+      "alignment_bytes": 8,
+      "bank_name": "sram1",
+      "end_address_exclusive": 536985600,
+      "image_name": "bootloader",
+      "size_bytes": 16384,
+      "start_address": 536969216
+    },
+    {
+      "alignment_bytes": 8,
+      "bank_name": "ccm",
+      "end_address_exclusive": 268500992,
+      "image_name": "application",
+      "size_bytes": 16384,
+      "start_address": 268484608
+    }
+  ],
+  "target": "stm32f405rg"
+}

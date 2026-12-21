@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "target": "stm32f405rg",
+  "flash": {
+    "base_address": "0x08000000",
+    "size_bytes": 1048576,
+    "sector_groups": [
+      {
+        "first_sector_index": 0,
+        "sector_count": 4,
+        "sector_size_bytes": 16384
+      },
+      {
+        "first_sector_index": 4,
+        "sector_count": 1,
+        "sector_size_bytes": 65536
+      },
+      {
+        "first_sector_index": 5,
+        "sector_count": 7,
+        "sector_size_bytes": 131072
+      }
+    ]
+  },
+  "regions": [
+    {
+      "name": "bootloader",
+      "first_sector_index": 0,
+      "sector_count": 4,
+      "kind": "firmware"
+    },
+    {
+      "name": "application",
+      "first_sector_index": 4,
+      "sector_count": 8,
+      "kind": "firmware"
+    }
+  ],
+  "application": {
+    "region_name": "application",
+    "vector_table_offset_bytes": 0
+  },
+  "memory_banks": [
+    {
+      "name": "sram1",
+      "base_address": "0x20000000",
+      "size_bytes": 114688
+    },
+    {
+      "name": "sram2",
+      "base_address": "0x2001c000",
+      "size_bytes": 16384
+    },
+    {
+      "name": "ccm",
+      "base_address": "0x10000000",
+      "size_bytes": 65536
+    }
+  ],
+  "reservations": [
+    {
+      "name": "reset_request",
+      "bank_name": "sram2",
+      "placement": "bank_end",
+      "size_bytes": 16
+    }
+  ],
+  "stack_alignment_bytes": 8,
+  "stacks": [
+    {
+      "image_name": "bootloader",
+      "bank_name": "sram1",
+      "size_bytes": 16384
+    },
+    {
+      "image_name": "application",
+      "bank_name": "ccm",
+      "size_bytes": 16384
+    }
+  ]
+}

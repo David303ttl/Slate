@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "segments": 64,
+  "shapes": [
+    {"name": "lin", "label": "LIN", "kind": "linear"},
+    {"name": "exp1", "label": "EXP1", "kind": "exponential", "rate": 2},
+    {"name": "exp2", "label": "EXP2", "kind": "exponential", "rate": 4},
+    {"name": "exp3", "label": "EXP3", "kind": "exponential", "rate": 8},
+    {"name": "log1", "label": "LOG1", "kind": "logarithmic", "rate": 2},
+    {"name": "log2", "label": "LOG2", "kind": "logarithmic", "rate": 5},
+    {"name": "s_curve", "label": "SCRV", "kind": "smooth"},
+    {"name": "ease_in", "label": "EIN", "kind": "power", "rate": 2},
+    {"name": "ease_out", "label": "EOUT", "kind": "inverse_power", "rate": 2},
+    {"name": "step_hold", "label": "STEP", "kind": "step"},
+    {"name": "bounce", "label": "BNCE", "kind": "bounce"},
+    {"name": "pluck", "label": "PLCK", "kind": "inverse_power", "rate": 8}
+  ]
+}

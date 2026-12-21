@@ -1,0 +1,24 @@
+{
+  "magic": "SLATEWT1",
+  "version": 1,
+  "initial_bank_id": 0,
+  "max_banks": 256,
+  "pcm_sample_bytes": 2,
+  "morph": {"kind": 1, "frames": 16, "cycle_samples": 128, "minimum_first_row": 1},
+  "single": {"kind": 2, "min_frames": 1, "max_frames": 32, "cycle_samples": 256, "minimum_first_row": 0},
+  "header": {
+    "magic": "8s", "format": "I", "file_length": "I", "kind": "B", "frame_count": "B",
+    "cycle_samples": "H", "first_row": "B", "row_count": "B", "reserved_a": "2s",
+    "pcm_offset": "I", "pcm_bytes": "I", "name": "16s", "reserved_b": "16s",
+    "content_sha256": "32s", "header_sha256": "32s"
+  },
+  "rows": [
+    {"samples": 256, "upper_increment_shift": 24},
+    {"samples": 128, "upper_increment_shift": 25},
+    {"samples": 64, "upper_increment_shift": 26},
+    {"samples": 64, "upper_increment_shift": 27},
+    {"samples": 64, "upper_increment_shift": 28},
+    {"samples": 32, "upper_increment_shift": 29},
+    {"samples": 32}
+  ]
+}

@@ -1,0 +1,64 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "interrupts.h"
+#include "application_flash.h"
+#include "memory_layout.h"
+#include "usb_host_port.h"
+#include <cassert>
+#include <cstdio>
+#include <cstdlib>
+#include <map>
+#include "registers.h"
+
+namespace {
+constexpr uint32_t flash_keyr = SLATE_FLASH_ACCESS_CONTROL + 0x04;
+constexpr uint32_t flash_sr = SLATE_FLASH_ACCESS_CONTROL + 0x0c;
+constexpr uint32_t flash_cr = SLATE_FLASH_ACCESS_CONTROL + 0x10;
+constexpr uint32_t flash_lock = UINT32_C(1) << 31;
+constexpr uint32_t flash_second_key = UINT32_C(0xcdef89ab);
+std::map<uint32_t, volatile uint32_t> registers;
+}
+
+extern "C" {
+extern const uint8_t __flash_busy_load_start__[] = {0};
+uint8_t __flash_busy_start__[1], __flash_busy_end__[1];
+// The status register reads idle and error-free: error flags clear on write.
+volatile uint32_t* slate_test_register(uint32_t address) {
+    if (address == flash_sr) registers[address] = 0;
+    return &registers[address];
+}
+void slate_copy_section(uint8_t*, const uint8_t*, const uint8_t*) { std::abort(); }
+void slate_platform_synchronize() {}
+uint32_t slate_platform_interrupt_save() { return 0; }
+void slate_platform_interrupt_restore(uint32_t) {}
+bool slate_host_quiescent() { return true; }
+}
+
+int main() {
+    constexpr auto app_first = SLATE_LAYOUT_FLASH_APPLICATION_FIRST_SECTOR_INDEX;
+    constexpr auto app_bytes = SLATE_LAYOUT_FLASH_APPLICATION_SIZE_BYTES;
+    constexpr auto app_last = app_first + SLATE_LAYOUT_FLASH_APPLICATION_SECTOR_COUNT - 1;
+    assert(!slate_application_flash_erase(app_first - 1));
+    assert(!slate_application_flash_erase(SLATE_LAYOUT_FLASH_SECTOR_COUNT));
+    assert(!slate_application_flash_erase(UINT32_MAX));
+    assert(!slate_application_flash_program(app_bytes, nullptr, 4));
+    assert(!slate_application_flash_program(app_bytes - 4, nullptr, 8));
+    assert(!slate_application_flash_program(app_bytes - 4, nullptr, UINT32_MAX));
+    assert(!slate_application_flash_program(UINT32_MAX, nullptr, 4));
+    assert(!slate_application_flash_program(1, nullptr, 4));
+    assert(!slate_application_flash_program(0, nullptr, 1));
+    assert(!slate_application_flash_program(0, nullptr, 0));
+    // A controller the ROM loader left unlocked must not receive the unlock keys: they fault the bus.
+    registers[flash_cr] = 0;
+    registers[flash_keyr] = 0;
+    assert(slate_application_flash_erase(app_first));
+    assert(registers[flash_keyr] == 0 && registers[flash_cr] == flash_lock);
+    registers[flash_cr] = 0;
+    assert(slate_application_flash_erase(app_last));
+    // A locked controller receives the full key sequence; this model never unlocks, so the erase is refused.
+    registers[flash_cr] = flash_lock;
+    assert(!slate_application_flash_erase(app_first));
+    assert(registers[flash_keyr] == flash_second_key);
+    std::puts("PASS protected application Flash bounds reject overflow and unaligned writes before hardware access");
+}

@@ -1,0 +1,1396 @@
+{
+  "schema": 1,
+  "constants": {
+    "start": 240,
+    "end": 247,
+    "prototype_manufacturer": 125,
+    "model": 1,
+    "device": 0,
+    "major": 1,
+    "minor": 0,
+    "command": 49,
+    "reply_bit": 64,
+    "crc_bits": 16,
+    "crc_polynomial": 4129,
+    "crc_initial": 65535,
+    "integer_bytes": 2,
+    "model_offset": 2,
+    "command_offset": 6,
+    "transaction_offset": 7,
+    "sequence_offset": 9,
+    "length_offset": 11,
+    "payload_offset": 13,
+    "max_wire_bytes": 256,
+    "max_payload_bytes": 192,
+    "transfer_timeout_us": 500000,
+    "snapshot_version": 6,
+    "word_bytes": 4
+  },
+  "operations": [
+    "snapshot",
+    "pause_audio",
+    "pause_midi",
+    "phase_snapshot",
+    "stop_audio",
+    "resume_audio",
+    "profile_arm",
+    "profile_stop",
+    "profile_status",
+    "profile_page",
+    "workload_neutral",
+    "workload_steady",
+    "workload_full_open",
+    "workload_full_low",
+    "workload_alternate",
+    "workload_status",
+    "parameter_read",
+    "parameter_write",
+    "midi_edit_status",
+    "usb_timing",
+    "msc_status",
+    "msc_read",
+    "fat_browse",
+    "fat_read",
+    "preset_recall",
+    "preset_save",
+    "preset_save_alternate",
+    "preset_load_a",
+    "preset_load_b",
+    "preset_capture_a",
+    "preset_capture_b",
+    "program_state_a",
+    "program_state_b",
+    "output_tone"
+  ],
+  "tone": {
+    "tag": 826627924,
+    "fields": [
+      "tag",
+      "accepted",
+      "left_peak_bits",
+      "right_peak_bits"
+    ]
+  },
+  "program": {
+    "tag": 827347536,
+    "fields": [
+      "tag",
+      "status",
+      "project",
+      "slot",
+      "mask",
+      "engine",
+      "binding",
+      "control_generation",
+      "total_count",
+      "page",
+      "value_count"
+    ]
+  },
+  "msc": {
+    "tag": 826495821,
+    "max_reads": 2048,
+    "fields": [
+      "tag",
+      "state",
+      "attached",
+      "epoch",
+      "last_lba",
+      "enumeration_us",
+      "vendor",
+      "product",
+      "admission",
+      "request",
+      "lba",
+      "remaining",
+      "completed",
+      "result",
+      "digest",
+      "read_us",
+      "maximum_read_us",
+      "host_irq_samples",
+      "host_irq_current_cycles",
+      "host_irq_maximum_cycles",
+      "controller",
+      "fault_phase",
+      "port",
+      "reset",
+      "irq",
+      "core_config",
+      "phy_config",
+      "clock_enable",
+      "pin_mode",
+      "pin_alternate",
+      "pin_input",
+      "channel_events",
+      "channel_size",
+      "fat_state",
+      "fat_admission",
+      "fat_result",
+      "fat_epoch",
+      "fat_request",
+      "fat_occupied",
+      "fat_bytes",
+      "fat_digest",
+      "fat_elapsed_us",
+      "fat_interrupted",
+      "program_project",
+      "preset_dirty_mask",
+      "startup_config",
+      "startup_result",
+      "startup_elapsed_us"
+    ]
+  },
+  "usb_timing_fields": [
+    "version",
+    "usb_irq_samples",
+    "usb_irq_current_cycles",
+    "usb_irq_maximum_cycles",
+    "audio_ring_minimum_frames",
+    "usb_service_maximum_gap_us",
+    "host_service_maximum_gap_us",
+    "sector_workspace_bytes",
+    "preset_candidate_bytes",
+    "control_snapshot_bytes",
+    "linear_phrase_bytes",
+    "engine_timbre_bank_bytes",
+    "usb_audio_active",
+    "usb_audio_packets",
+    "usb_audio_missed_packets",
+    "usb_audio_silence_frames",
+    "usb_audio_dropped_frames",
+    "usb_audio_faults",
+    "usb_audio_buffered_frames",
+    "usb_last_fault",
+    "host_irq_samples",
+    "host_irq_maximum_cycles",
+    "wavetable_fade_blocks",
+    "wavetable_dual_fade_blocks"
+  ],
+  "midi_edit_fields": [
+    "version",
+    "midi_edit_din_completed",
+    "midi_edit_usb_completed",
+    "midi_edit_din_published",
+    "midi_edit_usb_published",
+    "midi_edit_din_max_publish_us",
+    "midi_edit_usb_max_publish_us",
+    "midi_edit_queue_high_water",
+    "midi_edit_overflow",
+    "midi_performance_edit_din_completed",
+    "midi_performance_edit_usb_completed",
+    "midi_performance_edit_din_max_accept_us",
+    "midi_performance_edit_usb_max_accept_us",
+    "midi_performance_edit_queue_high_water",
+    "midi_performance_edit_overflow",
+    "midi_performance_edit_pending",
+    "midi_tx_din_high_water",
+    "midi_tx_din_rejected",
+    "midi_tx_din_aborted",
+    "midi_tx_din_undeliverable",
+    "midi_tx_din_max_gap_us",
+    "midi_tx_din_max_arm_us",
+    "midi_tx_din_generated_rejected",
+    "midi_tx_din_max_generated_late_us",
+    "midi_tx_din_generated_late",
+    "midi_tx_usb_high_water",
+    "midi_tx_usb_rejected",
+    "midi_tx_usb_aborted",
+    "midi_tx_usb_undeliverable",
+    "midi_tx_usb_max_gap_us",
+    "midi_tx_usb_max_arm_us",
+    "midi_tx_usb_generated_rejected",
+    "midi_tx_usb_max_generated_late_us",
+    "midi_tx_usb_generated_late"
+  ],
+  "metrics": [
+    {
+      "name": "storage_status",
+      "source": "status.storage_status",
+      "timing": false
+    },
+    {
+      "name": "storage_epoch",
+      "source": "status.storage_epoch",
+      "timing": false
+    },
+    {
+      "name": "storage_entries",
+      "source": "status.storage_entries",
+      "timing": false
+    },
+    {
+      "name": "midi_edit_din_completed",
+      "source": "status.midi_edits[SLATE_MIDI_DIN].completed",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_usb_completed",
+      "source": "status.midi_edits[SLATE_MIDI_USB].completed",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_din_published",
+      "source": "status.midi_edits[SLATE_MIDI_DIN].published",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_usb_published",
+      "source": "status.midi_edits[SLATE_MIDI_USB].published",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_din_max_publish_us",
+      "source": "status.midi_edits[SLATE_MIDI_DIN].max_publish_us",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_usb_max_publish_us",
+      "source": "status.midi_edits[SLATE_MIDI_USB].max_publish_us",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_queue_high_water",
+      "source": "status.midi_edit_queue_high_water",
+      "timing": true
+    },
+    {
+      "name": "midi_edit_overflow",
+      "source": "status.midi_edit_overflow",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_din_completed",
+      "source": "status.midi_edits[SLATE_MIDI_DIN].performance_completed",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_usb_completed",
+      "source": "status.midi_edits[SLATE_MIDI_USB].performance_completed",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_din_max_accept_us",
+      "source": "status.midi_edits[SLATE_MIDI_DIN].performance_max_accept_us",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_usb_max_accept_us",
+      "source": "status.midi_edits[SLATE_MIDI_USB].performance_max_accept_us",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_queue_high_water",
+      "source": "status.midi_performance_edit_queue_high_water",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_overflow",
+      "source": "status.midi_performance_edit_overflow",
+      "timing": true
+    },
+    {
+      "name": "midi_performance_edit_pending",
+      "source": "status.midi_performance_edit_pending",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_high_water",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].high_water",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_rejected",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].rejected",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_aborted",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].aborted",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_undeliverable",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].undeliverable",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_max_gap_us",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].max_gap_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_max_arm_us",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].max_arm_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_generated_rejected",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].generated_rejected",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_max_generated_late_us",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].max_generated_late_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_din_generated_late",
+      "source": "status.midi_tx[SLATE_MIDI_DIN].generated_late",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_high_water",
+      "source": "status.midi_tx[SLATE_MIDI_USB].high_water",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_rejected",
+      "source": "status.midi_tx[SLATE_MIDI_USB].rejected",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_aborted",
+      "source": "status.midi_tx[SLATE_MIDI_USB].aborted",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_undeliverable",
+      "source": "status.midi_tx[SLATE_MIDI_USB].undeliverable",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_max_gap_us",
+      "source": "status.midi_tx[SLATE_MIDI_USB].max_gap_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_max_arm_us",
+      "source": "status.midi_tx[SLATE_MIDI_USB].max_arm_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_generated_rejected",
+      "source": "status.midi_tx[SLATE_MIDI_USB].generated_rejected",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_max_generated_late_us",
+      "source": "status.midi_tx[SLATE_MIDI_USB].max_generated_late_us",
+      "timing": true
+    },
+    {
+      "name": "midi_tx_usb_generated_late",
+      "source": "status.midi_tx[SLATE_MIDI_USB].generated_late",
+      "timing": true
+    },
+    {
+      "name": "filter_state_resets",
+      "source": "status.filter_state_resets",
+      "timing": true
+    },
+    {
+      "name": "version",
+      "source": "snapshot_version",
+      "timing": false
+    },
+    {
+      "name": "captured_us",
+      "source": "now_us",
+      "timing": false
+    },
+    {
+      "name": "timing_available",
+      "source": "status.timing_available",
+      "timing": false
+    },
+    {
+      "name": "block_budget_cycles",
+      "source": "SLATE_AUDIO_BLOCK_CYCLES",
+      "timing": false
+    },
+    {
+      "name": "underrun_frames",
+      "source": "status.audio.underrun_frames",
+      "timing": false
+    },
+    {
+      "name": "underrun_episodes",
+      "source": "status.audio.underrun_episodes",
+      "timing": false
+    },
+    {
+      "name": "audio_faults",
+      "source": "status.audio.output_faults",
+      "timing": false
+    },
+    {
+      "name": "protected_high_water",
+      "source": "status.midi_protected_high_water",
+      "timing": false
+    },
+    {
+      "name": "usb_faults",
+      "source": "status.usb.faults",
+      "timing": false
+    },
+    {
+      "name": "producer_deadline_misses",
+      "source": "status.producer_deadline_misses",
+      "timing": false
+    },
+    {
+      "name": "foreground_overruns",
+      "source": "status.foreground_overruns",
+      "timing": false
+    },
+    {
+      "name": "encoder_events",
+      "source": "status.encoder_events",
+      "timing": false
+    },
+    {
+      "name": "button_events",
+      "source": "status.button_events",
+      "timing": false
+    },
+    {
+      "name": "panel_loss",
+      "source": "status.panel_loss",
+      "timing": false
+    },
+    {
+      "name": "panel_invalid",
+      "source": "status.panel_invalid",
+      "timing": false
+    },
+    {
+      "name": "dac_current_cycles",
+      "source": "scopes[SLATE_TIMING_DAC_ISR].current",
+      "timing": true
+    },
+    {
+      "name": "dac_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_DAC_ISR].maximum",
+      "timing": true
+    },
+    {
+      "name": "dac_samples",
+      "source": "scopes[SLATE_TIMING_DAC_ISR].samples",
+      "timing": true
+    },
+    {
+      "name": "dac_sequence",
+      "source": "scopes[SLATE_TIMING_DAC_ISR].sequence",
+      "timing": true
+    },
+    {
+      "name": "producer_current_cycles",
+      "source": "scopes[SLATE_TIMING_PRODUCER].current",
+      "timing": true
+    },
+    {
+      "name": "producer_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_PRODUCER].maximum",
+      "timing": true
+    },
+    {
+      "name": "producer_samples",
+      "source": "scopes[SLATE_TIMING_PRODUCER].samples",
+      "timing": true
+    },
+    {
+      "name": "producer_sequence",
+      "source": "scopes[SLATE_TIMING_PRODUCER].sequence",
+      "timing": true
+    },
+    {
+      "name": "block_prepare_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_BLOCK_PREPARE].maximum",
+      "timing": true
+    },
+    {
+      "name": "event_collection_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_EVENT_COLLECTION].maximum",
+      "timing": true
+    },
+    {
+      "name": "event_render_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_EVENT_RENDER].maximum",
+      "timing": true
+    },
+    {
+      "name": "output_conversion_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_OUTPUT_CONVERSION].maximum",
+      "timing": true
+    },
+    {
+      "name": "foreground_current_cycles",
+      "source": "scopes[SLATE_TIMING_FOREGROUND].current",
+      "timing": true
+    },
+    {
+      "name": "foreground_maximum_cycles",
+      "source": "scopes[SLATE_TIMING_FOREGROUND].maximum",
+      "timing": true
+    },
+    {
+      "name": "foreground_samples",
+      "source": "scopes[SLATE_TIMING_FOREGROUND].samples",
+      "timing": true
+    },
+    {
+      "name": "foreground_sequence",
+      "source": "scopes[SLATE_TIMING_FOREGROUND].sequence",
+      "timing": true
+    },
+    {
+      "name": "din_accepted",
+      "source": "status.midi[SLATE_MIDI_DIN].accepted",
+      "timing": false
+    },
+    {
+      "name": "din_raw_loss",
+      "source": "status.midi[SLATE_MIDI_DIN].capture.lost",
+      "timing": false
+    },
+    {
+      "name": "din_io_faults",
+      "source": "status.midi[SLATE_MIDI_DIN].capture.faults",
+      "timing": false
+    },
+    {
+      "name": "din_raw_high_water",
+      "source": "status.midi[SLATE_MIDI_DIN].capture.high_water",
+      "timing": false
+    },
+    {
+      "name": "din_event_loss",
+      "source": "status.midi[SLATE_MIDI_DIN].loss",
+      "timing": false
+    },
+    {
+      "name": "din_malformed",
+      "source": "status.midi[SLATE_MIDI_DIN].malformed",
+      "timing": false
+    },
+    {
+      "name": "din_event_high_water",
+      "source": "status.midi[SLATE_MIDI_DIN].high_water",
+      "timing": false
+    },
+    {
+      "name": "din_generation",
+      "source": "status.midi[SLATE_MIDI_DIN].capture.generation",
+      "timing": false
+    },
+    {
+      "name": "usb_accepted",
+      "source": "status.midi[SLATE_MIDI_USB].accepted",
+      "timing": false
+    },
+    {
+      "name": "usb_raw_loss",
+      "source": "status.midi[SLATE_MIDI_USB].capture.lost",
+      "timing": false
+    },
+    {
+      "name": "usb_io_faults",
+      "source": "status.midi[SLATE_MIDI_USB].capture.faults",
+      "timing": false
+    },
+    {
+      "name": "usb_raw_high_water",
+      "source": "status.midi[SLATE_MIDI_USB].capture.high_water",
+      "timing": false
+    },
+    {
+      "name": "usb_event_loss",
+      "source": "status.midi[SLATE_MIDI_USB].loss",
+      "timing": false
+    },
+    {
+      "name": "usb_malformed",
+      "source": "status.midi[SLATE_MIDI_USB].malformed",
+      "timing": false
+    },
+    {
+      "name": "usb_event_high_water",
+      "source": "status.midi[SLATE_MIDI_USB].high_water",
+      "timing": false
+    },
+    {
+      "name": "usb_generation",
+      "source": "status.midi[SLATE_MIDI_USB].capture.generation",
+      "timing": false
+    },
+    {
+      "name": "usb_setups",
+      "source": "status.usb.setups",
+      "timing": false
+    },
+    {
+      "name": "usb_in_completions",
+      "source": "status.usb.in_completions",
+      "timing": false
+    },
+    {
+      "name": "usb_control_stage",
+      "source": "status.usb.control_stage",
+      "timing": false
+    },
+    {
+      "name": "usb_request",
+      "source": "status.usb.request",
+      "timing": false
+    },
+    {
+      "name": "usb_value",
+      "source": "status.usb.value",
+      "timing": false
+    },
+    {
+      "name": "producer_margin_cycles",
+      "source": "producer_margin_cycles",
+      "timing": true
+    },
+    {
+      "name": "next_pause_transaction",
+      "source": "next_pause_transaction",
+      "timing": true
+    },
+    {
+      "name": "timbre_a_engine",
+      "source": "status.timbre_a.engine",
+      "timing": false
+    },
+    {
+      "name": "timbre_a_members",
+      "source": "status.timbre_a.members",
+      "timing": false
+    },
+    {
+      "name": "timbre_a_held",
+      "source": "status.timbre_a.held",
+      "timing": false
+    },
+    {
+      "name": "timbre_a_selected_key",
+      "source": "status.timbre_a.selected_key",
+      "timing": false
+    },
+    {
+      "name": "timbre_a_state_word",
+      "source": "status.timbre_a.state_word",
+      "timing": false
+    },
+    {
+      "name": "timbre_a_event_word",
+      "source": "status.timbre_a.event_word",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_engine",
+      "source": "status.timbre_b.engine",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_members",
+      "source": "status.timbre_b.members",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_held",
+      "source": "status.timbre_b.held",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_selected_key",
+      "source": "status.timbre_b.selected_key",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_state_word",
+      "source": "status.timbre_b.state_word",
+      "timing": false
+    },
+    {
+      "name": "timbre_b_event_word",
+      "source": "status.timbre_b.event_word",
+      "timing": false
+    },
+    {
+      "name": "rejection_pair",
+      "source": "status.rejection_pair",
+      "timing": false
+    },
+    {
+      "name": "stack_high_water_bytes",
+      "source": "status.stack_high_water_bytes",
+      "timing": true
+    },
+    {
+      "name": "clipped_samples",
+      "source": "status.output_safety.clipped_samples",
+      "timing": true
+    },
+    {
+      "name": "non_finite_samples",
+      "source": "status.output_safety.non_finite_samples",
+      "timing": true
+    },
+    {
+      "name": "conversion_saturations",
+      "source": "status.output_safety.conversion_saturations",
+      "timing": true
+    }
+  ],
+  "fields": [
+    "version",
+    "captured_us",
+    "timing_available",
+    "block_budget_cycles",
+    "dac_current_cycles",
+    "dac_maximum_cycles",
+    "dac_samples",
+    "producer_current_cycles",
+    "producer_maximum_cycles",
+    "producer_samples",
+    "foreground_current_cycles",
+    "foreground_maximum_cycles",
+    "foreground_samples",
+    "underrun_frames",
+    "underrun_episodes",
+    "audio_faults",
+    "producer_deadline_misses",
+    "foreground_overruns",
+    "encoder_events",
+    "button_events",
+    "panel_loss",
+    "panel_invalid",
+    "din_accepted",
+    "din_raw_loss",
+    "din_io_faults",
+    "din_raw_high_water",
+    "din_event_loss",
+    "din_malformed",
+    "din_event_high_water",
+    "din_generation",
+    "usb_accepted",
+    "usb_raw_loss",
+    "usb_io_faults",
+    "usb_raw_high_water",
+    "usb_event_loss",
+    "usb_malformed",
+    "usb_event_high_water",
+    "usb_generation",
+    "protected_high_water",
+    "usb_faults",
+    "dac_sequence",
+    "producer_sequence",
+    "foreground_sequence",
+    "next_pause_transaction",
+    "timbre_a_state_word",
+    "timbre_a_event_word",
+    "timbre_b_state_word",
+    "timbre_b_event_word"
+  ],
+  "phase_fields": [
+    "version",
+    "captured_us",
+    "timing_available",
+    "block_budget_cycles",
+    "producer_maximum_cycles",
+    "block_prepare_maximum_cycles",
+    "event_collection_maximum_cycles",
+    "event_render_maximum_cycles",
+    "output_conversion_maximum_cycles",
+    "next_pause_transaction",
+    "stack_high_water_bytes",
+    "clipped_samples",
+    "non_finite_samples",
+    "conversion_saturations",
+    "filter_state_resets"
+  ],
+  "workload_fields": [
+    "version",
+    "requested_selector",
+    "staged_timbre_mask",
+    "exact_active_values_match_mask",
+    "receive_channel_match_mask",
+    "failure_code",
+    "generation_a_low",
+    "generation_a_high",
+    "generation_b_low",
+    "generation_b_high"
+  ],
+  "display": {
+    "title": "STATUS    PUSH:RESET",
+    "unavailable_title": "STATUS   UNAVAILABLE",
+    "cycles_column": 6,
+    "load_column": 13,
+    "cycles_label": "CYCLES",
+    "load_label": "LOAD %",
+    "current_label": "NOW",
+    "worst_label": "WORST"
+  },
+  "profile": {
+    "version": 5,
+    "event_offset_words": 3,
+    "groups": {
+      "baseline": 0,
+      "engine": 1,
+      "dsp": 2,
+      "foreground": 4,
+      "dsp_detail": 8,
+      "runtime_detail": 16
+    },
+    "scopes": [
+      {
+        "id": 0,
+        "name": "dac_isr",
+        "group": "baseline",
+        "unit": "lifetime",
+        "parent": -1
+      },
+      {
+        "id": 1,
+        "name": "producer",
+        "group": "baseline",
+        "unit": "block",
+        "parent": -1
+      },
+      {
+        "id": 2,
+        "name": "foreground",
+        "group": "baseline",
+        "unit": "slice",
+        "parent": -1
+      },
+      {
+        "id": 3,
+        "name": "block_prepare",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 4,
+        "name": "event_collection",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 5,
+        "name": "event_render",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 6,
+        "name": "output_conversion",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 7,
+        "name": "a_prepare",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 8,
+        "name": "b_prepare",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 9,
+        "name": "a_render",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 5
+      },
+      {
+        "id": 10,
+        "name": "b_render",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 5
+      },
+      {
+        "id": 11,
+        "name": "usb",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 12,
+        "name": "midi",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 13,
+        "name": "diagnostics",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 14,
+        "name": "panel",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 15,
+        "name": "display",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 16,
+        "name": "status",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 17,
+        "name": "a_pitch_span",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 18,
+        "name": "b_pitch_span",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 19,
+        "name": "a_source",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 20,
+        "name": "b_source",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 21,
+        "name": "a_utility",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 22,
+        "name": "b_utility",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 23,
+        "name": "a_lowpass",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 24,
+        "name": "b_lowpass",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 25,
+        "name": "a_envelope_vca",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 26,
+        "name": "b_envelope_vca",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 27,
+        "name": "note_action",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 28,
+        "name": "collector_commit",
+        "group": "baseline",
+        "unit": "block",
+        "parent": -1
+      },
+      {
+        "id": 29,
+        "name": "a_source_prepare",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 17
+      },
+      {
+        "id": 30,
+        "name": "b_source_prepare",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 18
+      },
+      {
+        "id": 31,
+        "name": "a_control_destinations",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 32,
+        "name": "b_control_destinations",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 33,
+        "name": "pitch_conversion",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 34,
+        "name": "envelope_note_action",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 35,
+        "name": "note_admission",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 36,
+        "name": "note_release",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 37,
+        "name": "host",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 38,
+        "name": "preset_adoption",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 39,
+        "name": "host_controller",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 40,
+        "name": "sector_wait",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 41,
+        "name": "fat_traversal",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 42,
+        "name": "record_io",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 43,
+        "name": "record_codec",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 44,
+        "name": "preset_snapshot",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 45,
+        "name": "scratch_dsp_a",
+        "group": "dsp_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 46,
+        "name": "scratch_dsp_b",
+        "group": "dsp_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 47,
+        "name": "scratch_runtime_a",
+        "group": "runtime_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 48,
+        "name": "scratch_runtime_b",
+        "group": "runtime_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 49,
+        "name": "midi_input",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 50,
+        "name": "midi_public",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 51,
+        "name": "midi_transmit",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 52,
+        "name": "midi_edit_resolve",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 53,
+        "name": "midi_edit_apply",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 54,
+        "name": "midi_edit_stage",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 53
+      },
+      {
+        "id": 55,
+        "name": "status_sample",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 56,
+        "name": "status_render",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 57,
+        "name": "status_frame",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 58,
+        "name": "edit_compile",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 54
+      },
+      {
+        "id": 59,
+        "name": "edit_prepare",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 54
+      },
+      {
+        "id": 60,
+        "name": "scratch_foreground_a",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 61,
+        "name": "scratch_foreground_b",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 2
+      }
+    ],
+    "histogram_percent": [
+      25,
+      40,
+      50,
+      60,
+      65,
+      75,
+      100
+    ],
+    "reference_cycles": {
+      "dual_sub": 96000,
+      "full_instrument": 121508
+    },
+    "states": [
+      "idle",
+      "armed",
+      "active",
+      "frozen"
+    ],
+    "flags": {
+      "available": 1,
+      "overflow": 2,
+      "conversion_fault": 4
+    },
+    "block_flags": {
+      "control_publication": 1,
+      "binding_transition": 2,
+      "note_transition": 4,
+      "retrigger": 8,
+      "recovery": 16,
+      "wavetable_fade": 32,
+      "wavetable_dual_fade": 64
+    },
+    "wire": {
+      "tag": 1179603536,
+      "header_fields": [
+        "tag",
+        "version",
+        "schema_id",
+        "epoch",
+        "state",
+        "groups",
+        "flags",
+        "page_index",
+        "page_count"
+      ],
+      "metadata_fields": [
+        "blocks",
+        "first_block",
+        "last_block",
+        "scope_count",
+        "a_engine",
+        "b_engine",
+        "core_clock_hz",
+        "block_frames",
+        "block_budget_cycles",
+        "admission_block",
+        "admission_context",
+        "admission_offsets_0",
+        "maximum_deferred_event_age_us"
+      ],
+      "peak_fields": [
+        "block",
+        "cycles",
+        "events",
+        "segments",
+        "flags",
+        "a_engine",
+        "b_engine",
+        "a_members",
+        "b_members",
+        "a_invocations",
+        "b_invocations",
+        "a_frames",
+        "b_frames",
+        "event_timbres",
+        "event_offsets_0"
+      ],
+      "statistics_fields": [
+        "scope",
+        "cycles_low",
+        "cycles_high",
+        "invocations",
+        "active_blocks",
+        "maximum_cycles",
+        "processed_frames"
+      ]
+    }
+  },
+  "parameter": {
+    "constants": {
+      "tag": 1396920369,
+      "request_payload_bytes": 10,
+      "timbre_offset": 1,
+      "parameter_offset": 2,
+      "value_offset": 6
+    },
+    "fields": [
+      "tag",
+      "result",
+      "timbre",
+      "parameter",
+      "value_bits",
+      "generation_low",
+      "generation_high"
+    ],
+    "results": [
+      "success",
+      "busy",
+      "invalid"
+    ]
+  }
+}

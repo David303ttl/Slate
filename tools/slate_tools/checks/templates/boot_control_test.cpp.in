@@ -1,0 +1,92 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "control.h"
+#include "reset_contract.h"
+#include "memory_layout.h"
+#include <assert.h>
+#include <initializer_list>
+#include <stdio.h>
+#include <string.h>
+static uint8_t bytes[SLATE_LAYOUT_FLASH_APPLICATION_SIZE_BYTES];
+struct Reader { uint32_t size, reads; bool broken; };
+bool read(void* p,uint32_t offset,uint8_t* dest,uint32_t count) {
+ auto& r=*static_cast<Reader*>(p);++r.reads;
+ if(r.broken || offset>r.size || count>r.size-offset) return false;
+ for(uint32_t i=0;i<count;++i) dest[i]=bytes[offset+i];
+ return true;
+}
+struct Trace {uint32_t now,index,release;bool fail_sample,fail_wait;};
+bool sample(void* p,slate_panel_state& s) {auto& t=*static_cast<Trace*>(p);s={static_cast<uint8_t>(t.index++!=t.release),0,3};return !t.fail_sample;}
+uint32_t time(void* p) {return static_cast<Trace*>(p)->now;}
+bool wait(void* p,uint32_t us) {auto& t=*static_cast<Trace*>(p);t.now+=us;return !t.fail_wait;}
+int main(int argc,char** argv) {
+ assert(argc==2);FILE* f=fopen(argv[1],"rb");assert(f);
+ Reader r={static_cast<uint32_t>(fread(bytes,1,sizeof(bytes),f)),0,false};fclose(f);
+ slate::ImageReader reader={&r,read};slate::ImageWorkspace workspace;
+ for(uint32_t action=0;action<=2;++action) for(bool held:{false,true}) {
+  auto d=slate::select_boot(action,held,true,reader,workspace);
+  assert(d.action==(action==2?slate::BootAction::rom_dfu:(held || action==1?slate::BootAction::maintenance:slate::BootAction::application)));
+ }
+ assert(slate::select_boot(0,false,false,reader,workspace).action==slate::BootAction::maintenance);
+ r.broken=true;assert(slate::select_boot(0,false,true,reader,workspace).action==slate::BootAction::maintenance);r.broken=false;
+ slate::MaintenanceState s={0,slate::MaintenanceView::list,true,true,slate::ImageReason::valid,false};
+ auto event=slate::MenuInput{1,true,false,false};
+ assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::maintenance && s.selected==0);
+ event.released=true;slate::process_menu(s,event,reader,workspace);assert(!s.suppress && s.selected==0);
+ event={0,true,false,false};
+ auto before=r.reads;assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::application && r.reads>before);
+ before=r.reads;r.broken=true;
+ assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::maintenance && r.reads>before);r.broken=false;
+ event={0,false,true,false};slate::process_menu(s,event,reader,workspace);assert(s.view==slate::MaintenanceView::list);
+ s.selected=1;event={0,true,false,false};
+ assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::usb_drive);
+ {
+  s.selected=2;event={0,true,false,false};before=r.reads;
+  assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::firmware_update);
+  assert(!s.unavailable && r.reads==before);
+  s.platform_ok=false;
+  assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::maintenance);
+  assert(s.view==slate::MaintenanceView::notice && r.reads==before);
+  s.platform_ok=true;
+  event={0,false,true,false};slate::process_menu(s,event,reader,workspace);
+ }
+ s.selected=static_cast<uint32_t>(slate::MaintenanceAction::rom_dfu);
+ event={0,true,false,false};slate::process_menu(s,event,reader,workspace);assert(s.view==slate::MaintenanceView::confirmation);
+ event={0,false,true,false};slate::process_menu(s,event,reader,workspace);assert(s.view==slate::MaintenanceView::list);
+ event={0,true,false,false};slate::process_menu(s,event,reader,workspace);
+ assert(slate::process_menu(s,event,reader,workspace).action==slate::BootAction::rom_dfu);
+ for(unsigned view=0;view<3;++view) for(unsigned reason=0;reason<slate::maintenance_reason_count;++reason) for(unsigned selection=0;selection<slate::maintenance_action_count;++selection) {
+  s.view=static_cast<slate::MaintenanceView>(view);s.reason=static_cast<slate::ImageReason>(reason);s.selected=selection;
+  struct {char before;char cells[80];char after;} buffer={'!',{},'?'};
+  slate::render_maintenance(s,buffer.cells);assert(buffer.before=='!' && buffer.after=='?');
+  for(char c:buffer.cells) assert(c>=32 && c<=126);
+ }
+ for(uint32_t release=0;release<=51;++release) {
+  Trace t={UINT32_MAX-25000,0,release,false,false};bool held=false;
+  assert(slate::sample_entry({&t,sample,time,wait},held));assert(held==(release==51));assert(t.index==51);
+ }
+ for(bool sample_fails:{false,true}) {
+  Trace t={0,0,UINT32_MAX,sample_fails,!sample_fails};bool held=true;
+  assert(!slate::sample_entry({&t,sample,time,wait},held) && !held);
+ }
+ slate::PanelInput input;slate_panel_state raw={1,1,3};
+ slate::initialize_input(input,raw,UINT32_MAX-5000);
+ auto e=slate::scan_input(input,raw,0);assert(!e.back && !e.confirm && !e.released);
+ raw={0,0,3};e=slate::scan_input(input,raw,100);assert(!e.released);
+ e=slate::scan_input(input,raw,10100);assert(e.released);
+ raw.push=1;e=slate::scan_input(input,raw,10200);assert(!e.confirm);
+ raw.push=0;e=slate::scan_input(input,raw,10300);assert(!e.confirm);
+ raw.push=1;e=slate::scan_input(input,raw,10400);assert(!e.confirm);
+ e=slate::scan_input(input,raw,20400);assert(e.confirm);
+ e=slate::scan_input(input,raw,30400);assert(!e.confirm);
+ const uint8_t clockwise[]={1,0,2,3};int movements=0;
+ for(auto phase:clockwise) {raw.encoder=phase;movements+=slate::scan_input(input,raw,40000).browse;}
+ assert(movements==1);
+ const uint8_t counterclockwise[]={2,0,1,3};int reverse=0;
+ for(auto phase:counterclockwise) {raw.encoder=phase;reverse+=slate::scan_input(input,raw,40000).browse;}
+ assert(reverse==-1);
+ raw.encoder=0;assert(slate::scan_input(input,raw,40000).browse==0);
+ raw.encoder=3;assert(slate::scan_input(input,raw,40000).browse==0);
+ puts("PASS boot selection/menu, entry endpoints/wrap/failures, debounce and quadrature");
+}

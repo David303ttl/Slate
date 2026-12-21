@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "increment_limit_percent": 45,
+  "harmonic_numerator": 2147483647,
+  "pcm_unit_codes": 32767,
+  "builtin_saw_row_samples": [1024, 1024, 512, 512, 256, 256, 256, 256, 128, 128, 128, 128, 64, 64, 64, 64, 64, 64]
+}

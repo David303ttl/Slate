@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+banks/SLATE/**/*.SLT binary
+banks/SLATE/**/*.BIN binary

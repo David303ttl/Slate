@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "data_bits": 7,
+  "public_sysex": {
+    "manufacturer": [125],
+    "model": 2,
+    "device": 1,
+    "version": 1,
+    "reply_bit": 64,
+    "max_body_bytes": 192,
+    "session_generation_bytes": 4,
+    "transfer_max_sources": {
+      "program": "program_portable_max_bytes",
+      "pattern": "pattern_portable_max_bytes"
+    },
+    "idle_timeout_us": 5000000,
+    "absolute_timeout_us": 30000000,
+    "receipt_timeout_us": 10000000,
+    "reset_token_timeout_us": 2000000,
+    "confirm_timeout_us": 10000000,
+    "reply_defer_timeout_us": 20000,
+    "public_scalar_band": {"first": 16384, "count": 256},
+    "targets": {"device": 0, "a": 1, "b": 2, "shared": 3, "pattern": 4},
+    "statuses": {
+      "ok": 0, "busy": 1, "invalid": 2, "unsupported": 3, "rejected": 4,
+      "sequence": 5, "staged": 6, "confirm": 7, "cancelled": 8
+    },
+    "commands": {
+      "identify": {
+        "code": 1, "group": "identity", "usb_only": false, "targets": ["device"],
+        "request": ["empty"], "reply": ["identify_reply"]
+      },
+      "parameter_read": {
+        "code": 2, "group": "editor", "usb_only": false, "targets": ["a", "b", "shared", "device"],
+        "request": ["parameter_read_request"], "reply": ["parameter_read_reply"]
+      },
+      "parameter_write": {
+        "code": 3, "group": "editor", "usb_only": false, "targets": ["a", "b", "shared", "device"],
+        "request": ["parameter_write_request"], "reply": ["parameter_write_reply"], "confirm": true
+      },
+      "export_begin": {
+        "code": 4, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["session", "export_begin_pattern_request"], "reply": ["object_length"]
+      },
+      "export_chunk": {
+        "code": 5, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["session"], "reply": ["export_chunk_reply"]
+      },
+      "import_begin": {
+        "code": 6, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["import_begin_sound_request", "import_begin_pattern_request"], "reply": ["empty"]
+      },
+      "import_chunk": {
+        "code": 7, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["import_chunk_request"], "reply": ["empty"]
+      },
+      "import_commit": {
+        "code": 8, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["session"], "reply": ["empty"], "confirm": true
+      },
+      "abort": {
+        "code": 9, "group": "presets", "usb_only": false, "targets": ["a", "b", "pattern"],
+        "request": ["session"], "reply": ["empty"]
+      },
+      "library_action": {
+        "code": 10, "group": "presets", "usb_only": false, "targets": ["a", "b", "device", "pattern"],
+        "request": ["library_program", "library_program_named", "library_project",
+                    "library_pattern", "library_pattern_slot", "library_pattern_named"],
+        "reply": ["empty"], "confirm": true
+      },
+      "pattern_status": {
+        "code": 11, "group": "editor", "usb_only": false, "targets": ["pattern"],
+        "request": ["pattern_selector"], "reply": ["pattern_status_reply"]
+      },
+      "live_status": {
+        "code": 12, "group": "editor", "usb_only": false, "targets": ["device"],
+        "request": ["empty"], "reply": ["live_status_reply"]
+      },
+      "sequencer_action": {
+        "code": 13, "group": "editor", "usb_only": false, "targets": ["shared"],
+        "request": ["sequencer_action_request"], "reply": ["sequencer_action_reply"]
+      },
+      "rom_dfu": {
+        "code": 14, "group": "editor", "usb_only": false, "targets": ["device"],
+        "request": ["empty", "reset_token"], "reply": ["reset_token"]
+      },
+      "usb_audio": {
+        "code": 15, "group": "editor", "usb_only": false, "targets": ["device"],
+        "request": ["empty", "usb_audio_request"], "reply": ["usb_audio_reply"]
+      },
+      "panel": {
+        "code": 16, "group": "editor", "usb_only": true, "targets": ["device"],
+        "request": ["empty", "panel_event"], "reply": ["panel_reply"]
+      },
+      "reboot": {
+        "code": 17, "group": "editor", "usb_only": true, "targets": ["device"],
+        "request": ["empty", "reset_token"], "reply": ["reset_token"]
+      },
+      "session_renew": {
+        "code": 18, "group": "editor", "usb_only": true, "targets": ["device"],
+        "request": ["session_renew_request"], "reply": ["session_renew_reply"]
+      },
+      "asset_list": {
+        "code": 19, "group": "editor", "usb_only": true, "targets": ["device"],
+        "request": ["asset_list_request"], "reply": ["asset_list_reply"]
+      },
+      "catalog_list": {
+        "code": 20, "group": "presets", "usb_only": true, "targets": ["device"],
+        "request": ["catalog_list_request", "catalog_banks_request"],
+        "reply": ["catalog_project_reply", "catalog_program_reply", "catalog_pattern_reply", "catalog_banks_reply"]
+      },
+      "device_action": {
+        "code": 21, "group": "editor", "usb_only": true, "targets": ["device"],
+        "request": ["device_action_request"], "reply": ["empty"], "confirm": true
+      },
+      "confirm_decision": {
+        "code": 22, "group": "original", "usb_only": true,
+        "targets": ["device", "a", "b", "shared", "pattern"],
+        "request": ["confirm_decision_request"], "reply": null
+      }
+    },
+    "layouts": {
+      "empty": [],
+      "session": [["session_generation", "u32"]],
+      "reset_token": [["token", "bytes:4"]],
+      "object_length": [["object_length", "u32"]],
+      "export_chunk_reply": [["data", "bytes:*"]],
+      "pattern_selector": [["kind", "u8"], ["timbre", "u8"], ["slot", "u8"]],
+      "pattern_identity": [
+        ["kind", "u8"], ["timbre", "u8"], ["slot", "u8"], ["incarnation", "u32"], ["revision", "u32"]
+      ],
+      "confirm": [
+        ["confirm_token", "u32"], ["reason", "u8"], ["target", "u8"], ["kind", "u8"], ["bank", "u8"],
+        ["slot_or_project", "u8"], ["observed_revision", "u32"], ["media_epoch", "u32"]
+      ],
+      "identify_reply": [
+        ["command_bitmap", "u64"], ["max_body_bytes", "u16"], ["program_max_bytes", "u32"],
+        ["pattern_max_bytes", "u32"], ["pattern_kind_mask", "u32"], ["feature_flags", "u32"],
+        ["catalog_sha256", "bytes:32"], ["session_generation", "u32"]
+      ],
+      "parameter_address": [["address", "u16"]],
+      "scalar_record": [["codec", "u8"], ["length", "u8"], ["value", "bytes:*"]],
+      "parameter_read_request": [["addresses", "parameter_address*"]],
+      "parameter_read_reply": [["count", "u8"], ["entries", "bytes:*"]],
+      "parameter_write_request": [
+        ["session_generation", "u32"], ["address", "u16"], ["guard_a", "u32"], ["guard_b", "u32"],
+        ["codec", "u8"], ["length", "u8"], ["value", "bytes:*"]
+      ],
+      "parameter_write_reply": [
+        ["flags", "u8"], ["codec", "u8"], ["length", "u8"], ["value", "bytes:*"]
+      ],
+      "export_begin_pattern_request": [["session_generation", "u32"], ["identity", "pattern_identity"]],
+      "import_begin_sound_request": [
+        ["session_generation", "u32"], ["expected_sound_incarnation", "u32"],
+        ["expected_sound_revision", "u32"], ["object_length", "u32"]
+      ],
+      "import_begin_pattern_request": [
+        ["session_generation", "u32"], ["identity", "pattern_identity"], ["object_length", "u32"]
+      ],
+      "import_chunk_request": [["session_generation", "u32"], ["data", "bytes:*"]],
+      "library_header": [
+        ["session_generation", "u32"], ["kind", "u8"], ["action", "u8"], ["expected_project", "u8"],
+        ["expected_media_epoch", "u32"]
+      ],
+      "library_program": [
+        ["header", "library_header"], ["bank", "u8"], ["slot", "u8"], ["expected_sound_incarnation", "u32"],
+        ["expected_sound_revision", "u32"]
+      ],
+      "library_program_named": [
+        ["header", "library_header"], ["bank", "u8"], ["slot", "u8"], ["expected_sound_incarnation", "u32"],
+        ["expected_sound_revision", "u32"], ["name", "text:20"]
+      ],
+      "library_project": [["header", "library_header"], ["target_project", "u8"]],
+      "library_pattern": [["header", "library_header"], ["identity", "pattern_identity"]],
+      "library_pattern_slot": [
+        ["header", "library_header"], ["identity", "pattern_identity"], ["bank", "u8"], ["slot", "u8"]
+      ],
+      "library_pattern_named": [
+        ["header", "library_header"], ["identity", "pattern_identity"], ["bank", "u8"], ["slot", "u8"],
+        ["name", "text:15"]
+      ],
+      "pattern_resident": [["slot", "u8"], ["incarnation", "u32"], ["revision", "u32"]],
+      "pattern_working": [["incarnation", "u32"], ["revision", "u32"]],
+      "pattern_library_source": [["source_kind", "u8"], ["bank", "u8"], ["slot", "u8"]],
+      "pattern_status_reply": [
+        ["selector", "pattern_selector"], ["playing", "pattern_resident"], ["editor", "pattern_resident"],
+        ["staged", "pattern_resident"], ["queued", "pattern_resident"], ["pending", "u8"], ["job", "u8"],
+        ["working", "pattern_working*16"], ["active_library", "pattern_library_source"],
+        ["queued_library", "pattern_library_source"]
+      ],
+      "live_status_header": [
+        ["session_generation", "u32"], ["active_project", "u8"], ["media_epoch", "u32"],
+        ["media_status", "u8"], ["transport_state", "u8"], ["clock_source", "u8"],
+        ["stored_bpm", "f32"], ["device_flags", "u8"], ["capture_owner", "u8"],
+        ["capture_flags", "u8"], ["capture_length", "u8"], ["pending_confirm_token", "u32"],
+        ["pending_confirm_reason", "u8"], ["pending_confirm_target", "u8"],
+        ["asset_pending", "u8"], ["config_revision", "u32"]
+      ],
+      "asset_selection": [["bank_number", "u8"], ["kind", "u8"], ["frame_count", "u8"], ["effective_frame", "u8"]],
+      "live_status_timbre": [
+        ["active_engine", "u8"], ["sound_incarnation", "u32"], ["sound_revision", "u32"],
+        ["state_flags", "u8"], ["seq_mode", "u8"], ["seq_trigger", "u8"], ["working_length", "u8"],
+        ["active_length", "u8"], ["active_playhead", "u8"], ["pending_class", "u8"],
+        ["phrase_identity", "u32"], ["source_steps", "u32"], ["consumed_events", "u32"],
+        ["program_bank", "u8"], ["program_slot", "u8"], ["sound_name", "text:20"],
+        ["wavetable_selections", "asset_selection*4"],
+        ["morph_bank", "u8"], ["morph_slot", "u8"], ["morph_state", "u8"]
+      ],
+      "live_status_reply": [["header", "live_status_header"], ["timbre", "live_status_timbre*2"]],
+      "sequencer_action_request": [
+        ["session_generation", "u32"], ["action", "u8"], ["timbre", "u8"], ["index", "u8"],
+        ["expected_phrase_identity", "u32"]
+      ],
+      "sequencer_action_reply": [["resulting_phrase_identity", "u32"]],
+      "usb_audio_request": [["enabled", "u8"]],
+      "usb_audio_reply": [["enabled", "u8"], ["reconnecting", "u8"], ["failed", "u8"]],
+      "panel_event": [["kind", "u8"], ["control", "u8"], ["value", "u8"]],
+      "panel_reply": [["cells", "text:80"]],
+      "session_renew_request": [["expected_generation", "u32"]],
+      "session_renew_reply": [["session_generation", "u32"]],
+      "asset_list_request": [["start_index", "u8"], ["max_count", "u8"], ["expected_media_epoch", "u32"]],
+      "asset_entry": [["bank_number", "u8"], ["kind", "u8"], ["frame_count", "u8"], ["name", "text:16"]],
+      "asset_list_reply": [
+        ["media_epoch", "u32"], ["start_index", "u8"], ["scanned_count", "u8"],
+        ["returned_count", "u8"], ["entries", "asset_entry*"]
+      ],
+      "catalog_list_request": [
+        ["kind", "u8"], ["bank", "u8"], ["start_slot", "u8"], ["max_entries", "u8"], ["expected_project", "u8"],
+        ["expected_media_epoch", "u32"]
+      ],
+      "catalog_banks_request": [["kind", "u8"], ["expected_project", "u8"], ["expected_media_epoch", "u32"]],
+      "catalog_header": [
+        ["kind", "u8"], ["active_project", "u8"], ["bank", "u8"], ["media_epoch", "u32"], ["total_slots", "u8"],
+        ["returned_count", "u8"], ["media_error", "u8"]
+      ],
+      "catalog_project_entry": [["project", "u8"], ["flags", "u8"], ["reserved", "u16"]],
+      "catalog_program_entry": [["slot", "u8"], ["flags_engine", "u8"], ["name", "text:20"], ["category", "u8"]],
+      "catalog_pattern_entry": [["slot", "u8"], ["flags", "u8"], ["name", "text:15"]],
+      "catalog_project_reply": [["header", "catalog_header"], ["entries", "catalog_project_entry*"]],
+      "catalog_program_reply": [["header", "catalog_header"], ["entries", "catalog_program_entry*"]],
+      "catalog_pattern_reply": [["header", "catalog_header"], ["entries", "catalog_pattern_entry*"]],
+      "catalog_banks_reply": [["header", "catalog_header"], ["bitmap", "bytes:16"]],
+      "device_action_request": [["session_generation", "u32"], ["action", "u8"]],
+      "confirm_decision_request": [
+        ["session_generation", "u32"], ["confirm_token", "u32"], ["decision", "u8"]
+      ]
+    },
+    "library_families": {
+      "program": {
+        "kind": 1, "targets": ["a", "b"], "usb_only": true,
+        "actions": {
+          "audition": {"code": 0, "request": "library_program"},
+          "audition_keep": {"code": 1, "request": "library_program"},
+          "audition_cancel": {"code": 2, "request": "library_program"},
+          "load": {"code": 3, "request": "library_program"},
+          "save": {"code": 4, "request": "library_program_named"},
+          "rename": {"code": 5, "request": "library_program_named"},
+          "morph_load_b": {"code": 6, "request": "library_program"},
+          "morph_clear_b": {"code": 7, "request": "library_program"}
+        }
+      },
+      "project": {
+        "kind": 2, "targets": ["device"], "usb_only": true,
+        "actions": {
+          "load": {"code": 0, "request": "library_project"},
+          "save": {"code": 1, "request": "library_project"},
+          "init": {"code": 2, "request": "library_project"}
+        }
+      },
+      "pattern": {
+        "kind": null, "targets": ["pattern"], "usb_only": false,
+        "actions": {
+          "preview": {"code": 0, "request": "library_pattern_slot", "usb_only": true},
+          "load": {"code": 1, "request": "library_pattern_slot", "usb_only": true},
+          "save": {"code": 2, "request": "library_pattern", "usb_only": true},
+          "save_as": {"code": 3, "request": "library_pattern_named", "usb_only": true},
+          "rename": {"code": 4, "request": "library_pattern_named", "usb_only": true},
+          "erase": {"code": 5, "request": "library_pattern_slot", "usb_only": true},
+          "clear": {"code": 6, "request": "library_pattern"},
+          "queue": {"code": 7, "request": "library_pattern"},
+          "requeue": {"code": 8, "request": "library_pattern"},
+          "cancel_queue": {"code": 9, "request": "library_pattern"},
+          "return_to_working": {"code": 10, "request": "library_pattern"}
+        }
+      }
+    },
+    "pending_classes": {"none": 0, "content": 1, "structural": 2},
+    "sequencer_action_parameter": "linear.structure_action",
+    "sequencer_usb_actions": {
+      "capture_arm": 16, "capture_rest": 17, "capture_tie": 18, "capture_finish": 19,
+      "capture_cancel": 20, "transport_start": 32, "transport_stop": 33, "transport_continue": 34,
+      "note_rearm": 35
+    },
+    "device_actions": {"save_config": 0, "panic": 1, "enter_maintenance": 2},
+    "confirm_decisions": {"cancel": 0, "confirm": 1},
+    "confirm_reasons": {
+      "discard_sound": 1, "discard_project": 2, "overwrite_slot": 3,
+      "enter_maintenance": 4, "discard_capture": 5
+    },
+    "flags": {
+      "identify_features": {"sub": 0, "acid": 1, "wavetable": 2, "fm": 3, "cable1": 4, "kick": 5},
+      "parameter_write_reply": {"coupled_changed": 0},
+      "live_status_device": {"usb_audio_enabled": 0, "usb_audio_reconnecting": 1, "usb_audio_failed": 2, "config_dirty": 3},
+      "live_status_state": {"program_dirty": 0, "project_dirty": 1, "audition": 2, "editor_audition": 3},
+      "live_status_capture": {"armed": 0, "full": 1},
+      "catalog_project": {"project": 0},
+      "catalog_slot": {"occupied": 7}
+    },
+    "codes": {
+      "media_status": {"absent": 0, "mounted": 1, "fault": 2},
+      "capture_owner_none": 255,
+      "catalog_program_engine_mask": 15,
+      "morph_state": {"unloaded": 0, "active": 1, "engine_mismatch": 2, "missing": 3}
+    },
+    "paging": {
+      "asset_list_max_count": 8,
+      "parameter_read_max_count": 32,
+      "catalog_list_max_entries": {"project": 16, "program": 7, "pattern": 10}
+    }
+  },
+  "parameter_controllers": {
+    "data_entry_msb": 6,
+    "data_entry_lsb": 38,
+    "data_increment": 96,
+    "data_decrement": 97,
+    "nrpn_lsb": 98,
+    "nrpn_msb": 99,
+    "rpn_lsb": 100,
+    "rpn_msb": 101,
+    "reset_all_controllers": 121
+  },
+  "protocol_controllers": {
+    "bank_select_msb": 0,
+    "mod_wheel": 1,
+    "breath": 2,
+    "expression": 11,
+    "bank_select_lsb": 32,
+    "sustain": 64,
+    "all_sound_off": 120,
+    "all_notes_off": 123,
+    "omni_on": 125
+  },
+  "recall_libraries": {
+    "program": 0,
+    "acid_pattern": 1,
+    "linear_pattern": 2,
+    "euclidean_pattern": 3
+  }
+}

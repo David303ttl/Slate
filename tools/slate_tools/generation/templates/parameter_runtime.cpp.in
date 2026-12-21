@@ -1,0 +1,485 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "parameters.h"
+#include <math.h>
+#include "binary32_integer.h"
+#include "octave_ratio.h"
+
+namespace {
+inline float fused_multiply_add(float a, float b, float c) {
+#if defined(_MSC_VER) && !defined(__clang__)
+    return fmaf(a, b, c);
+#else
+    return __builtin_fmaf(a, b, c);
+#endif
+}
+
+
+const slate_parameter_descriptor *descriptor(uint32_t index) {
+    return index < SLATE_PARAMETER_COUNT ? &slate_parameters[index] : nullptr;
+}
+constexpr uint16_t midi_wire_maximum(uint8_t bits) {
+    return static_cast<uint16_t>((1u << bits) - 1u);
+}
+float clamp(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
+float quantize_grid(const slate_parameter_descriptor &p, float x) {
+    if (x == p.minimum || x == p.maximum) return x;
+    if (p.step > 0.0f) {
+        const float lower = floorf((x - p.minimum) / p.step);
+        if (x == fused_multiply_add(lower, p.step, p.minimum)) return x;
+        const float selected = lower + (slate::at_or_above_binary32_grid(x,
+            lower + SLATE_PARAMETER_QUANTIZATION_HALF_STEP, p.step, p.minimum) ? 1 : 0);
+        x = fused_multiply_add(selected, p.step, p.minimum);
+    }
+    return clamp(x, p.minimum, p.maximum);
+}
+inline float quantize(const slate_parameter_descriptor &p, float x) {
+    if (p.has_fixed_value) return p.fixed_value;
+    x = clamp(x, p.minimum, p.maximum);
+    return p.step == 0 ? x : quantize_grid(p, x);
+}
+float table(const slate_parameter_descriptor &p, float x, bool inverse) {
+    for (size_t i = 1; i < p.point_count; ++i) {
+        const auto &a = p.points[i - 1];
+        const auto &b = p.points[i];
+        const float ax = inverse ? a.physical : a.native;
+        const float bx = inverse ? b.physical : b.native;
+        if (x <= bx) {
+            const float ay = inverse ? a.native : a.physical;
+            const float by = inverse ? b.native : b.physical;
+            return ay + ((x - ax) / (bx - ax)) * (by - ay);
+        }
+    }
+    return inverse ? p.maximum : p.physical_maximum;
+}
+bool display_physical(uint32_t index, float native, float &output) {
+    const auto *p = descriptor(index);
+    if (!p || !isfinite(native)) return false;
+    if (p->display_projection == SLATE_PARAMETER_DISPLAY_NATIVE) output = quantize(*p, native);
+    else if (p->display_projection == SLATE_PARAMETER_DISPLAY_PERCENT && p->law_kind == SLATE_PARAMETER_LAW_LINEAR) {
+        const float u = (quantize(*p, native) - p->minimum) / (p->maximum - p->minimum);
+        const float low = p->physical_minimum * SLATE_PARAMETER_PERCENT_PER_UNIT;
+        const float high = p->physical_maximum * SLATE_PARAMETER_PERCENT_PER_UNIT;
+        output = low + u * (high - low);
+    }
+    else {
+        float physical;
+        if (!slate_parameter_to_physical(index, native, &physical)) return false;
+        output = physical;
+        if (p->display_projection == SLATE_PARAMETER_DISPLAY_PERCENT) output *= SLATE_PARAMETER_PERCENT_PER_UNIT;
+    }
+    return true;
+}
+uint16_t editor_last(const slate_parameter_descriptor &p, bool fine) {
+    if (p.editor_positions != nullptr) return static_cast<uint16_t>(p.editor_position_count - 1u);
+    const float step = fine ? p.editor_fine_step : p.editor_step;
+    return static_cast<uint16_t>(roundf((p.maximum - p.minimum) / step));
+}
+float rounded_display(uint32_t index, float native, float physical, float scale) {
+    const auto &p = slate_parameters[index];
+    if (p.display_projection == SLATE_PARAMETER_DISPLAY_PERCENT && p.law_kind == SLATE_PARAMETER_LAW_LINEAR) {
+        const float low = p.physical_minimum * SLATE_PARAMETER_PERCENT_PER_UNIT;
+        const float high = p.physical_maximum * SLATE_PARAMETER_PERCENT_PER_UNIT;
+        const float slope = (high - low) / (p.maximum - p.minimum);
+        const float offset = (low - p.minimum * slope) * scale;
+        if (offset == roundf(offset) && fabsf(offset) < slate::binary32_exact_integer_limit &&
+            fabsf(physical) < slate::binary32_exact_integer_limit / scale)
+            return slate::round_binary32_product(quantize(p, native), slope * scale,
+                static_cast<int32_t>(offset)) / scale;
+    }
+    return slate::round_binary32_decimal(physical, scale);
+}
+uint16_t midi_grid_position(uint16_t wire, uint16_t wire_maximum, uint16_t position_maximum) {
+    const uint32_t numerator = static_cast<uint32_t>(wire) * position_maximum + wire_maximum / 2u;
+    return static_cast<uint16_t>(numerator / wire_maximum);
+}
+bool midi_grid_value(uint32_t index, const slate_parameter_descriptor &p, uint16_t position,
+                     slate_parameter_value *output) {
+    float native = 0.0f;
+    if (!slate_parameter_editor_value(index, position, true, &native)) return false;
+    if (p.type == SLATE_PARAMETER_CONTINUOUS) output->continuous = native;
+    else output->discrete = static_cast<int32_t>(native);
+    return true;
+}
+}
+
+#if SLATE_PARAMETER_HOST_METADATA
+#define SLATE_PARAMETER_HOST_FIELDS(...) , __VA_ARGS__
+#else
+#define SLATE_PARAMETER_HOST_FIELDS(...)
+#endif
+
+@DATA@
+
+extern "C" bool slate_parameter_validate(uint32_t index, slate_parameter_value value) {
+    const auto *p = descriptor(index);
+    if (!p) return false;
+    if (p->type != SLATE_PARAMETER_CONTINUOUS) {
+        if (value.discrete < static_cast<int32_t>(p->minimum) ||
+            value.discrete > static_cast<int32_t>(p->maximum)) return false;
+        if (p->step == 1) return !p->has_fixed_value || static_cast<float>(value.discrete) == p->fixed_value;
+    }
+    const float x = p->type == SLATE_PARAMETER_CONTINUOUS ? value.continuous : static_cast<float>(value.discrete);
+    if (!(x >= p->minimum && x <= p->maximum)) return false;
+    if (x != p->minimum && x < p->active_minimum) return false;
+    if (p->has_fixed_value) return x == p->fixed_value;
+    return p->step == 0 || quantize(*p, x) == x;
+}
+extern "C" bool slate_parameter_default(uint32_t index, uint32_t context, slate_parameter_value *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || context >= p->default_count) return false;
+    if (p->type == SLATE_PARAMETER_CONTINUOUS) output->continuous = p->defaults[context];
+    else output->discrete = static_cast<int32_t>(p->defaults[context]);
+    return true;
+}
+extern "C" bool slate_parameter_quantize(uint32_t index, float native, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !isfinite(native)) return false;
+    *output = quantize(*p, native);
+    return true;
+}
+namespace {
+float physical_value(const slate_parameter_descriptor &descriptor, float native) {
+    const auto *p = &descriptor;
+    const float x = quantize(*p, native);
+    const float u = (x - p->minimum) / (p->maximum - p->minimum);
+    if (x == p->minimum) return p->physical_minimum;
+    if (x == p->maximum) return p->physical_maximum;
+    if (p->law_kind == SLATE_PARAMETER_LAW_DECIBELS)
+        return slate::octave_ratio(x * SLATE_PARAMETER_DECIBELS_TO_OCTAVES);
+    if (p->law_kind == SLATE_PARAMETER_LAW_TABLE) return table(*p, x, false);
+    if (p->law_kind == SLATE_PARAMETER_LAW_LOG) return slate::octave_ratio(p->octave_minimum + u * p->octave_span);
+    return p->physical_minimum + u * (p->physical_maximum - p->physical_minimum);
+}
+float composition_native(const slate_parameter_descriptor &descriptor, float composition) {
+    const auto *p = &descriptor;
+    const float x = clamp(composition, p->composition_minimum, p->composition_maximum);
+    if (x == p->composition_minimum) return p->minimum;
+    if (x == p->composition_maximum) return p->maximum;
+    if (p->minimum == p->composition_minimum && p->maximum == p->composition_maximum)
+        return quantize(*p, x);
+    const float u = (x - p->composition_minimum)
+        / (p->composition_maximum - p->composition_minimum);
+    return quantize(*p, p->minimum + u * (p->maximum - p->minimum));
+}
+}
+extern "C" bool slate_parameter_to_physical(uint32_t index, float native, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !isfinite(native)) return false;
+    *output = physical_value(*p, native);
+    return true;
+}
+extern "C" bool slate_parameter_from_physical(uint32_t index, float physical, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !p->inverse || !isfinite(physical)) return false;
+    const float x = clamp(physical, p->physical_minimum, p->physical_maximum);
+    float native;
+    if (x == p->physical_minimum) native = p->minimum;
+    else if (x == p->physical_maximum) native = p->maximum;
+    else if (p->law_kind == SLATE_PARAMETER_LAW_DECIBELS)
+        native = SLATE_PARAMETER_DECIBELS_PER_AMPLITUDE_DECADE * slate::octave_count(x) / SLATE_PARAMETER_DISPLAY_RADIX_OCTAVES;
+    else if (p->law_kind == SLATE_PARAMETER_LAW_TABLE) native = table(*p, x, true);
+    else {
+        const float u = p->law_kind == SLATE_PARAMETER_LAW_LOG
+            ? (slate::octave_count(x) - p->octave_minimum) / p->octave_span
+            : (x - p->physical_minimum) / (p->physical_maximum - p->physical_minimum);
+        native = p->minimum + u * (p->maximum - p->minimum);
+    }
+    *output = quantize(*p, native);
+    return true;
+}
+extern "C" bool slate_parameter_to_wire(uint32_t index, float native, uint8_t bits, uint16_t *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !isfinite(native) || (bits != SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS && bits != SLATE_PARAMETER_MIDI_FINE_VALUE_BITS)) return false;
+    const uint16_t maximum = midi_wire_maximum(bits);
+    const float u = (quantize(*p, native) - p->minimum) / (p->maximum - p->minimum);
+    *output = static_cast<uint16_t>(floorf(u * maximum + SLATE_PARAMETER_QUANTIZATION_HALF_STEP));
+    return true;
+}
+extern "C" bool slate_parameter_from_wire(uint32_t index, uint16_t wire, uint8_t bits, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || (bits != SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS && bits != SLATE_PARAMETER_MIDI_FINE_VALUE_BITS)) return false;
+    const uint16_t maximum = midi_wire_maximum(bits);
+    if (wire > maximum) return false;
+    float native;
+    if (wire == 0) native = p->minimum;
+    else if (wire == maximum) native = p->maximum;
+    else native = p->minimum + (static_cast<float>(wire) / maximum) * (p->maximum - p->minimum);
+    *output = quantize(*p, native);
+    return true;
+}
+extern "C" bool slate_parameter_cc_route_value(uint32_t index, uint8_t controller, uint8_t wire,
+                                                slate_parameter_value *output) {
+    constexpr uint16_t maximum = midi_wire_maximum(SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS);
+    constexpr uint16_t center = (maximum + 1u) / 2u;
+    const auto *p = descriptor(index);
+    if (!p || !output || wire > maximum) return false;
+    bool assigned = false;
+    for (size_t route = 0; route < p->cc_count; ++route)
+        if (controller == p->cc[route]) assigned = true;
+    if (!assigned) return false;
+    if (p->cc_switch_values && controller == p->cc_switch_controller) {
+        output->discrete = p->cc_switch_values[wire >= center];
+        return true;
+    }
+    if (p->cc_native_range) {
+        float native = 0.0f;
+        if (!slate_parameter_from_wire(index, wire, SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS, &native))
+            return false;
+        if (p->type == SLATE_PARAMETER_CONTINUOUS) output->continuous = native;
+        else output->discrete = static_cast<int32_t>(native);
+        return true;
+    }
+    if (p->type == SLATE_PARAMETER_ENUM || p->type == SLATE_PARAMETER_BOOL)
+        return slate_parameter_nrpn_value(index, wire, SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS, output);
+    const uint16_t last = editor_last(*p, true);
+    uint16_t position;
+    if (p->minimum < 0.0f && p->maximum > 0.0f && p->editor_zero_position >= 0) {
+        const auto zero = static_cast<uint16_t>(p->editor_zero_position);
+        position = wire <= center ? midi_grid_position(wire, center, zero)
+                                  : zero + midi_grid_position(wire - center, maximum - center, last - zero);
+    } else {
+        position = midi_grid_position(wire, maximum, last);
+    }
+    return midi_grid_value(index, *p, position, output);
+}
+extern "C" bool slate_parameter_cc_value(uint32_t index, uint8_t wire, slate_parameter_value *output) {
+    const auto *p = descriptor(index);
+    return p && p->cc_count && slate_parameter_cc_route_value(index, p->cc[0], wire, output);
+}
+extern "C" uint16_t slate_parameter_midi_grid_position(uint16_t wire, uint8_t bits, uint16_t position_maximum) {
+    return midi_grid_position(wire, midi_wire_maximum(bits), position_maximum);
+}
+extern "C" bool slate_parameter_nrpn_binding(uint16_t address, uint32_t *parameter_index,
+                                               uint16_t *index) {
+    if (!parameter_index || !index) return false;
+    size_t first = 0;
+    size_t last = SLATE_PARAMETER_NRPN_BINDING_COUNT;
+    while (first < last) {
+        const size_t middle = first + (last - first) / 2u;
+        const auto &route = slate_parameter_nrpn_routes[middle];
+        if (address < route.address) last = middle;
+        else if (static_cast<uint16_t>(address - route.address) >= route.span) first = middle + 1u;
+        else {
+            *parameter_index = route.parameter_index;
+            *index = static_cast<uint16_t>(address - route.address);
+            return true;
+        }
+    }
+    return false;
+}
+extern "C" bool slate_parameter_nrpn_value(uint32_t index, uint16_t wire, uint8_t bits,
+                                            slate_parameter_value *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !p->midi_nrpn ||
+        (bits != SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS && bits != SLATE_PARAMETER_MIDI_FINE_VALUE_BITS) ||
+        wire > midi_wire_maximum(bits) || (p->nrpn_requires_fine && bits != SLATE_PARAMETER_MIDI_FINE_VALUE_BITS))
+        return false;
+    if (p->type == SLATE_PARAMETER_ENUM || p->type == SLATE_PARAMETER_BOOL) {
+        if (bits == SLATE_PARAMETER_MIDI_FINE_VALUE_BITS) {
+            constexpr uint16_t code_scale = midi_wire_maximum(SLATE_PARAMETER_MIDI_COARSE_VALUE_BITS) + 1u;
+            if (wire % code_scale != 0u) return false;
+            wire = static_cast<uint16_t>(wire / code_scale);
+        }
+        if (p->type == SLATE_PARAMETER_BOOL) {
+            if (wire > 1u) return false;
+            output->discrete = static_cast<int32_t>(wire);
+            return true;
+        }
+        for (size_t choice = 0; choice < p->choice_count; ++choice) {
+            if (p->choices[choice].nrpn_code == wire) {
+                output->discrete = static_cast<int32_t>(choice);
+                return true;
+            }
+        }
+        return false;
+    }
+#if SLATE_PARAMETER_BANK_SELECTOR_COUNT
+    if (p->nrpn_requires_fine) {
+        for (const auto& bank : slate_parameter_bank_selectors) {
+            if (bank.parameter_index != index) continue;
+            if (wire > static_cast<uint16_t>(p->maximum)) return false;
+            output->discrete = wire;
+            return true;
+        }
+    }
+#endif
+    const uint16_t position_maximum = editor_last(*p, true);
+    const uint16_t wire_maximum = midi_wire_maximum(bits);
+    if (bits == SLATE_PARAMETER_MIDI_FINE_VALUE_BITS && p->nrpn_value_bits != bits) return false;
+    return midi_grid_value(index, *p, midi_grid_position(wire, wire_maximum, position_maximum), output);
+}
+extern "C" bool slate_parameter_to_composition(uint32_t index, float native, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !p->modulation_destination || !isfinite(native)) return false;
+    const float u = (quantize(*p, native) - p->minimum) / (p->maximum - p->minimum);
+    *output = p->composition_minimum + u * (p->composition_maximum - p->composition_minimum);
+    return true;
+}
+extern "C" bool slate_parameter_from_composition(uint32_t index, float composition, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !p->modulation_destination || !isfinite(composition)) return false;
+    *output = composition_native(*p, composition);
+    return true;
+}
+extern "C" bool slate_parameter_composition_to_physical(uint32_t index, float composition,
+                                                         float *native, float *physical) {
+    const auto *p = descriptor(index);
+    if (!p || !native || !physical || !p->modulation_destination || !isfinite(composition)) return false;
+    const float x = composition_native(*p, composition);
+    *native = x;
+    *physical = physical_value(*p, x);
+    return true;
+}
+extern "C" bool slate_parameter_display_value(uint32_t index, float native, float *output) {
+    const auto *p = descriptor(index);
+    float physical;
+    if (!p || !output || !display_physical(index, native, physical)) return false;
+    const float scale = static_cast<float>(slate_parameter_display_scale(p->display_decimals));
+    // Round halves away from zero for presentation, without changing base state.
+    const float rounded = rounded_display(index, native, physical, scale);
+    *output = rounded;
+    return true;
+}
+extern "C" bool slate_parameter_display_format_value(uint32_t index, float native,
+                                                       slate_parameter_display_format *output) {
+    const auto *p = descriptor(index);
+    float physical;
+    if (!p || !output || !display_physical(index, native, physical)) return false;
+    slate_parameter_display_format result{};
+    result.decimals = p->display_decimals;
+    result.show_positive_sign = p->display_signed;
+    if (p->display_kind[0] == 't') {
+        const float rounded_milliseconds = slate::round_binary32_product(physical, SLATE_PARAMETER_MILLISECONDS_PER_SECOND);
+        if (physical < SLATE_PARAMETER_SECONDS_PER_SECOND && rounded_milliseconds < SLATE_PARAMETER_MILLISECONDS_PER_SECOND) {
+            const float precise = slate::round_binary32_product(physical,
+                SLATE_PARAMETER_MILLISECONDS_PER_SECOND * SLATE_PARAMETER_TENTHS_PER_MILLISECOND) /
+                SLATE_PARAMETER_TENTHS_PER_MILLISECOND;
+            const bool tenths = p->display_decimals != 0 && precise < SLATE_PARAMETER_TEN_MILLISECONDS;
+            result.value = tenths ? precise : rounded_milliseconds;
+            result.decimals = tenths ? 1 : 0;
+            result.unit_suffix = "ms";
+        } else {
+            const float rounded_centiseconds = slate::round_binary32_decimal(physical, SLATE_PARAMETER_CENTISECONDS_PER_SECOND);
+            if (rounded_centiseconds >= SLATE_PARAMETER_TEN_SECONDS) {
+                result.value = slate::round_binary32_decimal(physical, SLATE_PARAMETER_TENTHS_PER_SECOND);
+                result.decimals = 1;
+            } else {
+                result.value = rounded_centiseconds;
+                result.decimals = 2;
+            }
+            result.unit_suffix = "s";
+        }
+    } else {
+        const float scale = static_cast<float>(slate_parameter_display_scale(p->display_decimals));
+        const float rounded = rounded_display(index, native, physical, scale);
+        result.value = rounded;
+        result.unit_suffix = p->display_unit_suffix;
+    }
+    *output = result;
+    return true;
+}
+extern "C" bool slate_parameter_editor_index(uint32_t index, float native, bool fine, uint16_t *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || !isfinite(native)) return false;
+    if (p->editor_positions == nullptr) {
+        const float step = fine ? p->editor_fine_step : p->editor_step;
+        if (step <= 0) return false;
+        const float position = (clamp(native, p->minimum, p->maximum) - p->minimum) / step;
+        const auto last = editor_last(*p, fine);
+        const float lower = floorf(position);
+        const float rounded = lower + (slate::at_or_above_binary32_grid(clamp(native, p->minimum, p->maximum),
+            lower + SLATE_PARAMETER_QUANTIZATION_HALF_STEP, step, p->minimum) ? 1 : 0);
+        *output = rounded >= last ? last : static_cast<uint16_t>(rounded);
+        return true;
+    }
+    if (p->editor_position_count == 0) return false;
+    const float value = clamp(native, p->editor_positions[0], p->editor_positions[p->editor_position_count - 1]);
+    uint16_t lower = 0;
+    uint16_t upper = static_cast<uint16_t>(p->editor_position_count - 1);
+    while (lower < upper) {
+        const uint16_t middle = static_cast<uint16_t>(lower + (upper - lower) / SLATE_PARAMETER_EDITOR_BINARY_DIVISOR);
+        if (value <= p->editor_positions[middle]) upper = middle;
+        else lower = static_cast<uint16_t>(middle + SLATE_PARAMETER_EDITOR_INDEX_INCREMENT);
+    }
+    if (lower > 0) {
+        const uint16_t prior = static_cast<uint16_t>(lower - SLATE_PARAMETER_EDITOR_INDEX_INCREMENT);
+        const float lower_distance = value - p->editor_positions[prior];
+        const float upper_distance = p->editor_positions[lower] - value;
+        if (lower_distance < upper_distance) lower = prior;
+    }
+    *output = lower;
+    return true;
+}
+extern "C" bool slate_parameter_editor_last(uint32_t index, bool fine, uint16_t *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || (p->editor_positions == nullptr && p->editor_step <= 0)) return false;
+    *output = editor_last(*p, fine);
+    return true;
+}
+extern "C" bool slate_parameter_editor_value(uint32_t index, uint16_t position, bool fine, float *output) {
+    const auto *p = descriptor(index);
+    if (!p || !output || (p->editor_positions == nullptr && p->editor_step <= 0)) return false;
+    const auto last = editor_last(*p, fine);
+    if (position > last) return false;
+    bool aligned_zero_position = false;
+    if (p->editor_zero_position >= 0) {
+        if (fine) aligned_zero_position = position == static_cast<uint16_t>(p->editor_zero_position);
+        else {
+            const auto fine_last = editor_last(*p, true);
+            aligned_zero_position = static_cast<uint32_t>(position) * fine_last ==
+                static_cast<uint32_t>(p->editor_zero_position) * last;
+        }
+    }
+    if (aligned_zero_position) *output = 0.0f;
+    else if (p->has_fixed_value) *output = p->fixed_value;
+    else if (p->editor_positions != nullptr) *output = p->editor_positions[position];
+    else if (position == 0) *output = p->minimum;
+    else if (position == last) *output = p->maximum;
+    else *output = quantize(*p, fused_multiply_add(static_cast<float>(position),
+        fine ? p->editor_fine_step : p->editor_step, p->minimum));
+    return true;
+}
+extern "C" bool slate_parameter_editor_step(uint32_t index, float native, int32_t detents, bool fine, float *output) {
+    const auto *p = descriptor(index);
+    uint16_t position;
+    if (!p || !output || !slate_parameter_editor_index(index, native, fine, &position)) return false;
+    if (detents == 0) { *output = quantize(*p, native); return true; }
+    if (p->has_fixed_value) return false;
+    const int64_t requested = static_cast<int64_t>(position) + detents;
+    const int64_t last = editor_last(*p, fine);
+    const int64_t selected = requested < 0 ? 0 : (requested > last ? last : requested);
+    return slate_parameter_editor_value(index, static_cast<uint16_t>(selected), fine, output);
+}
+extern "C" bool slate_parameter_choice_available(uint32_t index, uint32_t choice,
+                                                   slate_parameter_capability_query executable) {
+    const auto *p = descriptor(index);
+    return p && choice < p->choice_count && (!p->requires_executable || (executable && executable(index, choice)));
+}
+extern "C" const slate_parameter_ui *slate_parameter_page_binding(uint16_t page, uint8_t engine_mask,
+                                                                  uint8_t slot, int16_t provider_choice) {
+    return slate_parameter_page_gesture_binding(page, engine_mask, slot, provider_choice, SLATE_PARAMETER_GESTURE_TURN);
+}
+extern "C" const slate_parameter_ui *slate_parameter_page_gesture_binding(uint16_t page, uint8_t engine_mask,
+    uint8_t slot, int16_t provider_choice, slate_parameter_gesture gesture) {
+    return slate_parameter_page_member_binding(page, engine_mask, slot, provider_choice, gesture, 0u, nullptr);
+}
+extern "C" const slate_parameter_ui *slate_parameter_page_member_binding(uint16_t page, uint8_t engine_mask,
+    uint8_t slot, int16_t provider_choice, slate_parameter_gesture gesture, uint8_t member,
+    const slate_parameter_ui *after) {
+    if (page >= SLATE_PARAMETER_PAGE_COUNT) return nullptr;
+    const auto &definition = slate_parameter_pages[page];
+    if (definition.engine_mask != 0 && (engine_mask == 0 ||
+        (engine_mask & (engine_mask - 1u)) != 0 || (definition.engine_mask & engine_mask) == 0)) return nullptr;
+    for (uint16_t position = page_binding_first[page]; position < page_binding_first[page + 1u]; ++position) {
+        const auto &binding = slate_parameter_ui_bindings[page_binding_positions[position]];
+        if (binding.slot == slot && binding.gesture == gesture && binding.member == member &&
+            (binding.engine_mask == 0 || (binding.engine_mask & engine_mask) != 0) &&
+            (binding.provider_choice == SLATE_PARAMETER_ANY_PROVIDER || binding.provider_choice == provider_choice)) {
+            if (after == nullptr) return &binding;
+            if (after == &binding) after = nullptr;
+        }
+    }
+    return nullptr;
+}

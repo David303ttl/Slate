@@ -1,0 +1,29 @@
+# Build output
+/build/
+/distr/
+/out/
+/cmake-build-*/
+__pycache__/
+*.pyc
+*.o
+*.obj
+
+# IDE and editor state
+.vs/
+.idea/
+*.suo
+*.user
+*.code-workspace
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+/artifacts/
+
+# Pinned toolchain installed by tools/slate.ps1 setup
+/.toolchain/

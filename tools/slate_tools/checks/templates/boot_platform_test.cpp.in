@@ -1,0 +1,112 @@
+/* SPDX-FileCopyrightText: 2026 Pawel Marczak
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+#include "clock.h"
+#include "timebase.h"
+#include "display.h"
+#include "display_geometry.h"
+#include "panel.h"
+#include "clock_registers.h"
+#include "board_pins.h"
+#include "display_registers.h"
+#include "transfer.h"
+#include "memory_layout.h"
+#include "control.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+struct Register {uint32_t address;uint32_t value;};
+static Register registers[64];static unsigned register_count=0;
+static bool allow_hse=true,timer_running=true;
+static uint32_t input_bits=0xffff,input_index=0,register_reads=0;
+static uint32_t& cell(uint32_t address) {
+ for(unsigned i=0;i<register_count;++i) if(registers[i].address==address) return registers[i].value;
+ assert(register_count<64);registers[register_count]={address,0};return registers[register_count++].value;
+}
+extern "C" volatile uint32_t* slate_test_register(uint32_t address) {
+ ++register_reads;
+ auto& value=cell(address);
+ if(address==SLATE_RCC_CR) {
+  value=(value&~(SLATE_HSI_READY|SLATE_HSE_READY|SLATE_PLL_READY))|((value&SLATE_HSI_ENABLE)?SLATE_HSI_READY:0)|((value&SLATE_HSE_ENABLE)&&allow_hse?SLATE_HSE_READY:0)|((value&SLATE_PLL_ENABLE)?SLATE_PLL_READY:0);
+ }
+ if(address==SLATE_RCC_CFGR) value=(value&~SLATE_CLOCK_STATUS_MASK)|((value&SLATE_CLOCK_SWITCH_MASK)<<2);
+ if(address==SLATE_TIM2_BASE+SLATE_TIMER_COUNTER_OFFSET && timer_running) value+=100;
+ if(address==SLATE_GPIOA_BASE+SLATE_GPIO_INPUT_OFFSET) {value=((input_bits>>(input_index++%16))&1)<<SLATE_PANEL_DATA_PIN;}
+ return &value;
+}
+extern "C" void slate_platform_synchronize(void) {}
+struct Writes {uint32_t address[12],value[12];unsigned count;};
+static void write(void* p,uint32_t address,uint32_t value) {auto& w=*static_cast<Writes*>(p);assert(w.count<12);w.address[w.count]=address;w.value[w.count++]=value;}
+static void check_encoder_navigation() {
+ // Electrical serial-bit test vectors pin the R5 phase-to-navigation contract.
+ const uint32_t clockwise[]={0xf7ff,0xd7ff,0xdfff,0xffff};
+ const uint32_t counterclockwise[]={0xdfff,0xd7ff,0xf7ff,0xffff};
+ using Action=slate::MaintenanceAction;
+ constexpr Action order[]={Action::boot_synth,Action::usb_drive,Action::firmware_update,Action::rom_dfu};
+ constexpr auto action_count=slate::maintenance_action_count;
+ static_assert(sizeof(order)/sizeof(*order)==action_count);
+ slate_panel_state raw={};input_bits=0xffff;input_index=0;assert(slate_platform_panel_sample(&raw));
+ slate::PanelInput input;slate::initialize_input(input,raw,0);
+ slate::MaintenanceState menu={0,slate::MaintenanceView::list,false,true,slate::ImageReason::valid,false};
+ const slate::ImageReader reader={nullptr,nullptr};slate::ImageWorkspace workspace;
+ uint32_t now=0;
+ for(unsigned direction=0;direction<2;++direction) {
+  const auto* phases=direction==0?clockwise:counterclockwise;
+  for(unsigned detent=1;detent<=action_count;++detent) {
+   char before[SLATE_DISPLAY_COLUMNS*SLATE_DISPLAY_ROWS];slate::render_maintenance(menu,before);
+   const auto previous=menu.selected;int movement=0;
+   for(unsigned edge=0;edge<4;++edge) {
+    input_bits=phases[edge];input_index=0;assert(slate_platform_panel_sample(&raw));now+=1000;
+    const auto event=slate::scan_input(input,raw,now);movement+=event.browse;
+    assert(!event.confirm && !event.back);
+    assert(slate::process_menu(menu,event,reader,workspace).action==slate::BootAction::maintenance);
+    if(edge<3) assert(menu.selected==previous && event.browse==0);
+   }
+   assert(movement==(direction==0?1:-1));
+   const auto expected=direction==0?detent%action_count:action_count-detent;
+   assert(slate::maintenance_items[menu.selected].action==order[expected]);
+   if(direction==0) {
+    char after[SLATE_DISPLAY_COLUMNS*SLATE_DISPLAY_ROWS];slate::render_maintenance(menu,after);
+    assert(memcmp(after+SLATE_DISPLAY_COLUMNS+1,before+SLATE_DISPLAY_COLUMNS*2+1,SLATE_DISPLAY_COLUMNS-1)==0);
+   }
+  }
+ }
+}
+int main() {
+ assert(slate_platform_early_panel());
+ assert(cell(SLATE_TIM2_BASE+SLATE_TIMER_PRESCALER_OFFSET)==15);
+ assert(slate_platform_clock());
+ assert(cell(SLATE_TIM2_BASE+SLATE_TIMER_PRESCALER_OFFSET)==83);
+ assert((cell(SLATE_RCC_PLLCFGR)&0x3f)==12);
+ assert(cell(SLATE_RCC_CFGR)==(SLATE_APB_PRESCALERS|SLATE_CLOCK_PLL_SELECT|SLATE_CLOCK_PLL_STATUS));
+ allow_hse=false;const auto reads=register_reads;assert(!slate_platform_clock());assert(register_reads-reads<SLATE_CLOCK_POLL_LIMIT+100);
+ assert(cell(SLATE_TIM2_BASE+SLATE_TIMER_PRESCALER_OFFSET)==15);
+ assert(!slate_platform_wait_us(SLATE_MAXIMUM_WAIT_US+1));
+ cell(SLATE_TIM2_BASE+SLATE_TIMER_COUNTER_OFFSET)=UINT32_MAX-50;assert(slate_platform_wait_us(200));
+ slate_panel_state s={};
+ for(unsigned bit=0;bit<16;++bit) {
+  input_index=0;input_bits=0xffff^(1u<<bit);assert(slate_platform_panel_sample(&s));
+  assert(s.back==(bit==SLATE_PANEL_BACK_BIT));assert(s.push==(bit==SLATE_PANEL_PUSH_BIT));
+  const uint8_t expected=static_cast<uint8_t>((bit==SLATE_PANEL_ENCODER_B_BIT?0:1)|(bit==SLATE_PANEL_ENCODER_A_BIT?0:2));
+  assert(s.encoder==expected);assert(input_index==16);
+ }
+ check_encoder_navigation();
+ assert(slate_platform_display_init());char cells[80]={};assert(slate_platform_display_write(cells,80));
+ assert(!slate_platform_display_write(cells,79));assert(!slate_platform_display_write(nullptr,80));assert(!slate_platform_panel_sample(nullptr));
+ timer_running=false;assert(!slate_platform_wait_us(1));
+ input_index=0;input_bits=0xffff;assert(slate_platform_panel_sample(&s));assert(input_index==16);
+ assert(!s.back && !s.push && s.encoder==3);assert(!slate_platform_display_init());
+ Writes writes={};slate_transfer_writer writer={&writes,write};slate_transfer_cleanup(&writer,SLATE_LAYOUT_APPLICATION_VECTOR_TABLE_ADDRESS);
+ assert(writes.count==12);
+ assert(writes.address[0]==SLATE_TIM2_BASE && writes.value[0]==0);
+ assert(writes.address[1]==SLATE_SYSTICK_CONTROL_ADDRESS && writes.value[1]==0);
+ assert(writes.address[2]==SLATE_SYSTICK_RELOAD_ADDRESS && writes.address[3]==SLATE_SYSTICK_CURRENT_ADDRESS);
+ for(unsigned bank=0;bank<SLATE_NVIC_BANK_COUNT;++bank) {
+  assert(writes.address[4+bank*2]==SLATE_NVIC_CLEAR_ENABLE_ADDRESS+bank*sizeof(uint32_t));
+  assert(writes.address[5+bank*2]==SLATE_NVIC_CLEAR_PENDING_ADDRESS+bank*sizeof(uint32_t));
+  assert(writes.value[4+bank*2]==UINT32_MAX && writes.value[5+bank*2]==UINT32_MAX);
+ }
+ assert(writes.address[10]==SLATE_SCB_INTERRUPT_STATE_ADDRESS && writes.value[10]==SLATE_SCB_CLEAR_PENDING_SYSTEM_MASK);
+ assert(writes.address[11]==SLATE_VTOR_ADDRESS && writes.value[11]==SLATE_LAYOUT_APPLICATION_VECTOR_TABLE_ADDRESS);
+ puts("PASS platform clock/timeout/wrap, R5 input wiring and encoder/menu direction, display bounds/failures and transfer cleanup ordering");
+}

@@ -1,0 +1,1158 @@
+{
+  "engine": "fm",
+  "checks": {"require_full_bank": true},
+  "programs": [
+    {"slot": 1, "category": "KICK", "name": "Rivet Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.1, "engine.fm.route_3_4": 0.95, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R34", "mod.route.01.depth": 0.18},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_2_1"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.83, "ratio": "ratio_1_1", "pitch_env.amount": 30, "pitch_env.time": 0.065, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 1740},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0.28, "fixed": "ON", "fixed_frequency": 860, "velocity": 0.65, "key_rate": 0.68}
+      ]
+    },
+    {"slot": 2, "category": "KICK", "name": "Blip Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "trio_plus_one", "engine.fm.route_1_2": 1.1, "engine.fm.route_2_3": 0.8, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R23", "mod.route.01.depth": 0.14},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_7_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0, "ratio": "ratio_3_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.24, "ratio": "ratio_2_1", "pitch_env.amount": -22, "pitch_env.time": 0.015, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.84, "ratio": "ratio_1_1", "pitch_env.amount": 36, "pitch_env.time": 0.11, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 3, "category": "KICK", "name": "Sub Hammer Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 9.6, "engine.fm.route_3_4": 7.2, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.16},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 260, "pitch_env.amount": 36, "pitch_env.time": 0.032, "pitch_env.shape": "pluck"},
+        {"env.attack.time": 0, "env.decay.time": 0.23, "env.decay.level": 0.16, "env.sustain.time": 0.32, "env.sustain.level": 0, "env.release.time": 0.14, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 30, "pitch_env.time": 0.055, "pitch_env.shape": "exp3"},
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 1850, "pulse_width": 0.14},
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "sine", "level": 0.24, "fixed": "ON", "fixed_frequency": 620}
+      ]
+    },
+    {"slot": 4, "category": "KICK", "name": "Feedback Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "serial", "engine.fm.route_1_2": 8.8, "engine.fm.route_2_3": 6.4, "engine.fm.route_3_4": 3.8, "engine.fm.feedback_operator": "op4", "engine.fm.feedback": 5.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "env.mod1.attack.duration": 0.0, "env.mod1.decay.duration": 0.09, "env.mod1.sustain_ramp.target": 0.0, "env.mod1.release.duration": 0.05, "mod.route.01.source": "M1", "mod.route.01.destination": "FM_FB", "mod.route.01.depth": 0.24},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "acid", "level": 0, "ratio": "ratio_3_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "sine", "level": 0, "ratio": "ratio_2_1", "pitch_env.amount": 42, "pitch_env.time": 0.04, "pitch_env.shape": "pluck"},
+        {"env.attack.time": 0, "env.decay.time": 0.11, "env.decay.level": 0.14, "env.sustain.time": 0.08, "env.sustain.level": 0, "env.release.time": 0.055, "env.decay.shape": "exp3", "waveform": "half_sine", "level": 0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.23, "env.decay.level": 0.16, "env.sustain.time": 0.32, "env.sustain.level": 0, "env.release.time": 0.14, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 24, "pitch_env.time": 0.065, "pitch_env.shape": "exp3"}
+      ]
+    },
+    {"slot": 5, "category": "KICK", "name": "Sub Drop 808 FM", "key": 36,
+      "settings": {"engine.fm.algorithm": "root_merge", "engine.fm.route_1_2": 4.8, "engine.fm.route_1_4": -2.6, "engine.fm.route_2_4": 3.4, "engine.fm.route_3_4": 6.2, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.02.source": "VEL", "mod.route.02.destination": "FM_R34", "mod.route.02.depth": 0.2},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "sine", "level": 0, "ratio": "ratio_2_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.11, "env.decay.level": 0.14, "env.sustain.time": 0.08, "env.sustain.level": 0, "env.release.time": 0.055, "env.decay.shape": "exp3", "waveform": "half_sine", "level": 0, "ratio": "ratio_1_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 2200},
+        {"env.attack.time": 0, "env.decay.time": 0.42, "env.decay.level": 0.16, "env.sustain.time": 0.55, "env.sustain.level": 0, "env.release.time": 0.14, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.92, "ratio": "ratio_1_2", "pitch_env.amount": 22, "pitch_env.time": 0.14, "pitch_env.shape": "exp3"}
+      ]
+    },
+    {"slot": 6, "category": "KICK", "name": "Long Boom Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.6, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 45},
+        {"env.attack.time": 0.0, "env.decay.time": 2.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.2, "env.decay.shape": "log1", "env.release.shape": "log1", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 45, "pitch_env.amount": 12, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 7, "category": "KICK", "name": "Driven Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.6},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 52},
+        {"env.attack.time": 0.0, "env.decay.time": 0.45, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.45, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 52, "pitch_env.amount": 40, "pitch_env.time": 0.05, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 8, "category": "KICK", "name": "Hardcore Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 6.0, "filter.synthesis.lowpass.cutoff": 0.88, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.9},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.4, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "saw", "level": 0.0, "fixed": "ON", "fixed_frequency": 120},
+        {"env.attack.time": 0.0, "env.decay.time": 0.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.6, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 60, "pitch_env.amount": 48, "pitch_env.time": 0.08, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 9, "category": "KICK", "name": "Rising Rubber Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 48},
+        {"env.attack.time": 0.0, "env.decay.time": 0.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.4, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 48, "pitch_env.amount": -12, "pitch_env.time": 0.15, "pitch_env.shape": "ease_out", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 10, "category": "KICK", "name": "Bouncing Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 60},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 60, "pitch_env.amount": 12, "pitch_env.time": 0.04, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 11, "category": "KICK", "name": "Woody Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 142},
+        {"env.attack.time": 0.0, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.15, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 95, "pitch_env.amount": 18, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 12, "category": "KICK", "name": "Lofi Step Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 4.0, "filter.synthesis.lowpass.cutoff": 0.65, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.6},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.12, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.12, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 65},
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "quant_sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 65, "pitch_env.amount": 30, "pitch_env.time": 0.05, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 13, "category": "KICK", "name": "Laser Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 50},
+        {"env.attack.time": 0.0, "env.decay.time": 0.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.5, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 50, "pitch_env.amount": 48, "pitch_env.time": 0.12, "pitch_env.shape": "lin", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 14, "category": "KICK", "name": "Hollow Kick", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 87},
+        {"env.attack.time": 0.0, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 58, "pitch_env.amount": 14, "pitch_env.time": 0.1, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 3001},
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "pluck", "env.release.shape": "pluck", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 700, "velocity": 0.4}
+      ]
+    },
+    {"slot": 15, "category": "KICK", "name": "Feedback Thump", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.feedback": 2.5, "engine.fm.feedback_operator": "op2", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 50},
+        {"env.attack.time": 0.0, "env.decay.time": 0.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.5, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 50, "pitch_env.amount": 30, "pitch_env.time": 0.05, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 16, "category": "SNAR", "name": "Snare Wire", "key": 48,
+      "settings": {"engine.fm.algorithm": "full_matrix", "engine.fm.route_1_2": 2, "engine.fm.route_1_3": -0.6, "engine.fm.route_1_4": 3.8, "engine.fm.route_2_3": 2.1, "engine.fm.route_2_4": -3.2, "engine.fm.route_3_4": 1.25, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R24", "mod.route.01.depth": 0.25},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.065, "env.decay.level": 0.09, "env.sustain.time": 0.04, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "exp2", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 2410, "pulse_width": 0.13},
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "saw", "level": 0, "fixed": "ON", "fixed_frequency": 3690},
+        {"env.attack.time": 0, "env.decay.time": 0.13, "env.decay.level": 0.12, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.45, "fixed": "ON", "fixed_frequency": 173, "pitch_env.amount": 7, "pitch_env.time": 0.032, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "abs_sine", "level": 0.59, "fixed": "ON", "fixed_frequency": 320}
+      ]
+    },
+    {"slot": 17, "category": "SNAR", "name": "Hand Clap", "key": 48,
+      "settings": {"engine.fm.algorithm": "fan_out", "engine.fm.route_1_2": 5.2, "engine.fm.route_1_3": -3.1, "engine.fm.route_1_4": 4.3, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1520},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "pulse", "level": 0.34, "fixed": "ON", "fixed_frequency": 750, "pulse_width": 0.32},
+        {"env.attack.time": 0.056, "env.decay.time": 0.045, "env.decay.level": 0.14, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.07, "env.decay.shape": "exp1", "env.attack.shape": "step_hold", "waveform": "pulse", "level": 0.35, "fixed": "ON", "fixed_frequency": 1040, "pulse_width": 0.19},
+        {"env.attack.time": 0, "env.decay.time": 0.07, "env.decay.level": 0.29, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.085, "env.decay.shape": "log1", "waveform": "half_sine", "level": 0.52, "fixed": "ON", "fixed_frequency": 1260}
+      ]
+    },
+    {"slot": 18, "category": "SNAR", "name": "Industrial Snare", "key": 48,
+      "settings": {"engine.fm.algorithm": "full_loop", "engine.fm.route_1_2": 7.4, "engine.fm.route_2_3": -6.8, "engine.fm.route_3_4": 6.2, "engine.fm.route_4_1": -5.9, "engine.fm.feedback_operator": "op3", "engine.fm.feedback": 8.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "RND", "mod.route.01.destination": "FM_R41", "mod.route.01.depth": 0.18},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1420},
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "acid", "level": 0, "ratio": "ratio_pi"},
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "pulse", "level": 0.28, "fixed": "ON", "fixed_frequency": 2980, "pulse_width": 0.26},
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "sine", "level": 0.72, "ratio": "ratio_1_1", "pitch_env.amount": 14, "pitch_env.time": 0.055, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 19, "category": "SNAR", "name": "Tight Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.3953, "filter.utility.width": 0.9663},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 20, "category": "SNAR", "name": "Fat Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.7, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.16, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.16, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.16, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.16, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 170, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 21, "category": "SNAR", "name": "Twin Tone Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 180, "pitch_env.amount": 3, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.15, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.25, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 22, "category": "SNAR", "name": "Bright Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 230, "pitch_env.amount": 12, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.9, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.5, "fixed": "ON", "fixed_frequency": 560}
+      ]
+    },
+    {"slot": 23, "category": "SNAR", "name": "Brush Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.66, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.15, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.02, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.attack.shape": "lin", "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 1.0, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 24, "category": "SNAR", "name": "Noise FM Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 6.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.14, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.14, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.14, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.14, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 25, "category": "SNAR", "name": "Dub Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.5, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.25},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 26, "category": "SNAR", "name": "Piccolo Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.86, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.09, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.09, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.09, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.09, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 420, "pitch_env.amount": 5, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.12, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.12, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 780}
+      ]
+    },
+    {"slot": 27, "category": "SNAR", "name": "Gated Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.12, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.12, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.12, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.12, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.26, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.26, "env.decay.shape": "step_hold", "env.release.shape": "step_hold", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 28, "category": "SNAR", "name": "Lofi Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.4, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "quant_sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 29, "category": "SNAR", "name": "Plate Iron Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.feedback": 3.0, "engine.fm.feedback_operator": "op2", "filter.synthesis.lowpass.cutoff": 0.8, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.8},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "saw", "level": 0.6, "fixed": "ON", "fixed_frequency": 150, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 30, "category": "SNAR", "name": "Electro Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.62, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.6},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 24, "pitch_env.time": 0.05, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 31, "category": "SNAR", "name": "Metal Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.12, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.12, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 540}
+      ]
+    },
+    {"slot": 32, "category": "SNAR", "name": "Ghost Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.62, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.04, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.04, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.04, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.04, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.4, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.5, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 33, "category": "SNAR", "name": "Swell Snare", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.8, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 7, "pitch_env.time": 0.02, "pitch_env.shape": "exp3", "velocity": 0.3},
+        {"env.attack.time": 0.28, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.attack.shape": "lin", "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1", "velocity": 0.4},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 330}
+      ]
+    },
+    {"slot": 34, "category": "SNAR", "name": "Big Room Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.5189, "filter.utility.width": 0.855},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.6, "env.sustain.level": 0, "env.release.time": 0.6, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.01, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.attack.shape": "lin", "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 35, "category": "SNAR", "name": "Tight Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.3, "filter.utility.base": 0.5976, "filter.utility.width": 0.6926},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.06, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 36, "category": "SNAR", "name": "Finger Snap", "key": 39,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7047, "filter.utility.width": 0.9711},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.5, "fixed": "ON", "fixed_frequency": 1600},
+        {"env.attack.time": 0.0, "env.decay.time": 0.025, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.025, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 37, "category": "SNAR", "name": "Rimshot", "key": 37,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 500},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.5, "fixed": "ON", "fixed_frequency": 1701},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.4, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 38, "category": "SNAR", "name": "Side Stick", "key": 37,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.8, "filter.synthesis.lowpass.cutoff": 0.8, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 1080},
+        {"env.attack.time": 0.0, "env.decay.time": 0.035, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.035, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.8, "fixed": "ON", "fixed_frequency": 400, "pulse_width": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 39, "category": "SNAR", "name": "Room Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.62, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.15, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 1.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.02, "env.decay.time": 1.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.2, "env.attack.shape": "lin", "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "noise", "level": 0.5, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 40, "category": "SNAR", "name": "Sweep Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.55, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.5, "env.filter.amount": 0.4, "env.filter.attack.duration": 0.0, "env.filter.decay.duration": 0.25, "env.filter.sustain_ramp.target": 0.0, "env.filter.release.duration": 0.2},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.3, "env.sustain.level": 0, "env.release.time": 0.3, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 41, "category": "SNAR", "name": "Late Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.5849, "filter.utility.width": 0.8059},
+      "operators": [
+        {"env.attack.time": 0.05, "env.decay.time": 0.03, "env.decay.level": 0.5, "env.sustain.time": 0.2, "env.sustain.level": 0, "env.release.time": 0.2, "env.attack.shape": "step_hold", "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 42, "category": "SNAR", "name": "Digital Snap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.015, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.015, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 3001},
+        {"env.attack.time": 0.0, "env.decay.time": 0.008, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.008, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.2, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 43, "category": "SNAR", "name": "Wood Rim", "key": 37,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.2, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 1840},
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 800},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 44, "category": "SNAR", "name": "Metal Rim", "key": 39,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.5384, "filter.utility.width": 0.9862},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 1701},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.7, "fixed": "ON", "fixed_frequency": 1200},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 45, "category": "SNAR", "name": "Crackle Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 8.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.25, "env.sustain.level": 0, "env.release.time": 0.25, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.25, "env.sustain.level": 0, "env.release.time": 0.25, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 3999},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 46, "category": "SNAR", "name": "Whip Crack", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.5976, "filter.utility.width": 0.9828},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 1500, "pitch_env.amount": 24, "pitch_env.time": 0.08, "pitch_env.shape": "exp3"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.6, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 47, "category": "SNAR", "name": "Gated Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.5384, "filter.utility.width": 0.8325},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.6, "env.sustain.time": 0.18, "env.sustain.level": 0.5, "env.release.time": 0.01, "env.decay.shape": "bounce", "env.sustain.shape": "step_hold", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 48, "category": "SNAR", "name": "Low Clap", "key": 39,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.3, "filter.utility.base": 0.4373, "filter.utility.width": 0.5976},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.55, "env.sustain.time": 0.25, "env.sustain.level": 0, "env.release.time": 0.25, "env.decay.shape": "bounce", "env.sustain.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 49, "category": "HATS", "name": "Ride Edge", "key": 48,
+      "settings": {"engine.fm.algorithm": "cross_cascade", "engine.fm.route_1_3": 2.6, "engine.fm.route_1_4": -0.55, "engine.fm.route_2_3": -1.8, "engine.fm.route_3_4": 1.9, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.012, "env.decay.time": 0.73, "env.decay.level": 0.68, "env.sustain.time": 1.45, "env.sustain.level": 0.31, "env.release.time": 0.77, "env.decay.shape": "exp1", "waveform": "half_sine", "level": 0, "fixed": "ON", "fixed_frequency": 2760},
+        {"env.attack.time": 0.008, "env.decay.time": 0.75, "env.decay.level": 0.32, "env.sustain.time": 0.88, "env.sustain.level": 0.05, "env.release.time": 0.22, "env.decay.shape": "exp1", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 4210},
+        {"env.attack.time": 0.012, "env.decay.time": 0.73, "env.decay.level": 0.68, "env.sustain.time": 1.45, "env.sustain.level": 0.31, "env.release.time": 0.77, "env.decay.shape": "exp1", "waveform": "quant_sine", "level": 0.26, "fixed": "ON", "fixed_frequency": 1770, "velocity": -0.45, "key_rate": 0.56},
+        {"env.attack.time": 0.012, "env.decay.time": 0.73, "env.decay.level": 0.68, "env.sustain.time": 1.45, "env.sustain.level": 0.31, "env.release.time": 0.77, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.67, "fixed": "ON", "fixed_frequency": 3380}
+      ]
+    },
+    {"slot": 50, "category": "HATS", "name": "Closed Foil Hat", "key": 48,
+      "settings": {"engine.fm.algorithm": "full_matrix", "engine.fm.route_1_2": 9.2, "engine.fm.route_1_3": -8.4, "engine.fm.route_1_4": 7.6, "engine.fm.route_2_3": -6.9, "engine.fm.route_2_4": 8.1, "engine.fm.route_3_4": -7.3, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "RND", "mod.route.01.destination": "FM_R14", "mod.route.01.depth": 0.16},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.042, "env.decay.level": 0.09, "env.sustain.time": 0.065, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "pluck", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 3420},
+        {"env.attack.time": 0, "env.decay.time": 0.042, "env.decay.level": 0.09, "env.sustain.time": 0.065, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "pluck", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 5180, "pulse_width": 0.16},
+        {"env.attack.time": 0, "env.decay.time": 0.042, "env.decay.level": 0.09, "env.sustain.time": 0.065, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "pluck", "waveform": "acid", "level": 0.24, "fixed": "ON", "fixed_frequency": 7640},
+        {"env.attack.time": 0, "env.decay.time": 0.042, "env.decay.level": 0.09, "env.sustain.time": 0.065, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "pluck", "waveform": "abs_sine", "level": 0.76, "fixed": "ON", "fixed_frequency": 9850}
+      ]
+    },
+    {"slot": 51, "category": "HATS", "name": "Open Metal Ride", "key": 48,
+      "settings": {"engine.fm.algorithm": "wide_cascade", "engine.fm.route_1_2": 7.8, "engine.fm.route_1_3": -6.4, "engine.fm.route_1_4": 5.2, "engine.fm.route_2_3": 6.9, "engine.fm.route_3_4": -5.8, "engine.fm.feedback_operator": "op1", "engine.fm.feedback": 9.6, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.02.source": "VEL", "mod.route.02.destination": "FM_R34", "mod.route.02.depth": -0.18},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.68, "env.decay.level": 0.34, "env.sustain.time": 0.92, "env.sustain.level": 0.04, "env.release.time": 0.32, "env.decay.shape": "exp1", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 2890},
+        {"env.attack.time": 0.001, "env.decay.time": 0.68, "env.decay.level": 0.34, "env.sustain.time": 0.92, "env.sustain.level": 0.04, "env.release.time": 0.32, "env.decay.shape": "exp1", "waveform": "quant_sine", "level": 0, "ratio": "ratio_pi"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "abs_sine", "level": 0.26, "ratio": "ratio_sqrt3"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.68, "env.decay.level": 0.34, "env.sustain.time": 0.92, "env.sustain.level": 0.04, "env.release.time": 0.32, "env.decay.shape": "exp1", "waveform": "half_sine", "level": 0.74, "fixed": "ON", "fixed_frequency": 6120}
+      ]
+    },
+    {"slot": 52, "category": "HATS", "name": "Tick Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.4, "engine.fm.route_3_4": 0.3, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7905, "filter.utility.width": 0.9509},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 5131},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.9, "fixed": "ON", "fixed_frequency": 7709},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 6032},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.72, "fixed": "ON", "fixed_frequency": 9442}
+      ]
+    },
+    {"slot": 53, "category": "HATS", "name": "Metal Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 5.0, "engine.fm.route_3_4": 4.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.8442, "filter.utility.width": 0.9275},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 54, "category": "HATS", "name": "Lofi Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.6, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7314, "filter.utility.width": 0.9663},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.5, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "quant_sine", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 55, "category": "HATS", "name": "Sizzle Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.8917, "filter.utility.width": 0.8917, "mod.lfo.1.rate": 14.0, "mod.lfo.1.shape": "sample_and_hold", "mod.route.01.source": "L1", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.4},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.8, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.8, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.8, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.8, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.8, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.8, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.5, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.8, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.8, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 56, "category": "HATS", "name": "Half Open Hat", "key": 46,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.8442, "filter.utility.width": 0.9275},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "noise", "level": 0.5, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.22, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.22, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 57, "category": "HATS", "name": "Ringing Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.6, "engine.fm.route_3_4": 0.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7047, "filter.utility.width": 0.9711},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.32, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.32, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 3310},
+        {"env.attack.time": 0.0, "env.decay.time": 0.32, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.32, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 4871},
+        {"env.attack.time": 0.0, "env.decay.time": 0.32, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.32, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 4021},
+        {"env.attack.time": 0.0, "env.decay.time": 0.32, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.32, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 6648}
+      ]
+    },
+    {"slot": 58, "category": "HATS", "name": "Swell Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.8325, "filter.utility.width": 0.9337},
+      "operators": [
+        {"env.attack.time": 0.12, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.attack.shape": "lin", "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.12, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.attack.shape": "lin", "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.12, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.attack.shape": "lin", "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.5, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.12, "env.decay.time": 0.18, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.18, "env.attack.shape": "lin", "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 59, "category": "HATS", "name": "Resonant Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.86, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.75, "filter.utility.base": 0.7733, "filter.utility.width": 0.9562},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.5, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.48, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 60, "category": "HATS", "name": "Dusty Hat", "key": 42,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.0, "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.78, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7539, "filter.utility.width": 0.9613},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 317},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.5, "fixed": "ON", "fixed_frequency": 465},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 1.0, "fixed": "ON", "fixed_frequency": 541},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "pulse", "level": 0.4, "fixed": "ON", "fixed_frequency": 835}
+      ]
+    },
+    {"slot": 61, "category": "HATS", "name": "Ride Cymbal", "key": 51,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.5, "engine.fm.route_3_4": 3.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.6722, "filter.utility.width": 0.9757},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 2.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 2640},
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.4, "env.sustain.time": 2.5, "env.sustain.level": 0.0, "env.release.time": 2.5, "env.decay.shape": "exp3", "env.sustain.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 1650},
+        {"env.attack.time": 0.0, "env.decay.time": 2.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 4210},
+        {"env.attack.time": 0.0, "env.decay.time": 1.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "noise", "level": 0.25, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 62, "category": "HATS", "name": "Ride Bell", "key": 53,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.2, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 1.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.2, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 3249},
+        {"env.attack.time": 0.0, "env.decay.time": 1.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.6, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 1290},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.4, "fixed": "ON", "fixed_frequency": 2579},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 63, "category": "HATS", "name": "China Cymbal", "key": 52,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 7.0, "engine.fm.route_3_4": 3.0, "engine.fm.feedback": 5.0, "engine.fm.feedback_operator": "op1", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.6, "filter.utility.base": 0.5976, "filter.utility.width": 0.9828},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 1.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.4, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "saw", "level": 0.0, "fixed": "ON", "fixed_frequency": 420},
+        {"env.attack.time": 0.0, "env.decay.time": 1.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.4, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.5, "fixed": "ON", "fixed_frequency": 611},
+        {"env.attack.time": 0.0, "env.decay.time": 1.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.6, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "noise", "level": 0.6, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 1.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.0, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.3, "fixed": "ON", "fixed_frequency": 970}
+      ]
+    },
+    {"slot": 64, "category": "HATS", "name": "Splash Cymbal", "key": 55,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 4.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7047, "filter.utility.width": 0.9711},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 1.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 511},
+        {"env.attack.time": 0.0, "env.decay.time": 1.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.8, "fixed": "ON", "fixed_frequency": 733},
+        {"env.attack.time": 0.0, "env.decay.time": 0.7, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.7, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.5, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 65, "category": "HATS", "name": "Reverse Cymbal", "key": 49,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 4.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7314, "filter.utility.width": 0.9663},
+      "operators": [
+        {"env.attack.time": 0.7, "env.decay.time": 0.05, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.05, "env.attack.shape": "exp1", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 377},
+        {"env.attack.time": 0.7, "env.decay.time": 0.05, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.05, "env.attack.shape": "exp1", "waveform": "pulse", "level": 0.4, "fixed": "ON", "fixed_frequency": 583},
+        {"env.attack.time": 0.7, "env.decay.time": 0.05, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.05, "env.attack.shape": "exp1", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 66, "category": "PERC", "name": "Clave Block", "key": 48,
+      "settings": {"engine.fm.algorithm": "trio_plus_one", "engine.fm.route_1_2": 1.2, "engine.fm.route_2_3": 0.6, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.13},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_5_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.065, "env.decay.level": 0.09, "env.sustain.time": 0.04, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_2_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.75, "fixed": "ON", "fixed_frequency": 1760, "velocity": 0.55, "key_rate": 0.63},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 1190}
+      ]
+    },
+    {"slot": 67, "category": "PERC", "name": "Floor Tom", "key": 36,
+      "settings": {"engine.fm.algorithm": "triple_merge", "engine.fm.route_1_4": 1.9, "engine.fm.route_2_4": 0.8, "engine.fm.route_3_4": -0.7, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.13, "env.decay.level": 0.12, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 211},
+        {"env.attack.time": 0, "env.decay.time": 0.065, "env.decay.level": 0.09, "env.sustain.time": 0.04, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_4_1"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 13, "pitch_env.time": 0.105, "pitch_env.shape": "exp2", "velocity": 0.3, "key_rate": 0.44}
+      ]
+    },
+    {"slot": 68, "category": "PERC", "name": "Water Drop", "key": 48,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.75, "engine.fm.route_3_4": 1.25, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R34", "mod.route.01.depth": 0.1},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_5_1"},
+        {"env.attack.time": 0.003, "env.decay.time": 0.13, "env.decay.level": 0.49, "env.sustain.time": 0.32, "env.sustain.level": 0.03, "env.release.time": 0.095, "env.decay.shape": "ease_out", "waveform": "sine", "level": 0.62, "ratio": "ratio_2_1", "pitch_env.amount": -21, "pitch_env.time": 0.048, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 81},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.48, "ratio": "ratio_1_1", "pitch_env.amount": -9, "pitch_env.time": 0.08, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 69, "category": "PERC", "name": "Chain Fall", "key": 48,
+      "settings": {"engine.fm.algorithm": "cascade", "engine.fm.route_2_3": 0.75, "engine.fm.route_1_2": 2.4, "engine.fm.route_2_1": -1.6, "engine.fm.route_3_4": 3.3, "engine.fm.route_4_3": 0.8, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.002, "env.decay.time": 0.38, "env.decay.level": 0.13, "env.sustain.time": 0.28, "env.sustain.level": 0.48, "env.release.time": 0.19, "env.decay.shape": "bounce", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 2130},
+        {"env.attack.time": 0.007, "env.decay.time": 0.22, "env.decay.level": 0.09, "env.sustain.time": 0.225, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "waveform": "half_sine", "level": 0.54, "fixed": "ON", "fixed_frequency": 730},
+        {"env.attack.time": 0.001, "env.decay.time": 0.18, "env.decay.level": 0.38, "env.sustain.time": 0.45, "env.sustain.level": 0.045, "env.release.time": 0.12, "env.decay.shape": "exp1", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 3410, "pulse_width": 0.36},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.49, "fixed": "ON", "fixed_frequency": 1130, "velocity": 0.52, "key_rate": 0.35}
+      ]
+    },
+    {"slot": 70, "category": "PERC", "name": "Heel Stomp", "key": 36,
+      "settings": {"engine.fm.algorithm": "branch_merge", "engine.fm.route_1_2": 1.5, "engine.fm.route_2_4": 2.9, "engine.fm.route_3_4": -1, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R24", "mod.route.01.depth": 0.15},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.13, "env.decay.level": 0.12, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 65},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 145, "pulse_width": 0.2},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 520},
+        {"env.attack.time": 0, "env.decay.time": 0.13, "env.decay.level": 0.12, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.89, "ratio": "ratio_1_2", "pitch_env.amount": 17, "pitch_env.time": 0.034, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 71, "category": "PERC", "name": "Brush Roll", "key": 48,
+      "settings": {"engine.fm.algorithm": "two_by_two", "engine.fm.route_1_3": 3.4, "engine.fm.route_1_4": -2.2, "engine.fm.route_2_3": -1.4, "engine.fm.route_2_4": 4.5, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.lfo.1.rate": 17, "mod.lfo.1.shape": "smooth_random", "mod.route.01.source": "L1", "mod.route.01.destination": "FM_R13", "mod.route.01.depth": 0.14},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "saw", "level": 0, "fixed": "ON", "fixed_frequency": 3120},
+        {"env.attack.time": 0.105, "env.decay.time": 0.34, "env.decay.level": 0.63, "env.sustain.time": 0.74, "env.sustain.level": 0.85, "env.release.time": 0.39, "env.decay.shape": "s_curve", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 4570, "pulse_width": 0.1},
+        {"env.attack.time": 0.007, "env.decay.time": 0.22, "env.decay.level": 0.09, "env.sustain.time": 0.225, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "waveform": "half_sine", "level": 0.58, "fixed": "ON", "fixed_frequency": 1200},
+        {"env.attack.time": 0, "env.decay.time": 0.07, "env.decay.level": 0.29, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.085, "env.decay.shape": "log1", "waveform": "abs_sine", "level": 0.45, "fixed": "ON", "fixed_frequency": 890}
+      ]
+    },
+    {"slot": 72, "category": "PERC", "name": "Log Tongue", "key": 48,
+      "settings": {"engine.fm.algorithm": "dual_inject", "engine.fm.route_1_3": 1.6, "engine.fm.route_2_3": 0.8, "engine.fm.route_3_4": 0.6, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R34", "mod.route.01.depth": 0.13},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "half_sine", "level": 0, "ratio": "ratio_4_1"},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.26, "ratio": "ratio_5_2"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.75, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 73, "category": "PERC", "name": "Air Piston", "key": 48,
+      "settings": {"engine.fm.algorithm": "root_bypass", "engine.fm.route_1_2": 3.1, "engine.fm.route_1_4": -0.7, "engine.fm.route_2_3": 2.5, "engine.fm.route_3_4": 1.7, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 360, "pulse_width": 0.09},
+        {"env.attack.time": 0.003, "env.decay.time": 0.22, "env.decay.level": 0.52, "env.sustain.time": 0.27, "env.sustain.level": 0.15, "env.release.time": 0.13, "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 630, "pitch_env.amount": 25, "pitch_env.time": 0.09, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0, "env.decay.time": 0.065, "env.decay.level": 0.09, "env.sustain.time": 0.04, "env.sustain.level": 0, "env.release.time": 0.035, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1200},
+        {"env.attack.time": 0.003, "env.decay.time": 0.13, "env.decay.level": 0.49, "env.sustain.time": 0.32, "env.sustain.level": 0.03, "env.release.time": 0.095, "env.decay.shape": "ease_out", "waveform": "sine", "level": 0.87, "fixed": "ON", "fixed_frequency": 140, "pitch_env.amount": -12, "pitch_env.time": 0.1, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 74, "category": "PERC", "name": "Loose Lug", "key": 48,
+      "settings": {"engine.fm.algorithm": "inner_loop", "engine.fm.route_1_2": 1.1, "engine.fm.route_2_3": 1.65, "engine.fm.route_3_4": 0.8, "engine.fm.route_4_2": -0.95, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R42", "mod.route.01.depth": -0.08},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 91},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.13, "env.decay.level": 0.12, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.37, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.27, "env.decay.level": 0.3, "env.sustain.time": 0.46, "env.sustain.level": 0, "env.release.time": 0.26, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.53, "ratio": "ratio_5_4", "pitch_env.amount": 4, "pitch_env.time": 0.14, "pitch_env.shape": "exp2"}
+      ]
+    },
+    {"slot": 75, "category": "PERC", "name": "Castanet", "key": 48,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.3, "engine.fm.route_3_4": 2.1, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.12, "mod.route.02.source": "RND", "mod.route.02.destination": "FM2_PITCH", "mod.route.02.depth": 0.1},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 2430},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "half_sine", "level": 0.66, "fixed": "ON", "fixed_frequency": 1350},
+        {"env.attack.time": 0.056, "env.decay.time": 0.045, "env.decay.level": 0.14, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.07, "env.decay.shape": "exp1", "env.attack.shape": "step_hold", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1810},
+        {"env.attack.time": 0.056, "env.decay.time": 0.045, "env.decay.level": 0.14, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.07, "env.decay.shape": "exp1", "env.attack.shape": "step_hold", "waveform": "sine", "level": 0.46, "fixed": "ON", "fixed_frequency": 1630}
+      ]
+    },
+    {"slot": 76, "category": "PERC", "name": "Pea Rattle", "key": 48,
+      "settings": {"engine.fm.algorithm": "mutual", "engine.fm.route_1_2": 2.8, "engine.fm.route_2_3": 3.1, "engine.fm.route_3_2": -2.2, "engine.fm.route_3_4": 2, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.lfo.1.rate": 13, "mod.lfo.1.shape": "square", "mod.route.01.source": "L1", "mod.route.01.destination": "FM_R32", "mod.route.01.depth": 0.25},
+      "operators": [
+        {"env.attack.time": 0.007, "env.decay.time": 0.22, "env.decay.level": 0.09, "env.sustain.time": 0.225, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 280, "pulse_width": 0.11},
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1250},
+        {"env.attack.time": 0.001, "env.decay.time": 0.12, "env.decay.level": 0.37, "env.sustain.time": 0.21, "env.sustain.level": 0, "env.release.time": 0.11, "env.decay.shape": "exp1", "waveform": "half_sine", "level": 0, "fixed": "ON", "fixed_frequency": 2010},
+        {"env.attack.time": 0.007, "env.decay.time": 0.22, "env.decay.level": 0.09, "env.sustain.time": 0.225, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "waveform": "pulse", "level": 0.84, "fixed": "ON", "fixed_frequency": 3710, "pulse_width": 0.2}
+      ]
+    },
+    {"slot": 77, "category": "PERC", "name": "Brake Shoe", "key": 48,
+      "settings": {"engine.fm.algorithm": "side_merge", "engine.fm.route_1_4": 2.2, "engine.fm.route_2_3": 2.8, "engine.fm.route_3_4": -1.5, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.002, "env.decay.time": 0.38, "env.decay.level": 0.13, "env.sustain.time": 0.28, "env.sustain.level": 0.48, "env.release.time": 0.19, "env.decay.shape": "bounce", "waveform": "abs_sine", "level": 0, "fixed": "ON", "fixed_frequency": 470},
+        {"env.attack.time": 0.003, "env.decay.time": 0.22, "env.decay.level": 0.52, "env.sustain.time": 0.27, "env.sustain.level": 0.15, "env.release.time": 0.13, "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 2800, "pitch_env.amount": -28, "pitch_env.time": 0.19, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.007, "env.decay.time": 0.22, "env.decay.level": 0.09, "env.sustain.time": 0.225, "env.sustain.level": 0, "env.release.time": 0.15, "env.decay.shape": "bounce", "waveform": "acid", "level": 0.21, "fixed": "ON", "fixed_frequency": 1300},
+        {"env.attack.time": 0, "env.decay.time": 0.07, "env.decay.level": 0.29, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.085, "env.decay.shape": "log1", "waveform": "sine", "level": 0.69, "fixed": "ON", "fixed_frequency": 950}
+      ]
+    },
+    {"slot": 78, "category": "PERC", "name": "Dead Switch", "key": 48,
+      "settings": {"engine.fm.algorithm": "loop_merge", "engine.fm.route_4_3": 0.65, "engine.fm.route_1_2": 2.8, "engine.fm.route_1_3": -0.8, "engine.fm.route_2_3": 1.7, "engine.fm.route_3_4": 2.6, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R34", "mod.route.01.depth": 0.21},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 3170},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 1480, "pulse_width": 0.12},
+        {"env.attack.time": 0, "env.decay.time": 0.055, "env.decay.level": 0.23, "env.sustain.time": 0.1, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "exp2", "waveform": "sine", "level": 0.15, "fixed": "ON", "fixed_frequency": 530},
+        {"env.attack.time": 0, "env.decay.time": 0.016, "env.decay.level": 0, "env.sustain.time": 0.004, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp2", "waveform": "abs_sine", "level": 0.78, "fixed": "ON", "fixed_frequency": 220}
+      ]
+    },
+    {"slot": 79, "category": "PERC", "name": "Fault Lines", "key": 55,
+      "settings": {"engine.fm.algorithm": "dual_mutual", "engine.fm.route_1_2": 0.75, "engine.fm.route_2_1": -0.45, "engine.fm.route_3_4": 0.8, "engine.fm.route_4_3": 0.6, "filter.synthesis.lowpass.cutoff": 0.92, "filter.synthesis.lowpass.track": 0.08, "mod.lfo.1.rate": 0.14, "mod.lfo.1.shape": "sine", "mod.route.01.source": "L1", "mod.route.01.destination": "FM_R43", "mod.route.01.depth": 0.075},
+      "operators": [
+        {"env.attack.time": 0.014, "env.decay.time": 0.21, "env.decay.level": 0.9, "env.sustain.time": 0.13, "env.sustain.level": 0.88, "env.release.time": 0.22, "waveform": "sine", "level": 0.3, "ratio": "ratio_1_1", "phase_mode": "free"},
+        {"env.attack.time": 0.075, "env.decay.time": 0.64, "env.decay.level": 0.25, "env.sustain.time": 1.35, "env.sustain.level": 0.86, "env.release.time": 0.54, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0, "ratio": "ratio_1_2"},
+        {"env.attack.time": 0.014, "env.decay.time": 0.21, "env.decay.level": 0.9, "env.sustain.time": 0.13, "env.sustain.level": 0.88, "env.release.time": 0.22, "waveform": "half_sine", "level": 0, "ratio": "ratio_3_2", "phase_mode": "free"},
+        {"env.attack.time": 0.82, "env.decay.time": 0.31, "env.decay.level": 0.7, "env.sustain.time": 1.6, "env.sustain.level": 1, "env.release.time": 0.75, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0.59, "ratio": "ratio_1_1", "fine_tuning": 14}
+      ]
+    },
+    {"slot": 80, "category": "PERC", "name": "Breathing Room", "key": 55,
+      "settings": {"engine.fm.algorithm": "fan_out", "engine.fm.route_1_2": 0.85, "engine.fm.route_1_3": -0.55, "engine.fm.route_1_4": 1.15, "filter.synthesis.lowpass.cutoff": 0.92, "filter.synthesis.lowpass.track": 0.08, "mod.lfo.1.rate": 0.28, "mod.lfo.1.shape": "sine", "mod.route.01.source": "L1", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.075},
+      "operators": [
+        {"env.attack.time": 0.105, "env.decay.time": 0.34, "env.decay.level": 0.63, "env.sustain.time": 0.74, "env.sustain.level": 0.85, "env.release.time": 0.39, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 80},
+        {"env.attack.time": 0.105, "env.decay.time": 0.34, "env.decay.level": 0.63, "env.sustain.time": 0.74, "env.sustain.level": 0.85, "env.release.time": 0.39, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0.51, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.23, "env.decay.time": 0.57, "env.decay.level": 0.8, "env.sustain.time": 0.67, "env.sustain.level": 0.95, "env.release.time": 0.32, "env.decay.shape": "s_curve", "waveform": "half_sine", "level": 0.29, "ratio": "ratio_2_1"},
+        {"env.attack.time": 0.82, "env.decay.time": 0.31, "env.decay.level": 0.7, "env.sustain.time": 1.6, "env.sustain.level": 1, "env.release.time": 0.75, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0.23, "ratio": "ratio_3_1"}
+      ]
+    },
+    {"slot": 81, "category": "PERC", "name": "Long Division", "key": 55,
+      "settings": {"engine.fm.algorithm": "dual_cross", "engine.fm.route_1_3": 1.1, "engine.fm.route_1_4": -0.6, "engine.fm.route_2_3": 0.8, "engine.fm.route_2_4": 0.4, "engine.fm.route_3_4": 1.4, "filter.synthesis.lowpass.cutoff": 0.92, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.075, "env.decay.time": 0.64, "env.decay.level": 0.25, "env.sustain.time": 1.35, "env.sustain.level": 0.86, "env.release.time": 0.54, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0, "ratio": "ratio_5_4"},
+        {"env.attack.time": 0.008, "env.decay.time": 0.75, "env.decay.level": 0.32, "env.sustain.time": 0.88, "env.sustain.level": 0.05, "env.release.time": 0.22, "env.decay.shape": "exp1", "waveform": "abs_sine", "level": 0, "ratio": "ratio_sqrt2"},
+        {"env.attack.time": 0.82, "env.decay.time": 0.31, "env.decay.level": 0.7, "env.sustain.time": 1.6, "env.sustain.level": 1, "env.release.time": 0.75, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0.31, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0.003, "env.decay.time": 0.16, "env.decay.level": 0.96, "env.sustain.time": 0.08, "env.sustain.level": 0.92, "env.release.time": 0.11, "waveform": "sine", "level": 0.64, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 82, "category": "PERC", "name": "Power Lines", "key": 55,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 4.4, "engine.fm.route_3_4": -2.7, "filter.synthesis.lowpass.cutoff": 0.92, "filter.synthesis.lowpass.track": 0.08},
+      "operators": [
+        {"env.attack.time": 0.014, "env.decay.time": 0.21, "env.decay.level": 0.9, "env.sustain.time": 0.13, "env.sustain.level": 0.88, "env.release.time": 0.22, "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 50, "phase_mode": "free", "pulse_width": 0.48},
+        {"env.attack.time": 0.003, "env.decay.time": 0.16, "env.decay.level": 0.96, "env.sustain.time": 0.08, "env.sustain.level": 0.92, "env.release.time": 0.11, "waveform": "sine", "level": 0.62, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.075, "env.decay.time": 0.64, "env.decay.level": 0.25, "env.sustain.time": 1.35, "env.sustain.level": 0.86, "env.release.time": 0.54, "env.decay.shape": "s_curve", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 52},
+        {"env.attack.time": 0.82, "env.decay.time": 0.31, "env.decay.level": 0.7, "env.sustain.time": 1.6, "env.sustain.level": 1, "env.release.time": 0.75, "env.decay.shape": "s_curve", "waveform": "quant_sine", "level": 0.41, "ratio": "ratio_2_1"}
+      ]
+    },
+    {"slot": 83, "category": "PERC", "name": "Anvil Strike", "key": 48,
+      "settings": {"engine.fm.algorithm": "dual_mutual", "engine.fm.route_1_2": 8.6, "engine.fm.route_2_1": -7.4, "engine.fm.route_3_4": 6.8, "engine.fm.route_4_3": -5.9, "engine.fm.feedback_operator": "op2", "engine.fm.feedback": 7.2, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "RND", "mod.route.01.destination": "FM2_PITCH", "mod.route.01.depth": 0.12},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "sine", "level": 0, "ratio": "ratio_sqrt2"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "abs_sine", "level": 0.56, "ratio": "ratio_pi"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.68, "env.decay.level": 0.34, "env.sustain.time": 0.92, "env.sustain.level": 0.04, "env.release.time": 0.32, "env.decay.shape": "exp1", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 2150},
+        {"env.attack.time": 0.001, "env.decay.time": 0.68, "env.decay.level": 0.34, "env.sustain.time": 0.92, "env.sustain.level": 0.04, "env.release.time": 0.32, "env.decay.shape": "exp1", "waveform": "half_sine", "level": 0.46, "ratio": "ratio_sqrt3"}
+      ]
+    },
+    {"slot": 84, "category": "PERC", "name": "Hydraulic Rim", "key": 48,
+      "settings": {"engine.fm.algorithm": "trio_plus_one", "engine.fm.route_1_2": 10.4, "engine.fm.route_2_3": -7.8, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "VEL", "mod.route.01.destination": "FM_R12", "mod.route.01.depth": 0.14},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "pulse", "level": 0, "fixed": "ON", "fixed_frequency": 3120, "pulse_width": 0.1},
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 960},
+        {"env.attack.time": 0, "env.decay.time": 0.085, "env.decay.level": 0.24, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "ease_out", "waveform": "sine", "level": 0.76, "fixed": "ON", "fixed_frequency": 420, "pitch_env.amount": 12, "pitch_env.time": 0.035, "pitch_env.shape": "pluck"},
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "abs_sine", "level": 0.34, "fixed": "ON", "fixed_frequency": 1480}
+      ]
+    },
+    {"slot": 85, "category": "PERC", "name": "Bouncing Rimshot", "key": 48,
+      "settings": {"engine.fm.algorithm": "inject_merge", "engine.fm.route_1_3": 8.8, "engine.fm.route_2_4": -7.2, "engine.fm.route_3_4": 5.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.01.source": "RND", "mod.route.01.destination": "FM_R13", "mod.route.01.depth": 0.2},
+      "operators": [
+        {"env.attack.time": 0.001, "env.decay.time": 0.22, "env.decay.level": 0.05, "env.sustain.time": 0.18, "env.sustain.level": 0, "env.release.time": 0.09, "env.decay.shape": "bounce", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 1740},
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "sine", "level": 0, "ratio": "ratio_phi"},
+        {"env.attack.time": 0, "env.decay.time": 0.085, "env.decay.level": 0.24, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "ease_out", "waveform": "half_sine", "level": 0.26, "fixed": "ON", "fixed_frequency": 690},
+        {"env.attack.time": 0, "env.decay.time": 0.11, "env.decay.level": 0.14, "env.sustain.time": 0.08, "env.sustain.level": 0, "env.release.time": 0.055, "env.decay.shape": "exp3", "waveform": "sine", "level": 0.76, "fixed": "ON", "fixed_frequency": 310}
+      ]
+    },
+    {"slot": 86, "category": "PERC", "name": "Piston Clang", "key": 48,
+      "settings": {"engine.fm.algorithm": "inner_loop", "engine.fm.route_1_2": 7.4, "engine.fm.route_2_3": 6.4, "engine.fm.route_3_4": -5.2, "engine.fm.route_4_2": 4.8, "engine.fm.feedback_operator": "op2", "engine.fm.feedback": -6.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.02.source": "RND", "mod.route.02.destination": "FM_FB", "mod.route.02.depth": 0.16},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "saw", "level": 0, "fixed": "ON", "fixed_frequency": 810},
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "sine", "level": 0, "ratio": "ratio_sqrt2"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "abs_sine", "level": 0.22, "ratio": "ratio_7_3"},
+        {"env.attack.time": 0.001, "env.decay.time": 0.88, "env.decay.level": 0.48, "env.sustain.time": 1.15, "env.sustain.level": 0.08, "env.release.time": 0.38, "env.decay.shape": "log1", "waveform": "sine", "level": 0.78, "fixed": "ON", "fixed_frequency": 1240}
+      ]
+    },
+    {"slot": 87, "category": "PERC", "name": "Wood Block FM", "key": 48,
+      "settings": {"engine.fm.algorithm": "dual_inject", "engine.fm.route_1_3": 6.6, "engine.fm.route_2_3": -5.2, "engine.fm.route_3_4": 4.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.02.source": "VEL", "mod.route.02.destination": "FM_R34", "mod.route.02.depth": 0.18},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.018, "env.decay.level": 0, "env.sustain.time": 0.006, "env.sustain.level": 0, "env.release.time": 0.012, "env.decay.shape": "exp3", "waveform": "abs_sine", "level": 0, "ratio": "ratio_11_4"},
+        {"env.attack.time": 0, "env.decay.time": 0.028, "env.decay.level": 0.04, "env.sustain.time": 0.01, "env.sustain.level": 0, "env.release.time": 0.02, "env.decay.shape": "pluck", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 1340},
+        {"env.attack.time": 0, "env.decay.time": 0.085, "env.decay.level": 0.24, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "ease_out", "waveform": "sine", "level": 0.18, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0, "env.decay.time": 0.085, "env.decay.level": 0.24, "env.sustain.time": 0.12, "env.sustain.level": 0, "env.release.time": 0.06, "env.decay.shape": "ease_out", "waveform": "sine", "level": 0.84, "ratio": "ratio_1_1", "pitch_env.amount": 7, "pitch_env.time": 0.025, "pitch_env.shape": "pluck"}
+      ]
+    },
+    {"slot": 88, "category": "PERC", "name": "Steam Valve Hit", "key": 48,
+      "settings": {"engine.fm.algorithm": "cross_merge", "engine.fm.route_1_3": 9.6, "engine.fm.route_1_4": -7.8, "engine.fm.route_2_4": 5.4, "engine.fm.route_3_4": 4.6, "engine.fm.feedback_operator": "op1", "engine.fm.feedback": 11.4, "filter.synthesis.lowpass.cutoff": 0.975, "filter.synthesis.lowpass.track": 0.08, "mod.route.02.source": "RND", "mod.route.02.destination": "FM_R14", "mod.route.02.depth": 0.18},
+      "operators": [
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "quant_sine", "level": 0, "fixed": "ON", "fixed_frequency": 5400},
+        {"env.attack.time": 0, "env.decay.time": 0.11, "env.decay.level": 0.14, "env.sustain.time": 0.08, "env.sustain.level": 0, "env.release.time": 0.055, "env.decay.shape": "exp3", "waveform": "sine", "level": 0, "fixed": "ON", "fixed_frequency": 210, "pitch_env.amount": 24, "pitch_env.time": 0.055, "pitch_env.shape": "exp3"},
+        {"env.attack.time": 0, "env.decay.time": 0.155, "env.decay.level": 0.18, "env.sustain.time": 0.19, "env.sustain.level": 0, "env.release.time": 0.095, "env.decay.shape": "exp3", "waveform": "acid", "level": 0.32, "fixed": "ON", "fixed_frequency": 3100},
+        {"env.attack.time": 0, "env.decay.time": 0.11, "env.decay.level": 0.14, "env.sustain.time": 0.08, "env.sustain.level": 0, "env.release.time": 0.055, "env.decay.shape": "exp3", "waveform": "sine", "level": 0.68, "fixed": "ON", "fixed_frequency": 260}
+      ]
+    },
+    {"slot": 89, "category": "PERC", "name": "Low Gong", "key": 48,
+      "settings": {"engine.fm.algorithm": "serial", "engine.fm.route_1_2": 1.5, "engine.fm.route_2_3": 2.2, "engine.fm.route_3_4": 1.8, "filter.synthesis.lowpass.cutoff": 0.8, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 3.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 97},
+        {"env.attack.time": 0.0, "env.decay.time": 3.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 143},
+        {"env.attack.time": 0.0, "env.decay.time": 3.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 211},
+        {"env.attack.time": 0.05, "env.decay.time": 4.0, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 4.0, "env.decay.shape": "exp1", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 66}
+      ]
+    },
+    {"slot": 90, "category": "PERC", "name": "Cowbell", "key": 56,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.3, "filter.utility.base": 0.4698, "filter.utility.width": 0.7047},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.4, "env.sustain.time": 0.3, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp3", "env.sustain.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 540},
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.4, "env.sustain.time": 0.3, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp3", "env.sustain.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 800},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 91, "category": "PERC", "name": "High Agogo", "key": 67,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.4, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 2779},
+        {"env.attack.time": 0.0, "env.decay.time": 0.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.4, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 1060},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 92, "category": "PERC", "name": "Low Agogo", "key": 68,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.4, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 1980},
+        {"env.attack.time": 0.0, "env.decay.time": 0.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 705},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 93, "category": "PERC", "name": "Open Triangle", "key": 81,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.6, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 3.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 10000},
+        {"env.attack.time": 0.0, "env.decay.time": 3.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 4521},
+        {"env.attack.time": 0.0, "env.decay.time": 2.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 6708},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 94, "category": "PERC", "name": "Muted Triangle", "key": 80,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.6, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 10000},
+        {"env.attack.time": 0.0, "env.decay.time": 0.14, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.14, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 4521},
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 6708},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 95, "category": "PERC", "name": "Finger Cymbal", "key": 49,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.4, "engine.fm.route_3_4": 0.8, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 2.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 8798},
+        {"env.attack.time": 0.0, "env.decay.time": 2.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.4, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 3520},
+        {"env.attack.time": 0.0, "env.decay.time": 1.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 9899},
+        {"env.attack.time": 0.0, "env.decay.time": 1.8, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.8, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.4, "fixed": "ON", "fixed_frequency": 5242}
+      ]
+    },
+    {"slot": 96, "category": "PERC", "name": "Bell Tree", "key": 49,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 1.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.6, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 3201, "pitch_env.amount": -12, "pitch_env.time": 1.2, "pitch_env.shape": "lin"},
+        {"env.attack.time": 0.0, "env.decay.time": 1.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.4, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.4, "fixed": "ON", "fixed_frequency": 4701, "pitch_env.amount": -12, "pitch_env.time": 1.2, "pitch_env.shape": "lin"},
+        {"env.attack.time": 0.0, "env.decay.time": 1.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.2, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 6098, "pitch_env.amount": -12, "pitch_env.time": 1.2, "pitch_env.shape": "lin"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 97, "category": "PERC", "name": "Clank", "key": 49,
+      "settings": {"engine.fm.algorithm": "second_fork", "engine.fm.route_1_2": 3.0, "engine.fm.route_2_3": 2.0, "engine.fm.route_2_4": 2.5, "engine.fm.route_3_4": 1.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.15, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 1330},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 870},
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.5, "fixed": "ON", "fixed_frequency": 410},
+        {"env.attack.time": 0.0, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 245}
+      ]
+    },
+    {"slot": 98, "category": "PERC", "name": "Chime Gong", "key": 50,
+      "settings": {"engine.fm.algorithm": "trio_plus_one", "engine.fm.route_1_2": 1.0, "engine.fm.route_2_3": 1.6, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 2.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 740},
+        {"env.attack.time": 0.0, "env.decay.time": 2.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.5, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 1203},
+        {"env.attack.time": 0.0, "env.decay.time": 3.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.6, "fixed": "ON", "fixed_frequency": 310},
+        {"env.attack.time": 0.0, "env.decay.time": 3.5, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 3.5, "env.decay.shape": "log1", "env.release.shape": "log1", "waveform": "sine", "level": 0.5, "fixed": "ON", "fixed_frequency": 155}
+      ]
+    },
+    {"slot": 99, "category": "PERC", "name": "Mid Tom", "key": 47,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 210},
+        {"env.attack.time": 0.0, "env.decay.time": 0.42, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.42, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 140, "pitch_env.amount": 6, "pitch_env.time": 0.08, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 100, "category": "PERC", "name": "High Tom", "key": 50,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 300},
+        {"env.attack.time": 0.0, "env.decay.time": 0.32, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.32, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 200, "pitch_env.amount": 5, "pitch_env.time": 0.08, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 101, "category": "PERC", "name": "Deep Floor Tom", "key": 38,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.0, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 150},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 75, "pitch_env.amount": 9, "pitch_env.time": 0.08, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 102, "category": "PERC", "name": "Electro Tom", "key": 45,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 150},
+        {"env.attack.time": 0.0, "env.decay.time": 0.45, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.45, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 100, "pitch_env.amount": 24, "pitch_env.time": 0.15, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 103, "category": "PERC", "name": "Boom Tom", "key": 43,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.drive": 0.4},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 105},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 70, "pitch_env.amount": 12, "pitch_env.time": 0.3, "pitch_env.shape": "lin", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 104, "category": "PERC", "name": "Open Conga", "key": 63,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.0, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.04, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.04, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 660},
+        {"env.attack.time": 0.0, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 330, "pitch_env.amount": 3, "pitch_env.time": 0.03, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.1, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 105, "category": "PERC", "name": "Muted Conga", "key": 64,
+      "settings": {"engine.fm.algorithm": "pairs", "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 435},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 290, "pitch_env.amount": 2, "pitch_env.time": 0.02, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.2, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 106, "category": "PERC", "name": "High Bongo", "key": 60,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.2, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 1680},
+        {"env.attack.time": 0.0, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.15, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 560, "pitch_env.amount": 5, "pitch_env.time": 0.02, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 107, "category": "PERC", "name": "Low Bongo", "key": 61,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.4, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 900},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 360, "pitch_env.amount": 5, "pitch_env.time": 0.02, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 108, "category": "PERC", "name": "Timbale", "key": 65,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.2, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 805},
+        {"env.attack.time": 0.0, "env.decay.time": 0.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.4, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 460, "pitch_env.amount": 3, "pitch_env.time": 0.01, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 109, "category": "PERC", "name": "Tabla Bend", "key": 58,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.7, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.1, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.1, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 500},
+        {"env.attack.time": 0.0, "env.decay.time": 0.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.6, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 250, "pitch_env.amount": -5, "pitch_env.time": 0.25, "pitch_env.shape": "ease_out", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.05, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 110, "category": "PERC", "name": "Djembe", "key": 57,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.5, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.0, "fixed": "ON", "fixed_frequency": 265},
+        {"env.attack.time": 0.0, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 265, "pitch_env.amount": 4, "pitch_env.time": 0.02, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.45, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 111, "category": "PERC", "name": "Taiko", "key": 36,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.2, "filter.synthesis.lowpass.cutoff": 0.7, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 152},
+        {"env.attack.time": 0.0, "env.decay.time": 1.4, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 1.4, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 95, "pitch_env.amount": 8, "pitch_env.time": 0.12, "pitch_env.shape": "exp2", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.7, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 112, "category": "PERC", "name": "Rototom", "key": 48,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.8, "filter.synthesis.lowpass.cutoff": 0.85, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 552},
+        {"env.attack.time": 0.0, "env.decay.time": 0.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.6, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 240, "pitch_env.amount": -3, "pitch_env.time": 0.08, "pitch_env.shape": "bounce", "velocity": 0.3},
+        {"env.attack.time": 0.0, "env.decay.time": 0.08, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.08, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 113, "category": "PERC", "name": "Claves", "key": 75,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.3, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 7248},
+        {"env.attack.time": 0.0, "env.decay.time": 0.09, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.09, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 2900},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 114, "category": "PERC", "name": "Woodblock", "key": 76,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.03, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.03, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 2430},
+        {"env.attack.time": 0.0, "env.decay.time": 0.07, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.07, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 900},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 115, "category": "PERC", "name": "Shaker", "key": 82,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.8059, "filter.utility.width": 0.9454},
+      "operators": [
+        {"env.attack.time": 0.03, "env.decay.time": 0.08, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.08, "env.attack.shape": "ease_in", "env.decay.shape": "exp2", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 116, "category": "PERC", "name": "Tambourine", "key": 54,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_3_4": 3.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.7733, "filter.utility.width": 0.9562},
+      "operators": [
+        {"env.attack.time": 0.005, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.attack.shape": "lin", "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.6, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "pulse", "level": 0.0, "fixed": "ON", "fixed_frequency": 5199},
+        {"env.attack.time": 0.0, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "pulse", "level": 0.5, "fixed": "ON", "fixed_frequency": 7398}
+      ]
+    },
+    {"slot": 117, "category": "PERC", "name": "Cabasa", "key": 69,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.2, "filter.utility.base": 0.8325, "filter.utility.width": 0.7539},
+      "operators": [
+        {"env.attack.time": 0.01, "env.decay.time": 0.2, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.2, "env.decay.shape": "lin", "waveform": "noise", "level": 0.9, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 118, "category": "PERC", "name": "Maracas", "key": 70,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.synthesis.lowpass.resonance": 0.4, "filter.utility.base": 0.7733, "filter.utility.width": 0.8059},
+      "operators": [
+        {"env.attack.time": 0.015, "env.decay.time": 0.12, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.12, "env.attack.shape": "ease_in", "env.decay.shape": "bounce", "waveform": "noise", "level": 1.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 119, "category": "PERC", "name": "Guiro", "key": 73,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.6722, "filter.utility.width": 0.8059, "mod.lfo.1.rate": 18.0, "mod.lfo.1.shape": "square", "mod.lfo.1.run_mode": "retrigger", "mod.route.01.source": "L1", "mod.route.01.destination": "FM1_LVL", "mod.route.01.depth": -0.9},
+      "operators": [
+        {"env.attack.time": 0.01, "env.decay.time": 0.3, "env.decay.level": 0.6, "env.sustain.time": 0.0, "env.sustain.level": 0.6, "env.release.time": 0.05, "env.decay.shape": "lin", "waveform": "noise", "level": 0.8, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 120, "category": "PERC", "name": "Castanets", "key": 85,
+      "settings": {"engine.fm.algorithm": "additive", "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.03, "env.decay.time": 0.02, "env.decay.level": 0, "env.sustain.time": 0.0, "env.sustain.level": 0, "env.release.time": 0.02, "env.attack.shape": "step_hold", "env.decay.shape": "exp3", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 1900},
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.7, "fixed": "ON", "fixed_frequency": 2100},
+        {"env.attack.time": 0.0, "env.decay.time": 0.015, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.015, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 121, "category": "PERC", "name": "Vibraslap", "key": 58,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 2.0, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0, "filter.utility.base": 0.571, "filter.utility.width": 0.9845},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 3099},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "pulse", "level": 0.6, "fixed": "ON", "fixed_frequency": 1450},
+        {"env.attack.time": 0.0, "env.decay.time": 0.9, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.9, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "noise", "level": 0.3, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 122, "category": "PERC", "name": "Cuica", "key": 79,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.8, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_2_1"},
+        {"env.attack.time": 0.02, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.attack.shape": "lin", "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 10, "pitch_env.time": 0.3, "pitch_env.shape": "s_curve"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 123, "category": "PERC", "name": "Jaw Harp Boing", "key": 48,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 3.5, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.6, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.6, "env.decay.shape": "bounce", "env.release.shape": "bounce", "waveform": "sine", "level": 0.0, "ratio": "ratio_3_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.7, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.7, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 5, "pitch_env.time": 0.6, "pitch_env.shape": "bounce"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 124, "category": "PERC", "name": "Timpani Hit", "key": 41,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.7, "filter.synthesis.lowpass.cutoff": 0.65, "filter.synthesis.lowpass.track": 0.5},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.3, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.3, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_3_2"},
+        {"env.attack.time": 0.0, "env.decay.time": 2.0, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 2.0, "env.decay.shape": "exp1", "env.release.shape": "exp1", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 2, "pitch_env.time": 0.05, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.15, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 125, "category": "PERC", "name": "Log Drum", "key": 55,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 1.6, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.5},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.05, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_3_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.35, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.35, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.9, "ratio": "ratio_1_1", "pitch_env.amount": 2, "pitch_env.time": 0.02, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 126, "category": "PERC", "name": "Spoon Clink", "key": 72,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.9, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.15, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 6598},
+        {"env.attack.time": 0.0, "env.decay.time": 0.25, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.25, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.8, "fixed": "ON", "fixed_frequency": 2900},
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.3, "fixed": "ON", "fixed_frequency": 4630},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 127, "category": "PERC", "name": "Whistle Hit", "key": 71,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.3, "filter.synthesis.lowpass.cutoff": 0.97, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.2, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.2, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.01, "env.decay.time": 0.15, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.05, "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 2300, "pitch_env.amount": 2, "pitch_env.time": 0.02, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    },
+    {"slot": 128, "category": "PERC", "name": "Knock", "key": 60,
+      "settings": {"engine.fm.algorithm": "pairs", "engine.fm.route_1_2": 0.5, "filter.synthesis.lowpass.cutoff": 0.7, "filter.synthesis.lowpass.track": 0.0},
+      "operators": [
+        {"env.attack.time": 0.0, "env.decay.time": 0.02, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.02, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "fixed": "ON", "fixed_frequency": 560},
+        {"env.attack.time": 0.0, "env.decay.time": 0.06, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.06, "env.decay.shape": "exp3", "env.release.shape": "exp3", "waveform": "sine", "level": 0.9, "fixed": "ON", "fixed_frequency": 180, "pitch_env.amount": 5, "pitch_env.time": 0.01, "pitch_env.shape": "exp2"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.01, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.01, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "noise", "level": 0.2, "ratio": "ratio_1_1"},
+        {"env.attack.time": 0.0, "env.decay.time": 0.001, "env.decay.level": 0.0, "env.sustain.time": 0.0, "env.sustain.level": 0.0, "env.release.time": 0.001, "env.decay.shape": "exp2", "env.release.shape": "exp2", "waveform": "sine", "level": 0.0, "ratio": "ratio_1_1"}
+      ]
+    }
+  ]
+}

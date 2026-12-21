@@ -1,0 +1,2105 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.acid.accent.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.acid.lfo.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.acid.osc.waveform"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.acid.slide.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.selector.engine"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.cutoff"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.resonance"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.track"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.articulation.portamento_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.articulation.portamento_time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.articulation.transition"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.lfo.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.lfo.rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.lfo.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.noise_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.pulse_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.pulse_width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.register"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.saw_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.sub_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.sub_shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.pitch.bend_range"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.velocity.vca_depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.velocity.vcf_depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.amp.attack.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.amp.decay.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.amp.release.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.amp.sustain_ramp.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.filter.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.filter.attack.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.filter.decay.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.filter.release.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.filter.sustain_ramp.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.cutoff"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.resonance"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.track"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.utility.base"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.utility.width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.gate_percent"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.latch"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.playback_root"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.rx"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.tx"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.receive_channel"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.rx"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.tx"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "output.timbre_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "transport.clock_source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "transport.internal_tempo"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.rx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.tx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.tx.thru_source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.program_receive"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.rx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.tx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.tx.thru_source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "preset.startup_project"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "preset.startup_performance_bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.position"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.position"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.articulation.transition"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.articulation.portamento_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.articulation.portamento_time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.pitch.bend_range"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.lfo.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "linear.record_root"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "sequencer.trigger"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.steps"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.pulses"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.rotation"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.density_lock"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.reference_steps"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.reference_pulses"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.source_division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "acid.root"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "acid.playing_slot"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "output.timbre_mute"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "output.mode"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.acid.lfo.target"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.sub.lfo.depth"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.sub.lfo.rate"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.sub.lfo.target"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.wt.lfo.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod1.attack.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod1.decay.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod1.release.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod1.sustain_ramp.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod2.attack.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod2.decay.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod2.release.duration"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "env.mod2.sustain_ramp.target"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.run_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.timebase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.run_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.timebase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.run_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.timebase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.01.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.01.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.01.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.02.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.02.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.02.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.03.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.03.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.03.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.04.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.04.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.04.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.05.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.05.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.05.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.06.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.06.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.06.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.07.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.07.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.07.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.08.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.08.destination"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.route.08.source"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.division"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.length"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.playback"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.01"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.02"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.03"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.04"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.05"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.06"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.07"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.08"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.09"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.10"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.11"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.12"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.13"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.14"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.15"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.step.16"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.transition"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.source_cc.a"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.source_cc.b"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.source_cc.c"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.source_cc.d"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.type"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.drive"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.bass_comp"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.cutoff"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.resonance"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "filter.synthesis.acid_contour_filter.track"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.acid.accent.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "accent.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "accent.filter"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.start_phase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.start_phase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.phase_warp"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.phase_warp"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.fm.ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.fm.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.ring_mod"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.algorithm"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.feedback"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.articulation.transition"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.articulation.portamento_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.articulation.portamento_time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.pitch.bend_range"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.waveform"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.attack.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.attack.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.decay.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.decay.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.sustain.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.sustain.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.release.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.release.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.attack.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.decay.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.sustain.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.env.release.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.waveform"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.attack.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.attack.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.decay.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.decay.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.sustain.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.sustain.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.release.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.release.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.attack.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.decay.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.sustain.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.env.release.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.waveform"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.attack.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.attack.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.decay.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.decay.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.sustain.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.sustain.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.release.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.release.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.attack.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.decay.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.sustain.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.env.release.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.waveform"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.fine_tuning"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.attack.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.attack.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.decay.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.decay.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.sustain.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.sustain.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.release.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.release.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.attack.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.decay.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.sustain.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.env.release.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.key_sync"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.frame"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.feedback_operator"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "system.screensaver"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_1_2"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_1_3"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_1_4"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_2_3"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_2_4"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_3_4"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_2_1"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_3_1"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_3_2"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_4_1"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_4_2"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.route_4_3"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.fixed"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.fixed"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.fixed"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.fixed"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.fixed_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.fixed_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.fixed_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.fixed_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.pulse_width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.pulse_width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.pulse_width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.pulse_width"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.velocity"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.velocity"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.velocity"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.velocity"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.key_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.key_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.key_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.key_level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.key_rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.key_rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.key_rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.key_rate"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.pitch_env.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.pitch_env.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.pitch_env.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.pitch_env.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.pitch_env.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.pitch_env.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.pitch_env.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.pitch_env.time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.pitch_env.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.pitch_env.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.pitch_env.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.pitch_env.shape"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "engine.fm.key_sync"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.phase_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.phase_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.phase_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.phase_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.mute"
+    },
+    {
+      "action": "retire",
+      "space": "persistence",
+      "name": "preset.startup_performance_bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.osc.sub_direct"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.sub.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.sub.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.sub.octave"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.sub.direct"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op1.key_reference"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op2.key_reference"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op3.key_reference"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.fm.op4.key_reference"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "pitch.transpose_octave"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "pitch.transpose_semitone"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "pitch.scale_root"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "pitch.scale"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "output.mode"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "output.master_gain"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "transport.clock_source"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "preset.startup_project"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "system.screensaver"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.rx"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.tx"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.rx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.tx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.tx.thru_source"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.rx"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.tx"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.rx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.tx.groups"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.tx.thru_source"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.source_cc.a"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.source_cc.b"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.source_cc.c"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.source_cc.d"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.receive_channel"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.program_receive"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.pattern_receive"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.pattern_receive"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "transport.launch"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "transport.launch"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc1.warp_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.wt.osc2.warp_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "program.bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "program.slot"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.level"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.tuning_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.tune_note"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.tune_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.transpose"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.slide_time"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.wave"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.harmonics"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.direct"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.phase_align"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.wave"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.start_phase"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.accent_shape"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.beater"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.balance"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.fall"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.noise"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.tone"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.q"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.hp"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.accent_click"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.attack"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.hold"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.decay"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.decay_curve"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.sweep.depth"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.sweep.drop"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.sweep.knee"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.sweep.settle"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.attack"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.decay"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.punch.decay_curve"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.sweep.curve"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.delay"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.click.decay"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "filter.synthesis.lowpass.drive_type"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.1.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.2.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.lfo.3.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "mod.sequence.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.hp_mode"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.hp_frequency"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.kick.body.hp_ratio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "morph.amount"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "morph.program_bank"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "morph.program_slot"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "transport.loop_bars"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "transport.start_loop"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "euclidean.velocity_random"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.din.tx.generated"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.din.tx.generated"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.usb.tx.generated"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.usb.tx.generated"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "midi.out_channel"
+    },
+    {
+      "action": "allocate",
+      "space": "public",
+      "name": "midi.out_channel"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "system.usb_audio"
+    },
+    {
+      "action": "allocate",
+      "space": "persistence",
+      "name": "engine.sub.velocity.curve"
+    }
+  ]
+}

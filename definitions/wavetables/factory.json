@@ -1,0 +1,216 @@
+{
+  "sources": {
+    "sine-saw": {
+      "recipe": "sine-saw",
+      "provenance": "Original Slate recipe. Sine through triangle to saw.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "sub-bass": {
+      "recipe": "sub-bass",
+      "provenance": "Original Slate recipe. Warm sine gains an octave and a third harmonic, then a rounded saw.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "growl-bass": {
+      "recipe": "growl-bass",
+      "provenance": "Original Slate recipe. Saturated saw with a notch climbing the low harmonics, then a vocal mid peak.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "pulse-width": {
+      "recipe": "pulse-width",
+      "provenance": "Original Slate recipe. Pulse duty from 50 to 5 percent.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "resonant-sweep": {
+      "recipe": "resonant-sweep",
+      "provenance": "Original Slate recipe. Saw through a resonant low-pass, cutoff from harmonic 2 to 40.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "hard-sync": {
+      "recipe": "hard-sync",
+      "provenance": "Original Slate recipe. Phase-reset slave saw, ratio 1.25 to 8.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "fold-depth": {
+      "recipe": "fold-depth",
+      "provenance": "Original Slate recipe. Sine wavefolder, gain 1 to 8 with a fading bias.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "phase-bend": {
+      "recipe": "phase-bend",
+      "provenance": "Original Slate recipe. Windowed resonance phase distortion, resonance 1 to 12.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "drawbars": {
+      "recipe": "drawbars",
+      "provenance": "Original Slate recipe. Organ drawbar registrations up to the full mixture.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "tine-keys": {
+      "recipe": "tine-keys",
+      "provenance": "Original Slate recipe. Electric piano from a soft fundamental to a barking tine.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "plucked-string": {
+      "recipe": "plucked-string",
+      "provenance": "Original Slate recipe. Pick position from the middle of the string to the bridge.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "bowed-string": {
+      "recipe": "bowed-string",
+      "provenance": "Original Slate recipe. Bow pressure brightness through a fixed body resonance.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "brass": {
+      "recipe": "brass",
+      "provenance": "Original Slate recipe. Lip tension from mellow to brassy.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "reed": {
+      "recipe": "reed",
+      "provenance": "Original Slate recipe. Clarinet odd harmonics to a reedy even fill.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "vowels": {
+      "recipe": "vowels",
+      "provenance": "Original Slate recipe. Moving formants U, O, A, E, I.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "choir": {
+      "recipe": "choir",
+      "provenance": "Original Slate recipe. Ensemble formants with a moving third formant.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "bell-metal": {
+      "recipe": "bell-metal",
+      "provenance": "Original Slate recipe. Sparse chime to struck metal.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "glass-mallet": {
+      "recipe": "glass-mallet",
+      "provenance": "Original Slate recipe. Marimba, vibraphone, glass.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "chord-stack": {
+      "recipe": "chord-stack",
+      "provenance": "Original Slate recipe. Octave, fifth, major, minor, sus and major seventh partial stacks.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "comb-sweep": {
+      "recipe": "comb-sweep",
+      "provenance": "Original Slate recipe. Harmonic comb spacing from 2 to 9.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "noise-bloom": {
+      "recipe": "noise-bloom",
+      "provenance": "Original Slate recipe. Pitched tone through seeded band noise to a sparse chord.",
+      "frames": 16,
+      "cycle_samples": 256
+    },
+    "fm-operators": {
+      "recipe": "fm-operators",
+      "provenance": "Original Slate recipe. Sine, low-partial sums, rectified and gated sines, phase-modulated sines.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "analog": {
+      "recipe": "analog",
+      "provenance": "Original Slate recipe. Saw, square, triangle and pulse widths with band-limited, resonant and mixed variants.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "keys-pads": {
+      "recipe": "keys-pads",
+      "provenance": "Original Slate recipe. Electric pianos, clavinet, organ percussion, string and chorused pad spectra.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "vocal-formants": {
+      "recipe": "vocal-formants",
+      "provenance": "Original Slate recipe. Vowel and choir formant envelopes at several fundamentals.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "acoustic": {
+      "recipe": "acoustic",
+      "provenance": "Original Slate recipe. Plucked strings, reeds, brass, flutes and mallets.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "digital": {
+      "recipe": "digital",
+      "provenance": "Original Slate recipe. Quantized, sample-held, chip, bitwise and stepped random cycles.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "bells": {
+      "recipe": "bells",
+      "provenance": "Original Slate recipe. Sparse bell spectra ordered by spectral centroid.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "grit": {
+      "recipe": "grit",
+      "provenance": "Original Slate recipe. Bit-crushed noise, ring-modulated saws and comb noise ordered by spectral centroid.",
+      "frames": 32,
+      "cycle_samples": 256
+    },
+    "bass-cycles": {
+      "recipe": "bass-cycles",
+      "provenance": "Original Slate recipe. Sub, saturated sines and saws, weighted pulses, notched and formant saws.",
+      "frames": 32,
+      "cycle_samples": 256
+    }
+  },
+  "banks": [
+    {"number": 0, "name": "Sine Saw", "kind": "morph", "source": "sine-saw"},
+    {"number": 1, "name": "Sub Bass", "kind": "morph", "source": "sub-bass"},
+    {"number": 2, "name": "Growl Bass", "kind": "morph", "source": "growl-bass"},
+    {"number": 3, "name": "Pulse Width", "kind": "morph", "source": "pulse-width"},
+    {"number": 4, "name": "Resonant Sweep", "kind": "morph", "source": "resonant-sweep"},
+    {"number": 5, "name": "Hard Sync", "kind": "morph", "source": "hard-sync"},
+    {"number": 6, "name": "Fold Depth", "kind": "morph", "source": "fold-depth"},
+    {"number": 7, "name": "Phase Bend", "kind": "morph", "source": "phase-bend"},
+    {"number": 8, "name": "Drawbars", "kind": "morph", "source": "drawbars"},
+    {"number": 9, "name": "Tine Keys", "kind": "morph", "source": "tine-keys"},
+    {"number": 10, "name": "Plucked String", "kind": "morph", "source": "plucked-string"},
+    {"number": 11, "name": "Bowed String", "kind": "morph", "source": "bowed-string"},
+    {"number": 12, "name": "Brass", "kind": "morph", "source": "brass"},
+    {"number": 13, "name": "Reed", "kind": "morph", "source": "reed"},
+    {"number": 14, "name": "Vowels", "kind": "morph", "source": "vowels"},
+    {"number": 15, "name": "Choir", "kind": "morph", "source": "choir"},
+    {"number": 16, "name": "Bell Metal", "kind": "morph", "source": "bell-metal"},
+    {"number": 17, "name": "Glass Mallet", "kind": "morph", "source": "glass-mallet"},
+    {"number": 18, "name": "Chord Stack", "kind": "morph", "source": "chord-stack"},
+    {"number": 19, "name": "Comb Sweep", "kind": "morph", "source": "comb-sweep"},
+    {"number": 20, "name": "Noise Bloom", "kind": "morph", "source": "noise-bloom"},
+    {"number": 21, "name": "FM Operators", "kind": "single", "source": "fm-operators"},
+    {"number": 22, "name": "Analog", "kind": "single", "source": "analog"},
+    {"number": 23, "name": "Keys and Pads", "kind": "single", "source": "keys-pads"},
+    {"number": 24, "name": "Vocal Formants", "kind": "single", "source": "vocal-formants"},
+    {"number": 25, "name": "Acoustic", "kind": "single", "source": "acoustic"},
+    {"number": 26, "name": "Digital", "kind": "single", "source": "digital"},
+    {"number": 27, "name": "Bells", "kind": "single", "source": "bells"},
+    {"number": 28, "name": "Grit", "kind": "single", "source": "grit"},
+    {"number": 29, "name": "Bass Cycles", "kind": "single", "source": "bass-cycles"}
+  ]
+}

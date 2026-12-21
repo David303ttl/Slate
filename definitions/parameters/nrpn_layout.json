@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "blocks": [
+    {"label": "Voice", "msb": 0, "fields": [
+      "engine.selector.engine",
+      "output.timbre_level",
+      "accent.level",
+      "accent.filter",
+      "engine.sub.velocity.vca_depth",
+      "engine.sub.velocity.vcf_depth",
+      "engine.sub.velocity.curve"
+    ]},
+    {"label": "Filter", "msb": 1, "fields": [
+      "filter.synthesis.lowpass.cutoff",
+      "filter.synthesis.lowpass.resonance",
+      "filter.synthesis.lowpass.track",
+      "filter.synthesis.lowpass.type",
+      "filter.synthesis.lowpass.drive",
+      "filter.synthesis.lowpass.drive_type",
+      "filter.synthesis.lowpass.bass_comp",
+      "filter.utility.base",
+      "filter.utility.width"
+    ]},
+    {"label": "Amp envelope", "msb": 2, "fields": [
+      "env.amp.{attack.duration,decay.duration,sustain_ramp.target,release.duration}"
+    ]},
+    {"label": "Filter envelope", "msb": 3, "fields": [
+      "env.filter.amount",
+      "env.filter.{attack.duration,decay.duration,sustain_ramp.target,release.duration}"
+    ]},
+    {"label": "Mod envelope %n", "msb": 4, "repeat": {"token": "%n", "values": [1, 2]}, "fields": [
+      "env.mod%n.{attack.duration,decay.duration,sustain_ramp.target,release.duration}"
+    ]},
+    {"label": "LFO %n", "msb": 6, "repeat": {"token": "%n", "values": [1, 2, 3]}, "fields": [
+      "mod.lfo.%n.{rate,shape,timebase,division,run_mode,amount}"
+    ]},
+    {"label": "Mod routes", "msb": 9, "fields": [
+      "mod.route.{01..08}.{source,destination,depth}"
+    ]},
+    {"label": "Mod sequence", "msb": 10, "fields": [
+      "mod.sequence.{length,division,playback,transition,amount}"
+    ]},
+    {"label": "Mod sequence steps", "msb": 11, "fields": [
+      "mod.sequence.step.{01..16}"
+    ]},
+
+    {"label": "Transport", "msb": 16, "fields": [
+      "transport.internal_tempo",
+      "transport.loop_bars",
+      "transport.start_loop",
+      "transport.loop",
+      "sequencer.trigger"
+    ]},
+    {"label": "Timbre performance", "msb": 17, "fields": [
+      "output.timbre_mute",
+      "morph.amount",
+      "pitch.transpose_octave",
+      "pitch.transpose_semitone",
+      "pitch.scale_root",
+      "pitch.scale"
+    ]},
+    {"label": "LINEAR", "msb": 18, "fields": [
+      "linear.{mode,division,gate_percent,latch,record_root,playback_root}"
+    ]},
+    {"label": "LINEAR steps: kind, offset", "msb": 19, "fields": [
+      "linear.step_kind",
+      "linear.step_offset"
+    ]},
+    {"label": "LINEAR steps: velocity, condition", "msb": 20, "fields": [
+      "linear.step_velocity",
+      "linear.step_condition"
+    ]},
+    {"label": "Euclidean", "msb": 21, "fields": [
+      "euclidean.{steps,pulses,rotation,source_division,density_lock,mute,velocity_random}"
+    ]},
+    {"label": "Euclidean steps", "msb": 22, "fields": [
+      "euclidean.step_condition",
+      "euclidean.step_velocity"
+    ]},
+    {"label": "ACID pattern", "msb": 23, "fields": [
+      "acid.length",
+      "acid.meter",
+      "acid.grid",
+      "acid.root"
+    ]},
+
+    {"label": "SUB", "msb": 32, "fields": [
+      "engine.sub.osc.{register,saw_level,pulse_level,pulse_width,sub_level,sub_shape,sub_direct,noise_level}",
+      "engine.sub.pitch.bend_range",
+      "engine.sub.articulation.{transition,portamento_mode,portamento_time}"
+    ]},
+
+    {"label": "ACID", "msb": 40, "fields": [
+      "engine.acid.osc.waveform",
+      "engine.acid.slide.time"
+    ]},
+
+    {"label": "Wavetable", "msb": 48, "fields": [
+      "engine.wt.fm.{ratio,depth}",
+      "engine.wt.ring_mod",
+      "engine.wt.sub.{level,shape,octave,direct}",
+      "engine.wt.articulation.{transition,portamento_mode,portamento_time}",
+      "engine.wt.pitch.bend_range"
+    ]},
+    {"label": "Wavetable oscillator %n", "msb": 49, "repeat": {"token": "%n", "values": [1, 2]}, "fields": [
+      "engine.wt.osc%n.{bank,frame,position,level,tuning,fine_tuning,start_phase,phase_warp,warp_mode}"
+    ]},
+
+    {"label": "FM", "msb": 56, "fields": [
+      "engine.fm.{algorithm,feedback,feedback_operator}",
+      "engine.fm.route_{1_2,1_3,1_4,2_3,2_4,3_4,2_1,3_1,3_2,4_1,4_2,4_3}",
+      "engine.fm.articulation.{transition,portamento_mode,portamento_time}",
+      "engine.fm.pitch.bend_range"
+    ]},
+    {"label": "FM operator %n", "msb": 57, "repeat": {"token": "%n", "values": [1, 2, 3, 4]}, "fields": [
+      "engine.fm.op%n.{waveform,ratio,fine_tuning,fixed,fixed_frequency,pulse_width,level,phase_mode,bank,frame}",
+      "engine.fm.op%n.{velocity,key_level,key_rate,key_reference}",
+      "engine.fm.op%n.env.{attack,decay,sustain,release}.{time,level,shape}",
+      "engine.fm.op%n.pitch_env.{amount,time,shape}"
+    ]},
+
+    {"label": "Kick tuning", "msb": 64, "fields": [
+      "engine.kick.{tuning_mode,tune_note,tune_frequency,transpose,slide_time}"
+    ]},
+    {"label": "Kick body", "msb": 65, "fields": [
+      "engine.kick.body.{level,wave,harmonics,phase_align,direct,attack,hold,decay,decay_curve,hp_mode,hp_frequency,hp_ratio}"
+    ]},
+    {"label": "Kick sweep", "msb": 66, "fields": [
+      "engine.kick.sweep.{depth,drop,knee,settle,curve}"
+    ]},
+    {"label": "Kick punch", "msb": 67, "fields": [
+      "engine.kick.punch.{level,wave,start_phase,shape,attack,decay,decay_curve}",
+      "engine.kick.accent_shape"
+    ]},
+    {"label": "Kick click", "msb": 68, "fields": [
+      "engine.kick.click.{level,beater,balance,fall,noise,tone,q,hp,delay,decay}",
+      "engine.kick.accent_click"
+    ]},
+
+    {"label": "ACID pitch note", "msb": 72, "fields": ["acid.pitch_note"]},
+    {"label": "ACID pitch octave", "msb": 80, "fields": ["acid.pitch_octave"]},
+    {"label": "ACID pitch accent", "msb": 88, "fields": ["acid.pitch_accent"]},
+    {"label": "ACID pitch slide", "msb": 96, "fields": ["acid.pitch_slide"]},
+    {"label": "ACID time kind", "msb": 104, "fields": ["acid.time_kind"]},
+    {"label": "ACID time condition", "msb": 112, "fields": ["acid.time_condition"]}
+  ]
+}

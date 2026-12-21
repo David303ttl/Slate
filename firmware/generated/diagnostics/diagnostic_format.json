@@ -1,0 +1,918 @@
+{
+  "constants": {
+    "start": 240,
+    "end": 247,
+    "prototype_manufacturer": 125,
+    "model": 1,
+    "device": 0,
+    "major": 1,
+    "minor": 0,
+    "command": 49,
+    "reply_bit": 64,
+    "crc_bits": 16,
+    "crc_polynomial": 4129,
+    "crc_initial": 65535,
+    "integer_bytes": 2,
+    "model_offset": 2,
+    "command_offset": 6,
+    "transaction_offset": 7,
+    "sequence_offset": 9,
+    "length_offset": 11,
+    "payload_offset": 13,
+    "max_wire_bytes": 256,
+    "max_payload_bytes": 192,
+    "transfer_timeout_us": 500000,
+    "snapshot_version": 6,
+    "word_bytes": 4,
+    "data_bits": 7,
+    "data_mask": 127,
+    "pack_group_bytes": 7,
+    "crc_high_bit": 32768,
+    "crc_parts": 3,
+    "trailer_bytes": 4,
+    "transaction_limit": 16384,
+    "request_bytes": 19,
+    "profile_request_bytes": 25,
+    "parameter_tag": 1396920369,
+    "parameter_request_payload_bytes": 10,
+    "parameter_timbre_offset": 1,
+    "parameter_parameter_offset": 2,
+    "parameter_value_offset": 6,
+    "parameter_request_bytes": 29,
+    "program_state_tag": 827347536,
+    "program_request_payload_bytes": 2,
+    "program_request_bytes": 20,
+    "program_values_per_page": 37,
+    "tone_tag": 826627924,
+    "msc_tag": 826495821,
+    "msc_max_reads": 2048,
+    "msc_lba_offset": 1,
+    "msc_count_offset": 5,
+    "msc_request_payload_bytes": 9,
+    "msc_request_bytes": 28
+  },
+  "fields": [
+    "version",
+    "captured_us",
+    "timing_available",
+    "block_budget_cycles",
+    "dac_current_cycles",
+    "dac_maximum_cycles",
+    "dac_samples",
+    "producer_current_cycles",
+    "producer_maximum_cycles",
+    "producer_samples",
+    "foreground_current_cycles",
+    "foreground_maximum_cycles",
+    "foreground_samples",
+    "underrun_frames",
+    "underrun_episodes",
+    "audio_faults",
+    "producer_deadline_misses",
+    "foreground_overruns",
+    "encoder_events",
+    "button_events",
+    "panel_loss",
+    "panel_invalid",
+    "din_accepted",
+    "din_raw_loss",
+    "din_io_faults",
+    "din_raw_high_water",
+    "din_event_loss",
+    "din_malformed",
+    "din_event_high_water",
+    "din_generation",
+    "usb_accepted",
+    "usb_raw_loss",
+    "usb_io_faults",
+    "usb_raw_high_water",
+    "usb_event_loss",
+    "usb_malformed",
+    "usb_event_high_water",
+    "usb_generation",
+    "protected_high_water",
+    "usb_faults",
+    "dac_sequence",
+    "producer_sequence",
+    "foreground_sequence",
+    "next_pause_transaction",
+    "timbre_a_state_word",
+    "timbre_a_event_word",
+    "timbre_b_state_word",
+    "timbre_b_event_word"
+  ],
+  "phase_fields": [
+    "version",
+    "captured_us",
+    "timing_available",
+    "block_budget_cycles",
+    "producer_maximum_cycles",
+    "block_prepare_maximum_cycles",
+    "event_collection_maximum_cycles",
+    "event_render_maximum_cycles",
+    "output_conversion_maximum_cycles",
+    "next_pause_transaction",
+    "stack_high_water_bytes",
+    "clipped_samples",
+    "non_finite_samples",
+    "conversion_saturations",
+    "filter_state_resets"
+  ],
+  "workload_fields": [
+    "version",
+    "requested_selector",
+    "staged_timbre_mask",
+    "exact_active_values_match_mask",
+    "receive_channel_match_mask",
+    "failure_code",
+    "generation_a_low",
+    "generation_a_high",
+    "generation_b_low",
+    "generation_b_high"
+  ],
+  "midi_edit_fields": [
+    "version",
+    "midi_edit_din_completed",
+    "midi_edit_usb_completed",
+    "midi_edit_din_published",
+    "midi_edit_usb_published",
+    "midi_edit_din_max_publish_us",
+    "midi_edit_usb_max_publish_us",
+    "midi_edit_queue_high_water",
+    "midi_edit_overflow",
+    "midi_performance_edit_din_completed",
+    "midi_performance_edit_usb_completed",
+    "midi_performance_edit_din_max_accept_us",
+    "midi_performance_edit_usb_max_accept_us",
+    "midi_performance_edit_queue_high_water",
+    "midi_performance_edit_overflow",
+    "midi_performance_edit_pending",
+    "midi_tx_din_high_water",
+    "midi_tx_din_rejected",
+    "midi_tx_din_aborted",
+    "midi_tx_din_undeliverable",
+    "midi_tx_din_max_gap_us",
+    "midi_tx_din_max_arm_us",
+    "midi_tx_din_generated_rejected",
+    "midi_tx_din_max_generated_late_us",
+    "midi_tx_din_generated_late",
+    "midi_tx_usb_high_water",
+    "midi_tx_usb_rejected",
+    "midi_tx_usb_aborted",
+    "midi_tx_usb_undeliverable",
+    "midi_tx_usb_max_gap_us",
+    "midi_tx_usb_max_arm_us",
+    "midi_tx_usb_generated_rejected",
+    "midi_tx_usb_max_generated_late_us",
+    "midi_tx_usb_generated_late"
+  ],
+  "usb_timing_fields": [
+    "version",
+    "usb_irq_samples",
+    "usb_irq_current_cycles",
+    "usb_irq_maximum_cycles",
+    "audio_ring_minimum_frames",
+    "usb_service_maximum_gap_us",
+    "host_service_maximum_gap_us",
+    "sector_workspace_bytes",
+    "preset_candidate_bytes",
+    "control_snapshot_bytes",
+    "linear_phrase_bytes",
+    "engine_timbre_bank_bytes",
+    "usb_audio_active",
+    "usb_audio_packets",
+    "usb_audio_missed_packets",
+    "usb_audio_silence_frames",
+    "usb_audio_dropped_frames",
+    "usb_audio_faults",
+    "usb_audio_buffered_frames",
+    "usb_last_fault",
+    "host_irq_samples",
+    "host_irq_maximum_cycles",
+    "wavetable_fade_blocks",
+    "wavetable_dual_fade_blocks"
+  ],
+  "operations": {
+    "snapshot": 0,
+    "pause_audio": 1,
+    "pause_midi": 2,
+    "phase_snapshot": 3,
+    "stop_audio": 4,
+    "resume_audio": 5,
+    "profile_arm": 6,
+    "profile_stop": 7,
+    "profile_status": 8,
+    "profile_page": 9,
+    "workload_neutral": 10,
+    "workload_steady": 11,
+    "workload_full_open": 12,
+    "workload_full_low": 13,
+    "workload_alternate": 14,
+    "workload_status": 15,
+    "parameter_read": 16,
+    "parameter_write": 17,
+    "midi_edit_status": 18,
+    "usb_timing": 19,
+    "msc_status": 20,
+    "msc_read": 21,
+    "fat_browse": 22,
+    "fat_read": 23,
+    "preset_recall": 24,
+    "preset_save": 25,
+    "preset_save_alternate": 26,
+    "preset_load_a": 27,
+    "preset_load_b": 28,
+    "preset_capture_a": 29,
+    "preset_capture_b": 30,
+    "program_state_a": 31,
+    "program_state_b": 32,
+    "output_tone": 33
+  },
+  "profile": {
+    "version": 5,
+    "event_offset_words": 3,
+    "groups": {
+      "baseline": 0,
+      "engine": 1,
+      "dsp": 2,
+      "foreground": 4,
+      "dsp_detail": 8,
+      "runtime_detail": 16
+    },
+    "scopes": [
+      {
+        "id": 0,
+        "name": "dac_isr",
+        "group": "baseline",
+        "unit": "lifetime",
+        "parent": -1
+      },
+      {
+        "id": 1,
+        "name": "producer",
+        "group": "baseline",
+        "unit": "block",
+        "parent": -1
+      },
+      {
+        "id": 2,
+        "name": "foreground",
+        "group": "baseline",
+        "unit": "slice",
+        "parent": -1
+      },
+      {
+        "id": 3,
+        "name": "block_prepare",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 4,
+        "name": "event_collection",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 5,
+        "name": "event_render",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 6,
+        "name": "output_conversion",
+        "group": "baseline",
+        "unit": "block",
+        "parent": 1
+      },
+      {
+        "id": 7,
+        "name": "a_prepare",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 8,
+        "name": "b_prepare",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 9,
+        "name": "a_render",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 5
+      },
+      {
+        "id": 10,
+        "name": "b_render",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 5
+      },
+      {
+        "id": 11,
+        "name": "usb",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 12,
+        "name": "midi",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 13,
+        "name": "diagnostics",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 14,
+        "name": "panel",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 15,
+        "name": "display",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 16,
+        "name": "status",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 17,
+        "name": "a_pitch_span",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 18,
+        "name": "b_pitch_span",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 19,
+        "name": "a_source",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 20,
+        "name": "b_source",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 21,
+        "name": "a_utility",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 22,
+        "name": "b_utility",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 23,
+        "name": "a_lowpass",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 24,
+        "name": "b_lowpass",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 25,
+        "name": "a_envelope_vca",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 26,
+        "name": "b_envelope_vca",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 27,
+        "name": "note_action",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 28,
+        "name": "collector_commit",
+        "group": "baseline",
+        "unit": "block",
+        "parent": -1
+      },
+      {
+        "id": 29,
+        "name": "a_source_prepare",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 17
+      },
+      {
+        "id": 30,
+        "name": "b_source_prepare",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 18
+      },
+      {
+        "id": 31,
+        "name": "a_control_destinations",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 9
+      },
+      {
+        "id": 32,
+        "name": "b_control_destinations",
+        "group": "dsp",
+        "unit": "callback",
+        "parent": 10
+      },
+      {
+        "id": 33,
+        "name": "pitch_conversion",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 34,
+        "name": "envelope_note_action",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 35,
+        "name": "note_admission",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 36,
+        "name": "note_release",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 27
+      },
+      {
+        "id": 37,
+        "name": "host",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 38,
+        "name": "preset_adoption",
+        "group": "engine",
+        "unit": "callback",
+        "parent": 3
+      },
+      {
+        "id": 39,
+        "name": "host_controller",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 40,
+        "name": "sector_wait",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 41,
+        "name": "fat_traversal",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 42,
+        "name": "record_io",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 43,
+        "name": "record_codec",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 44,
+        "name": "preset_snapshot",
+        "group": "foreground",
+        "unit": "slice",
+        "parent": 37
+      },
+      {
+        "id": 45,
+        "name": "scratch_dsp_a",
+        "group": "dsp_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 46,
+        "name": "scratch_dsp_b",
+        "group": "dsp_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 47,
+        "name": "scratch_runtime_a",
+        "group": "runtime_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 48,
+        "name": "scratch_runtime_b",
+        "group": "runtime_detail",
+        "unit": "callback",
+        "parent": 1
+      },
+      {
+        "id": 49,
+        "name": "midi_input",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 50,
+        "name": "midi_public",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 51,
+        "name": "midi_transmit",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 52,
+        "name": "midi_edit_resolve",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 53,
+        "name": "midi_edit_apply",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 12
+      },
+      {
+        "id": 54,
+        "name": "midi_edit_stage",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 53
+      },
+      {
+        "id": 55,
+        "name": "status_sample",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 56,
+        "name": "status_render",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 57,
+        "name": "status_frame",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 16
+      },
+      {
+        "id": 58,
+        "name": "edit_compile",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 54
+      },
+      {
+        "id": 59,
+        "name": "edit_prepare",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 54
+      },
+      {
+        "id": 60,
+        "name": "scratch_foreground_a",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 2
+      },
+      {
+        "id": 61,
+        "name": "scratch_foreground_b",
+        "group": "runtime_detail",
+        "unit": "slice",
+        "parent": 2
+      }
+    ],
+    "histogram_percent": [
+      25,
+      40,
+      50,
+      60,
+      65,
+      75,
+      100
+    ],
+    "reference_cycles": {
+      "dual_sub": 96000,
+      "full_instrument": 121508
+    },
+    "states": [
+      "idle",
+      "armed",
+      "active",
+      "frozen"
+    ],
+    "flags": {
+      "available": 1,
+      "overflow": 2,
+      "conversion_fault": 4
+    },
+    "block_flags": {
+      "control_publication": 1,
+      "binding_transition": 2,
+      "note_transition": 4,
+      "retrigger": 8,
+      "recovery": 16,
+      "wavetable_fade": 32,
+      "wavetable_dual_fade": 64
+    },
+    "wire": {
+      "tag": 1179603536,
+      "header_fields": [
+        "tag",
+        "version",
+        "schema_id",
+        "epoch",
+        "state",
+        "groups",
+        "flags",
+        "page_index",
+        "page_count"
+      ],
+      "metadata_fields": [
+        "blocks",
+        "first_block",
+        "last_block",
+        "scope_count",
+        "a_engine",
+        "b_engine",
+        "core_clock_hz",
+        "block_frames",
+        "block_budget_cycles",
+        "admission_block",
+        "admission_context",
+        "admission_offsets_0",
+        "admission_offsets_1",
+        "admission_offsets_2",
+        "maximum_deferred_event_age_us",
+        "histogram_0",
+        "histogram_1",
+        "histogram_2",
+        "histogram_3",
+        "histogram_4",
+        "histogram_5",
+        "histogram_6",
+        "histogram_7",
+        "source_identity_0",
+        "source_identity_1",
+        "source_identity_2",
+        "source_identity_3",
+        "source_identity_4",
+        "source_identity_5",
+        "source_identity_6",
+        "source_identity_7",
+        "image_digest_0",
+        "image_digest_1",
+        "image_digest_2",
+        "image_digest_3",
+        "image_digest_4",
+        "image_digest_5",
+        "image_digest_6",
+        "image_digest_7"
+      ],
+      "peak_fields": [
+        "block",
+        "cycles",
+        "events",
+        "segments",
+        "flags",
+        "a_engine",
+        "b_engine",
+        "a_members",
+        "b_members",
+        "a_invocations",
+        "b_invocations",
+        "a_frames",
+        "b_frames",
+        "event_timbres",
+        "event_offsets_0",
+        "event_offsets_1",
+        "event_offsets_2"
+      ],
+      "statistics_fields": [
+        "scope",
+        "cycles_low",
+        "cycles_high",
+        "invocations",
+        "active_blocks",
+        "maximum_cycles",
+        "processed_frames"
+      ]
+    },
+    "constants": {
+      "tag": 1179603536,
+      "identity_words": 8,
+      "header_words": 9,
+      "metadata_words": 39,
+      "peak_words": 17,
+      "statistics_words": 7,
+      "peak_scopes_per_page": 22,
+      "statistics_per_page": 5,
+      "peak_pages": 3,
+      "page_count": 17,
+      "request_payload_bytes": 7,
+      "request_groups_offset": 1,
+      "request_epoch_offset": 2,
+      "request_page_offset": 6,
+      "event_offset_words": 3,
+      "mixed_engine": 4294967295,
+      "unobserved_engine": 4294967294,
+      "status_page": 4294967295
+    },
+    "schema_id": 938254134
+  },
+  "parameter": {
+    "constants": {
+      "tag": 1396920369,
+      "request_payload_bytes": 10,
+      "timbre_offset": 1,
+      "parameter_offset": 2,
+      "value_offset": 6
+    },
+    "fields": [
+      "tag",
+      "result",
+      "timbre",
+      "parameter",
+      "value_bits",
+      "generation_low",
+      "generation_high"
+    ],
+    "results": [
+      "success",
+      "busy",
+      "invalid"
+    ]
+  },
+  "msc": {
+    "tag": 826495821,
+    "max_reads": 2048,
+    "fields": [
+      "tag",
+      "state",
+      "attached",
+      "epoch",
+      "last_lba",
+      "enumeration_us",
+      "vendor",
+      "product",
+      "admission",
+      "request",
+      "lba",
+      "remaining",
+      "completed",
+      "result",
+      "digest",
+      "read_us",
+      "maximum_read_us",
+      "host_irq_samples",
+      "host_irq_current_cycles",
+      "host_irq_maximum_cycles",
+      "controller",
+      "fault_phase",
+      "port",
+      "reset",
+      "irq",
+      "core_config",
+      "phy_config",
+      "clock_enable",
+      "pin_mode",
+      "pin_alternate",
+      "pin_input",
+      "channel_events",
+      "channel_size",
+      "fat_state",
+      "fat_admission",
+      "fat_result",
+      "fat_epoch",
+      "fat_request",
+      "fat_occupied",
+      "fat_bytes",
+      "fat_digest",
+      "fat_elapsed_us",
+      "fat_interrupted",
+      "program_project",
+      "preset_dirty_mask",
+      "startup_config",
+      "startup_result",
+      "startup_elapsed_us"
+    ]
+  },
+  "program": {
+    "tag": 827347536,
+    "fields": [
+      "tag",
+      "status",
+      "project",
+      "slot",
+      "mask",
+      "engine",
+      "binding",
+      "control_generation",
+      "total_count",
+      "page",
+      "value_count"
+    ]
+  },
+  "tone": {
+    "tag": 826627924,
+    "fields": [
+      "tag",
+      "accepted",
+      "left_peak_bits",
+      "right_peak_bits"
+    ]
+  }
+}

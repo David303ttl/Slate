@@ -1,0 +1,84 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "Slate qualified native host probe",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/qualification/host",
+      "cacheVariables": {
+        "SLATE_BUILD_PROFILE": "host",
+        "CMAKE_MAKE_PROGRAM": "$env{SLATE_NINJA}",
+        "CMAKE_C_COMPILER": "$env{SLATE_HOST_CC}",
+        "CMAKE_CXX_COMPILER": "$env{SLATE_HOST_CXX}"
+      }
+    },
+    {
+      "name": "host-tests",
+      "displayName": "Slate native host tests",
+      "inherits": "host",
+      "binaryDir": "${sourceDir}/build/host-tests",
+      "cacheVariables": {
+        "SLATE_HOST_TESTS": "ON"
+      }
+    },
+    {
+      "name": "arm-probe",
+      "displayName": "Slate Cortex-M4F compiler probe",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/qualification/arm",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-toolchain.cmake",
+      "cacheVariables": {
+        "SLATE_BUILD_PROFILE": "arm-probe",
+        "CMAKE_MAKE_PROGRAM": "$env{SLATE_NINJA}"
+      }
+    },
+    {
+      "name": "firmware",
+      "displayName": "Slate bounded STM32F405 firmware images",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/firmware",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-toolchain.cmake",
+      "cacheVariables": {
+        "SLATE_BUILD_PROFILE": "firmware",
+        "CMAKE_MAKE_PROGRAM": "$env{SLATE_NINJA}"
+      }
+    },
+    {
+      "name": "firmware-timing",
+      "inherits": "firmware",
+      "displayName": "Slate cycle timing images",
+      "binaryDir": "${sourceDir}/build/firmware-timing",
+      "cacheVariables": {
+        "SLATE_TIMING": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "host",
+      "configurePreset": "host"
+    },
+    {
+      "name": "host-tests",
+      "configurePreset": "host-tests"
+    },
+    {
+      "name": "arm-probe",
+      "configurePreset": "arm-probe"
+    },
+    {
+      "name": "firmware",
+      "configurePreset": "firmware"
+    },
+    {
+      "name": "firmware-timing",
+      "configurePreset": "firmware-timing"
+    }
+  ]
+}
