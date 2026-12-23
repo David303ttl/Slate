@@ -30,6 +30,7 @@
 - FIFO allocation: RX 128 words (`SLATE_USB_RX_FIFO_WORDS`); TX 64 words per endpoint (`SLATE_USB_TX_FIFO_WORDS`).
 - Fixed device mode without VBUS sensing (`SLATE_USB_PHY_NO_VBUS_SENSE`).
 - Device waits that span foreground calls share a 20,000 µs stage deadline (`SLATE_USB_STAGE_DEADLINE_US`).
+- Endpoint halt, clear-halt, configuration and storage-reset changes finish before their status stage is sent (`changes_bulk`, `usb_ep0.c`). Clearing a halt restarts only the named endpoint's data toggle (`next_toggle`, `usb_bulk.c`).
 - Runtime faults quiesce the core and reconnect up to `SLATE_USB_RECOVERY_ATTEMPT_LIMIT` (3) consecutive times; the next fault latches `failed`. The count resets on enumeration. Initialization faults latch at once (`usb_device.c` `usb_fault`).
 - `usb_last_fault` in the USB timing snapshot reports the last fault site.
 
@@ -102,7 +103,7 @@
 
 ## Input delivery and recovery
 
-- Source generation is snapshotted and acknowledged with the input boundary. Input from a source with pending recovery is not admitted until recovery is acknowledged (`synchronize`, `recovery_pending_`).
+- Source generation is snapshotted and acknowledged with the input boundary. Input from a source with pending recovery is not admitted until recovery is acknowledged (`synchronize`, `recovery_pending_`). Current-generation records stay in ingress until then; older ones are discarded (`slate_midi_capture_front_current`).
 - The render handoff examines an ordered prefix of `maximum_block_due_event_records` (12) due musical records per block. Excess records stay queued (`block_handoff.cpp`).
 - Ordered parameter edits have a separate allowance of `midi_performance_edit_capacity` (4) per block (`block_input_events.h`).
 - Ordinary musical input is consumed in the first eligible render block. Rendered samples are not backdated.

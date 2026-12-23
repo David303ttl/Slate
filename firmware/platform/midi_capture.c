@@ -127,6 +127,13 @@ int slate_midi_capture_pop(enum slate_midi_port port, struct slate_midi_capture*
     slate_spsc_release(&state->cursor, read + 1);
     return 1;
 }
+int slate_midi_capture_front_current(enum slate_midi_port port, uint32_t generation) {
+    if (!valid_port(port)) return 0;
+    const struct slate_spsc_position position = slate_spsc_consumer(&slate_midi_ingress.ports[port].cursor);
+    if (position.read == position.write) return 0;
+    const struct slate_midi_capture_buffer buffer = capture_buffer(port);
+    return buffer.records[position.read & buffer.index_mask].generation == generation;
+}
 void slate_midi_capture_status(enum slate_midi_port port, struct slate_midi_capture_diagnostics* result) {
     if (!valid_port(port) || result == 0) return;
     const uint32_t mask = slate_platform_interrupt_save();

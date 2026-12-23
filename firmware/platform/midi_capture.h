@@ -24,6 +24,7 @@ int slate_midi_capture_rx_enabled(enum slate_midi_port port);
 int slate_midi_capture_set_rx_enabled(enum slate_midi_port port, int enabled);
 void slate_midi_capture_fault(enum slate_midi_port port);
 int slate_midi_capture_pop(enum slate_midi_port port, struct slate_midi_capture* item);
+int slate_midi_capture_front_current(enum slate_midi_port port, uint32_t generation);
 void slate_midi_capture_status(enum slate_midi_port port, struct slate_midi_capture_diagnostics* result);
 int slate_midi_capture_epoch_snapshot(enum slate_midi_port port,
                                       struct slate_midi_capture_epoch* result);

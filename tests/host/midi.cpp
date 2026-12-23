@@ -128,6 +128,10 @@ SLATE_TEST(ordinary_overflow) {
         assert(slate::acknowledge_midi_recovery(service, input_boundary,
                                                 port, generation));
         send(0x90, 63, 100);
+        for (uint32_t step = 0; step < 32; ++step) slate::service_midi(service, 0);
+        // Input captured while recovery was pending is delivered in order once it is acknowledged.
+        assert(slate::test::pop_at_input_boundary(service, event) && event.kind == 0xB0 && event.payload == SLATE_MIDI_CC_SUSTAIN);
+        assert(slate::test::pop_at_input_boundary(service, event) && event.kind == 0x80 && (event.payload & 0x7F) == 61);
         assert(slate::test::pop_at_input_boundary(service, event) && event.kind == 0x90 && event.payload == (63 | (100 << 7)));
         assert(event.generation == generation && event.port == port);
     }

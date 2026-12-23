@@ -11,6 +11,8 @@ struct slate_usb_bulk_configuration {
  uint8_t configured;
  uint8_t halt_in;
  uint8_t halt_out;
+ /* Address of the only endpoint whose data toggle restarts, or 0 for both. */
+ uint8_t restarted_endpoint;
 };
 void slate_usb_bulk_init(void);
 void slate_usb_bulk_reset_hardware(void);

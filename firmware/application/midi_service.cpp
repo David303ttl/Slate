@@ -547,9 +547,10 @@ struct MidiServiceAccess {
             request_recovery(service, port);
             return;
         }
+        if ((service.recovery_pending_ & (UINT32_C(1) << port)) != 0 &&
+            slate_midi_capture_front_current(port, parser.generation)) return;
         slate_midi_capture item{};
-        if (!slate_midi_capture_pop(port, &item) || item.generation != parser.generation ||
-            (service.recovery_pending_ & (UINT32_C(1) << port)) != 0) return;
+        if (!slate_midi_capture_pop(port, &item) || item.generation != parser.generation) return;
         if (capture_expired(now_us, item.capture_us)) {
             service.malformed_[port] = slate_saturating_increment(service.malformed_[port]);
             request_recovery(service, port);

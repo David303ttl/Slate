@@ -19,7 +19,7 @@ SLATE_TEST(bulk_send_receive_and_bus_reset) {
     const uint32_t input=SLATE_USB_IN_BASE+SLATE_USB_ENDPOINT_STRIDE;
     const uint32_t output=SLATE_USB_OUT_BASE+SLATE_USB_ENDPOINT_STRIDE;
     slate_usb_bulk_init();
-    const slate_usb_bulk_configuration config{1,0,0};
+    const slate_usb_bulk_configuration config{1,0,0,0};
     slate_usb_bulk_begin_change(&config);
     slate_usb_bulk_service();
     slate_usb_bulk_service();

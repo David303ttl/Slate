@@ -469,7 +469,8 @@ SLATE_TEST(enumeration_transfers_midi_audio_and_reset_faults) {
     expect_configuration(2,141,{64,64,13});
     setup({0,9,1,0,0,0,0,0});wait_for_in();
     slate_usb_diagnostics diagnostics{};slate_platform_usb_diagnostics(&diagnostics);
-    assert(!diagnostics.configured);
+    // A configuration takes effect before its status stage is offered.
+    assert(diagnostics.configured);
     complete_in();
     // A new SETUP after ACK must not discard the acknowledged configuration.
     setup({0x80,8,0,0,0,0,1,0});
@@ -556,9 +557,41 @@ SLATE_TEST(enumeration_transfers_midi_audio_and_reset_faults) {
     setup({2,3,0,0,1,0,0,0});wait_for_in();complete_in();
     for(uint32_t step=0;step<10;++step) service();
     assert(raw(SLATE_USB_OUT_BASE+SLATE_USB_ENDPOINT_STRIDE)&SLATE_USB_EP_STALL);
+    // Clearing a halt restarts the data toggle of the named endpoint only.
+    const uint32_t bulk_input=SLATE_USB_IN_BASE+SLATE_USB_ENDPOINT_STRIDE;
+    const uint32_t bulk_output=SLATE_USB_OUT_BASE+SLATE_USB_ENDPOINT_STRIDE;
+    raw(bulk_input)|=SLATE_USB_EP_NEXT_IS_DATA1;
+    raw(bulk_output)|=SLATE_USB_EP_NEXT_IS_DATA1;
     setup({2,1,0,0,1,0,0,0});wait_for_in();complete_in();
     for(uint32_t step=0;step<10;++step) service();
     assert((raw(SLATE_USB_OUT_BASE+SLATE_USB_ENDPOINT_STRIDE)&SLATE_USB_EP_STALL)==0);
+    assert((raw(bulk_input)&(SLATE_USB_EP_DATA0|SLATE_USB_EP_DATA1))==SLATE_USB_EP_DATA1);
+    assert((raw(bulk_output)&(SLATE_USB_EP_DATA0|SLATE_USB_EP_DATA1))==SLATE_USB_EP_DATA0);
+    raw(bulk_input)|=SLATE_USB_EP_NEXT_IS_DATA1;
+    raw(bulk_output)|=SLATE_USB_EP_NEXT_IS_DATA1;
+    setup({2,1,0,0,0x81,0,0,0});wait_for_in();complete_in();
+    for(uint32_t step=0;step<10;++step) service();
+    assert((raw(bulk_input)&(SLATE_USB_EP_DATA0|SLATE_USB_EP_DATA1))==SLATE_USB_EP_DATA0);
+    assert((raw(bulk_output)&(SLATE_USB_EP_DATA0|SLATE_USB_EP_DATA1))==SLATE_USB_EP_DATA1);
+    // A packet sent right after the status stage survives until the clear is acknowledged.
+    slate::service_midi(midi,now_us);slate::service_midi(midi,now_us);
+    raw(bulk_output)|=SLATE_USB_EP_NEXT_IS_DATA1;
+    setup({2,1,0,0,1,0,0,0});wait_for_in();
+    assert((raw(bulk_output)&SLATE_USB_EP_ENABLE) && (raw(bulk_output)&SLATE_USB_EP_DATA0));
+    const uint32_t cleared_generation=capture_status().generation;
+    complete_in();
+    const uint8_t early_note[]={9,0x90,60,100};
+    slate_midi_capture_usb(early_note,1,now_us);
+    for(uint32_t step=0;step<10;++step) { service();slate::service_midi(midi,now_us); }
+    assert(capture_status().generation==cleared_generation);
+    assert(slate::begin_midi_input_boundary(midi,input_boundary));
+    assert(slate::pending_midi_recovery(midi,input_boundary,SLATE_MIDI_USB,recovery_generation));
+    assert(slate::acknowledge_midi_recovery(midi,input_boundary,SLATE_MIDI_USB,recovery_generation));
+    slate::service_midi(midi,now_us);slate::service_midi(midi,now_us);
+    assert(slate::begin_midi_input_boundary(midi,input_boundary));
+    slate_midi_event early_event{};
+    assert(slate::pop_midi_event(midi,input_boundary,early_event));
+    assert(early_event.kind==0x90 && early_event.payload==(60|(100<<7)));
     // Reset dominates a simultaneous status completion and abandons its action.
     setup({0,9,0,0,0,0,0,0});wait_for_in();
     raw(SLATE_USB_GINTSTS)=SLATE_USB_IRQ_RESET|SLATE_USB_IRQ_ENUMERATED|SLATE_USB_IRQ_IN;
@@ -676,7 +709,7 @@ SLATE_TEST(stage_deadlines) {
     fresh_device();
     reset_and_enumerate();
     stuck_reset=true;
-    const slate_usb_bulk_configuration configuration{1,0,0};
+    const slate_usb_bulk_configuration configuration{1,0,0,0};
     slate_usb_bulk_begin_change(&configuration);
     for(uint32_t step=0;step<8;++step) service();
     now_us+=FOREGROUND_GAP_US;service();

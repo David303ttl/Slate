@@ -73,6 +73,10 @@ void slate_midi_capture_fault(enum slate_midi_port port) { slate_midi_capture_re
 int slate_midi_capture_pop(enum slate_midi_port port, struct slate_midi_capture* item) {
     return fake.midi_capture_records[port].try_pop(*item);
 }
+int slate_midi_capture_front_current(enum slate_midi_port port, uint32_t generation) {
+    const auto* front = fake.midi_capture_records[port].front();
+    return front != nullptr && front->generation == generation;
+}
 void slate_midi_capture_status(enum slate_midi_port port, struct slate_midi_capture_diagnostics* result) {
     assert(fake.midi_capture_initialized);
     assert(port == SLATE_MIDI_DIN || port == SLATE_MIDI_USB);

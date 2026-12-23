@@ -104,9 +104,13 @@ void slate_usb_bulk_suspend(void) {
 void slate_usb_bulk_resume(void) { slate_usb_bulk_state.suspended=0; }
 void slate_usb_bulk_begin_change(const struct slate_usb_bulk_configuration* configuration) {
  if(configuration==0) return;
+ /* A change that replaces an unfinished one restarts every endpoint either of them names. */
+ const int restart_both=slate_usb_bulk_state.stage!=SLATE_USB_BULK_IDLE &&
+  slate_usb_bulk_state.requested_configuration.restarted_endpoint!=configuration->restarted_endpoint;
  ++slate_usb_bulk_state.midi_tx_epoch;
  slate_usb_bulk_state.configuration.configured=0;
  slate_usb_bulk_state.requested_configuration=*configuration;
+ if(restart_both) slate_usb_bulk_state.requested_configuration.restarted_endpoint=0;
  const uint32_t input=endpoint(SLATE_USB_IN_BASE,SLATE_USB_BULK_ENDPOINT_NUMBER);
  const uint32_t output=endpoint(SLATE_USB_OUT_BASE,SLATE_USB_BULK_ENDPOINT_NUMBER);
  SLATE_REGISTER(input)=SLATE_REGISTER(input)|SLATE_USB_EP_SET_NAK;
@@ -115,6 +119,11 @@ void slate_usb_bulk_begin_change(const struct slate_usb_bulk_configuration* conf
  slate_usb_bulk_state.stage=SLATE_USB_BULK_NAK;
  SLATE_REGISTER(SLATE_USB_DCTL)|=SLATE_USB_SET_GLOBAL_OUT_NAK;
  reset_capture();
+}
+static uint32_t next_toggle(uint32_t base,uint8_t address) {
+ const uint8_t restarted=slate_usb_bulk_state.requested_configuration.restarted_endpoint;
+ const int keep=restarted!=0 && restarted!=address;
+ return keep && (SLATE_REGISTER(base)&SLATE_USB_EP_NEXT_IS_DATA1)!=0 ? SLATE_USB_EP_DATA1 : SLATE_USB_EP_DATA0;
 }
 int slate_usb_bulk_service(void) {
  if(slate_usb_bulk_state.stage==SLATE_USB_BULK_IDLE) return 0;
@@ -154,10 +163,11 @@ int slate_usb_bulk_service(void) {
  SLATE_REGISTER(output+SLATE_USB_EP_INTERRUPT_OFFSET)=UINT32_MAX;
  if(slate_usb_bulk_state.requested_configuration.configured) {
   const uint32_t common=SLATE_USB_BULK_MAX_PACKET_BYTES|SLATE_USB_EP_ACTIVE|SLATE_USB_EP_BULK|
-   SLATE_USB_EP_DATA0|SLATE_USB_EP_SET_NAK;
-  SLATE_REGISTER(input)=common|SLATE_USB_EP_FIFO1|
+   SLATE_USB_EP_SET_NAK;
+  SLATE_REGISTER(input)=common|next_toggle(input,SLATE_USB_BULK_IN)|SLATE_USB_EP_FIFO1|
    (slate_usb_bulk_state.requested_configuration.halt_in?SLATE_USB_EP_STALL:0U);
-  SLATE_REGISTER(output)=common|(slate_usb_bulk_state.requested_configuration.halt_out?SLATE_USB_EP_STALL:0U);
+  SLATE_REGISTER(output)=common|next_toggle(output,SLATE_USB_BULK_OUT)|
+   (slate_usb_bulk_state.requested_configuration.halt_out?SLATE_USB_EP_STALL:0U);
   SLATE_REGISTER(SLATE_USB_DAINTMSK)|=SLATE_USB_EP1_INTERRUPT_MASK;
   slate_usb_bulk_state.configuration=slate_usb_bulk_state.requested_configuration;
   arm_bulk_out();

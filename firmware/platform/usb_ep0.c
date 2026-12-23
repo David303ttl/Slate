@@ -112,6 +112,11 @@ int slate_usb_ep0_has_priority(void) {
  return slate_usb_ep0_state.setup_pending ||
   (slate_usb_ep0_state.stage==SLATE_USB_TRANSFER_IN && slate_usb_ep0_state.in_complete && slate_usb_ep0_state.status_in);
 }
+/* The host may use an endpoint as soon as the status stage ends, so these changes finish before it is sent. */
+static int changes_bulk(uint8_t action) {
+ return action==SLATE_USB_ACTION_CONFIGURATION || action==SLATE_USB_ACTION_HALT ||
+  action==SLATE_USB_ACTION_CLEAR_HALT || action==SLATE_USB_ACTION_STORAGE_RESET;
+}
 static void commit_control(void) {
  slate_usb_control_commit(&slate_usb_ep0_state.control,&slate_usb_ep0_state.response);
  const uint8_t action=slate_usb_ep0_state.response.action;
@@ -126,15 +131,14 @@ static void commit_control(void) {
  if(action==SLATE_USB_ACTION_CONFIGURATION || action==SLATE_USB_ACTION_AUDIO_ALTERNATE)
   slate_usb_audio_select(slate_usb_ep0_state.control.audio_alternate);
 #endif
- if(action==SLATE_USB_ACTION_CONFIGURATION || action==SLATE_USB_ACTION_HALT ||
-    action==SLATE_USB_ACTION_CLEAR_HALT || action==SLATE_USB_ACTION_STORAGE_RESET) {
+ if(changes_bulk(action)) {
   slate_usb_ep0_state.pending_bulk_configuration.configured=slate_usb_ep0_state.control.configuration;
   slate_usb_ep0_state.pending_bulk_configuration.halt_in=slate_usb_ep0_state.control.halt_in;
   slate_usb_ep0_state.pending_bulk_configuration.halt_out=slate_usb_ep0_state.control.halt_out;
+  slate_usb_ep0_state.pending_bulk_configuration.restarted_endpoint=
+   action==SLATE_USB_ACTION_HALT || action==SLATE_USB_ACTION_CLEAR_HALT ? slate_usb_ep0_state.response.endpoint : 0U;
   slate_usb_ep0_state.bulk_configuration_pending=1;
  }
- slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_IDLE;
- arm_control_out();
 }
 static void begin_control(void) {
  slate_usb_ep0_state.setup_pending=0;
@@ -206,6 +210,7 @@ static void service_control(void) {
     SLATE_REGISTER(SLATE_USB_OUT_BASE)|=SLATE_USB_EP_STALL;
     slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_IDLE;
    } else {
+    if(changes_bulk(slate_usb_ep0_state.response.action)) commit_control();
     slate_usb_ep0_state.wait_started_us=slate_platform_time_us();
     slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_SEND;
    }
@@ -215,8 +220,11 @@ static void service_control(void) {
  } else if(slate_usb_ep0_state.stage==SLATE_USB_TRANSFER_SEND) send_control_packet();
  else if(slate_usb_ep0_state.stage==SLATE_USB_TRANSFER_IN && slate_usb_ep0_state.in_complete) {
   slate_usb_ep0_state.in_complete=0;
-  if(slate_usb_ep0_state.status_in) commit_control();
-  else if(slate_usb_ep0_state.sent_bytes<slate_usb_ep0_state.response.length || (slate_usb_ep0_state.need_zlp && !slate_usb_ep0_state.zlp_sent)) {
+  if(slate_usb_ep0_state.status_in) {
+   if(!changes_bulk(slate_usb_ep0_state.response.action)) commit_control();
+   slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_IDLE;
+   arm_control_out();
+  } else if(slate_usb_ep0_state.sent_bytes<slate_usb_ep0_state.response.length || (slate_usb_ep0_state.need_zlp && !slate_usb_ep0_state.zlp_sent)) {
    slate_usb_ep0_state.wait_started_us=slate_platform_time_us();
    slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_SEND;
   } else slate_usb_ep0_state.stage=SLATE_USB_TRANSFER_OUT;
