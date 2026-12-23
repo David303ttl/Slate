@@ -88,23 +88,33 @@ ConnectionOwner& ConnectionOwner::shared(const CatalogModel& catalog) {
 #else
         instance = std::make_unique<ConnectionOwner>(nullptr, catalog);
 #endif
-        instance->start();
     }
     return *instance;
 }
 
 std::shared_ptr<ClientChannel> ConnectionOwner::register_client() {
+    std::lock_guard<std::mutex> lifecycle(lifecycle_mutex_);
     auto ch = std::make_shared<ClientChannel>();
-    std::lock_guard<std::mutex> lock(clients_mutex_);
-    ch->client_id = next_client_id_++;
-    clients_.push_back(ch);
+    {
+        std::lock_guard<std::mutex> lock(clients_mutex_);
+        ch->client_id = next_client_id_++;
+        clients_.push_back(ch);
+    }
+    start();
     return ch;
 }
 
 void ConnectionOwner::unregister_client(const std::shared_ptr<ClientChannel>& channel) {
     if (!channel) return;
-    std::lock_guard<std::mutex> lock(clients_mutex_);
-    clients_.erase(std::remove(clients_.begin(), clients_.end(), channel), clients_.end());
+    std::lock_guard<std::mutex> lifecycle(lifecycle_mutex_);
+    bool last = false;
+    {
+        std::lock_guard<std::mutex> lock(clients_mutex_);
+        clients_.erase(std::remove(clients_.begin(), clients_.end(), channel), clients_.end());
+        last = clients_.empty();
+    }
+    // The worker takes clients_mutex_, so it is joined after that lock is released.
+    if (last) stop();
 }
 
 void ConnectionOwner::enqueue_ui(UiCommand command) {
@@ -162,10 +172,15 @@ void ConnectionOwner::start() {
 }
 
 void ConnectionOwner::stop() {
-    if (!running_.exchange(false)) return;
+    {
+        std::lock_guard<std::mutex> lock(ui_mutex_);
+        if (!running_.exchange(false)) return;
+        ui_queue_.clear();
+        ui_automation_.clear();
+    }
     ui_cv_.notify_all();
     if (worker_.joinable()) worker_.join();
-    if (transport_) transport_->close();
+    disconnect_locked(ConnectionState::disconnected, {});
 }
 
 void ConnectionOwner::wake_worker() {
@@ -342,14 +357,6 @@ bool ConnectionOwner::probe_and_connect() {
         if (!parse_identify_reply(rep.payload, ident)) {
             transport_->close();
             continue;
-        }
-        if (ident.has_cable1() && !ep.is_cable1_hint) {
-            const bool another_cable1 = std::any_of(candidates.begin(), candidates.end(),
-                                                    [](const MidiEndpoint& c) { return c.is_cable1_hint; });
-            if (another_cable1) {
-                transport_->close();
-                continue;
-            }
         }
         working_.identity = ident;
         working_.endpoint_label = ep.in_name == ep.out_name ? ep.in_name : (ep.in_name + " / " + ep.out_name);

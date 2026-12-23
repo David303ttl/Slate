@@ -125,6 +125,8 @@ struct MockDeviceState {
     std::vector<wire::ProgramAction> program_actions;
     uint16_t high_water{};
     unsigned export_begins{};
+    std::atomic<bool> port_open{};
+    std::atomic<unsigned> searches{};
     uint16_t export_tx{};
 };
 
@@ -133,6 +135,7 @@ public:
     explicit MockTransport(MockDeviceState& st) : state_(st) {}
 
     std::vector<MidiEndpoint> enumerate_candidates() override {
+        ++state_.searches;
         std::lock_guard<std::mutex> lock(state_.mutex);
         if (state_.disconnected) return {};
         return {{"MIDIIN2 (Slate)", "MIDIOUT2 (Slate)", true}};
@@ -142,12 +145,14 @@ public:
         std::lock_guard<std::mutex> lock(state_.mutex);
         if (state_.disconnected) return false;
         open_ = true;
+        state_.port_open = true;
         return true;
     }
 
     void close() override {
         std::lock_guard<std::mutex> lock(rx_mutex_);
         open_ = false;
+        state_.port_open = false;
         rx_.clear();
     }
 
@@ -568,6 +573,63 @@ SLATE_TEST(frame_fields_follow_bank) {
     SLATE_REQUIRE(frame_bounded_param(snapshot, *position, wire::Target::b).max_val == position->max_val);
 }
 
+SLATE_TEST(only_slate_ports_are_opened) {
+    const auto pairs = [](const std::vector<std::string>& inputs, const std::vector<std::string>& outputs) {
+        std::vector<std::string> names;
+        for (const auto& endpoint : slate_endpoints(inputs, outputs))
+            names.push_back(endpoint.in_name + "|" + endpoint.out_name + (endpoint.is_cable1 ? "|1" : "|0"));
+        return names;
+    };
+    using Names = std::vector<std::string>;
+    const Names others{"Sonic Potions USB MIDI", "HDSP9632 Midi", "MIDIIN2 (Other)", "MIDIOUT2 (Other)"};
+    SLATE_REQUIRE(pairs(others, others).empty());
+    SLATE_REQUIRE((pairs({"Sonic Potions USB MIDI", "Slate", "MIDIIN2 (Slate)"},
+                         {"Sonic Potions USB MIDI", "Slate", "MIDIOUT2 (Slate)"}) ==
+                   Names{"MIDIIN2 (Slate)|MIDIOUT2 (Slate)|1"}));
+    SLATE_REQUIRE((pairs({"MIDIIN2 (Slate)", "MIDIIN2 (2- Slate)"}, {"MIDIOUT2 (2- Slate)", "MIDIOUT2 (Slate)"}) ==
+                   Names{"MIDIIN2 (Slate)|MIDIOUT2 (Slate)|1", "MIDIIN2 (2- Slate)|MIDIOUT2 (2- Slate)|1"}));
+    SLATE_REQUIRE((pairs({"Slate", "Slate Control"}, {"Slate", "Slate Control"}) ==
+                   Names{"Slate Control|Slate Control|1"}));
+    SLATE_REQUIRE((pairs({"Slate"}, {"Slate"}) == Names{"Slate|Slate|0"}));
+    SLATE_REQUIRE(pairs({"MIDIIN2 (Slate)"}, {"Slate"}).empty());
+}
+
+SLATE_TEST(port_is_held_only_while_a_client_is_registered) {
+    const CatalogModel cat = fixture::catalog();
+    MockDeviceState dev;
+    dev.catalog_sha = fixture::catalog_sha256();
+    ConnectionOwner owner(std::make_unique<MockTransport>(dev), cat);
+    const auto connects = [&] {
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
+        while (std::chrono::steady_clock::now() < deadline) {
+            if (owner.snapshot().state == ConnectionState::connected) return true;
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+        return false;
+    };
+    // Longer than the interval between two searches.
+    constexpr auto idle = std::chrono::milliseconds(700);
+
+    std::this_thread::sleep_for(idle);
+    SLATE_REQUIRE(dev.searches == 0u && !dev.port_open);
+
+    auto first = owner.register_client();
+    auto second = owner.register_client();
+    SLATE_REQUIRE(connects());
+    owner.unregister_client(first);
+    SLATE_REQUIRE(dev.port_open && owner.snapshot().state == ConnectionState::connected);
+    owner.unregister_client(second);
+    SLATE_REQUIRE(!dev.port_open && owner.snapshot().state == ConnectionState::disconnected);
+    const unsigned searches = dev.searches;
+    std::this_thread::sleep_for(idle);
+    SLATE_REQUIRE(dev.searches == searches && !dev.port_open);
+
+    auto again = owner.register_client();
+    SLATE_REQUIRE(connects());
+    owner.unregister_client(again);
+    SLATE_REQUIRE(!dev.port_open);
+}
+
 SLATE_TEST(automation_writes_bank_before_frame) {
     const CatalogModel cat = fixture::catalog();
     const auto wavetable = static_cast<uint8_t>(slate::EngineId::wavetable);
@@ -591,7 +653,6 @@ SLATE_TEST(automation_writes_bank_before_frame) {
     dev.scalars[{wire::Target::b, bank->address}] = encode_scalar(ScalarWireValue::from_int32(1));
     ConnectionOwner owner(std::make_unique<MockTransport>(dev), cat);
     auto client = owner.register_client();
-    owner.start();
     const auto wait_for = [](auto pred, int ms = 3000) {
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(ms);
         while (std::chrono::steady_clock::now() < deadline) {
@@ -650,7 +711,6 @@ SLATE_TEST(automation_writes_bank_before_frame) {
     SLATE_REQUIRE(wait_for([&] { return owner.snapshot().asset_banks.size() == 2u; }));
 
     owner.unregister_client(client);
-    owner.stop();
 }
 
 // VST parameter ID of the lane carrying a field common to every engine on one target.
@@ -677,7 +737,6 @@ SLATE_TEST(connection_owner_lifecycle) {
     auto c1 = owner.register_client();
     auto c2 = owner.register_client();
     auto viewer = owner.watch();
-    owner.start();
 
     auto wait_for = [](auto pred, int ms = 3000) {
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(ms);
@@ -908,7 +967,6 @@ SLATE_TEST(connection_owner_lifecycle) {
 
     owner.unregister_client(c1);
     owner.unregister_client(c2);
-    owner.stop();
 }
 
 } // namespace

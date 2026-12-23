@@ -13,8 +13,13 @@ namespace slate_editor {
 struct MidiEndpoint {
     std::string in_name;
     std::string out_name;
-    bool is_cable1_hint{};
+    bool is_cable1{};
 };
+
+/* Port pairs that belong to a Slate, selected by name. Opening a port locks out other programs, so ports of
+ * other devices are never returned. */
+std::vector<MidiEndpoint> slate_endpoints(const std::vector<std::string>& inputs,
+                                          const std::vector<std::string>& outputs);
 
 /* Abstract SysEx MIDI transport (WinMM in production, mockable in host unit tests). */
 class MidiTransport {

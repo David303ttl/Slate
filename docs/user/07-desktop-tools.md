@@ -93,7 +93,7 @@
 
 ## Slate Editor
 
-Slate Editor talks to Slate over USB cable 1 (`Slate Control`). Several instances share one device session.
+Slate Editor talks to Slate over USB cable 1 (`Slate Control`). Several instances share one device session. It opens only Slate ports and releases them when the last instance is removed.
 
 | Tab | Content |
 | --- | --- |

@@ -4,31 +4,15 @@
 #include "midi_transport.h"
 #include "wire_protocol.h"
 
-#if defined(_WIN32)
-#include <windows.h>
-#include <mmsystem.h>
-
 #include <algorithm>
-#include <array>
-#include <condition_variable>
 #include <cstring>
-#include <deque>
-#include <mutex>
+#include <functional>
 
 namespace slate_editor {
 namespace {
 
-constexpr size_t kInputBufferCount = 16u;
-constexpr size_t kInputBufferBytes = 512u;
-
-std::string wide_to_utf8(const wchar_t* wide) {
-    if (!wide || !*wide) return {};
-    const int needed = WideCharToMultiByte(CP_UTF8, 0, wide, -1, nullptr, 0, nullptr, nullptr);
-    if (needed <= 1) return {};
-    std::string out(static_cast<size_t>(needed - 1), '\0');
-    WideCharToMultiByte(CP_UTF8, 0, wide, -1, out.data(), needed, nullptr, nullptr);
-    return out;
-}
+constexpr char kProductName[] = "Slate";
+constexpr char kEditorCableName[] = "Slate Control";
 
 bool contains_ci(const std::string& haystack, const char* needle) {
     const size_t nlen = std::strlen(needle);
@@ -45,6 +29,60 @@ bool contains_ci(const std::string& haystack, const char* needle) {
         if (match) return true;
     }
     return false;
+}
+
+// Cable 0 carries the host's music port, so it is only used when no cable 1 port is listed.
+void keep_editor_cable(std::vector<MidiEndpoint>& endpoints) {
+    const auto on_cable1 = [](const MidiEndpoint& endpoint) { return endpoint.is_cable1; };
+    if (std::none_of(endpoints.begin(), endpoints.end(), on_cable1)) return;
+    endpoints.erase(std::remove_if(endpoints.begin(), endpoints.end(), std::not_fn(on_cable1)), endpoints.end());
+}
+
+} // namespace
+
+std::vector<MidiEndpoint> slate_endpoints(const std::vector<std::string>& inputs,
+                                          const std::vector<std::string>& outputs) {
+    // Windows names the second cable of a device "MIDIIN2 (device)" and "MIDIOUT2 (device)".
+    const std::string cable1_input = "MIDIIN2";
+    const std::string cable1_output = "MIDIOUT2";
+    std::vector<MidiEndpoint> endpoints;
+    for (const auto& input : inputs) {
+        if (!contains_ci(input, kProductName)) continue;
+        std::string output = input;
+        const size_t prefix = output.find(cable1_input);
+        const bool second_cable = prefix != std::string::npos;
+        if (second_cable) output.replace(prefix, cable1_input.size(), cable1_output);
+        if (std::find(outputs.begin(), outputs.end(), output) == outputs.end()) continue;
+        endpoints.push_back({input, output, second_cable || contains_ci(input, kEditorCableName)});
+    }
+    keep_editor_cable(endpoints);
+    return endpoints;
+}
+
+} // namespace slate_editor
+
+#if defined(_WIN32)
+#include <windows.h>
+#include <mmsystem.h>
+
+#include <array>
+#include <condition_variable>
+#include <deque>
+#include <mutex>
+
+namespace slate_editor {
+namespace {
+
+constexpr size_t kInputBufferCount = 16u;
+constexpr size_t kInputBufferBytes = 512u;
+
+std::string wide_to_utf8(const wchar_t* wide) {
+    if (!wide || !*wide) return {};
+    const int needed = WideCharToMultiByte(CP_UTF8, 0, wide, -1, nullptr, 0, nullptr, nullptr);
+    if (needed <= 1) return {};
+    std::string out(static_cast<size_t>(needed - 1), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, wide, -1, out.data(), needed, nullptr, nullptr);
+    return out;
 }
 
 } // namespace
@@ -111,36 +149,7 @@ std::vector<MidiEndpoint> WinMmTransport::enumerate_candidates() {
         if (midiOutGetDevCapsW(i, &caps, sizeof(caps)) == MMSYSERR_NOERROR)
             outs.push_back(wide_to_utf8(caps.szPname));
     }
-    std::vector<MidiEndpoint> candidates;
-    // Prefer dedicated cable 1 pairs (MIDIIN2 (Slate) / MIDIOUT2 (Slate) or any second Slate pair).
-    for (const auto& in_name : ins) {
-        if (contains_ci(in_name, "MIDIIN2") && contains_ci(in_name, "Slate")) {
-            for (const auto& out_name : outs) {
-                if (contains_ci(out_name, "MIDIOUT2") && contains_ci(out_name, "Slate"))
-                    candidates.push_back({in_name, out_name, true});
-            }
-        }
-    }
-    // Also pair any exact-name MIDIIN2/MIDIOUT2 ports (e.g. non-Slate label before identify confirms Slate).
-    for (const auto& in_name : ins) {
-        if (!contains_ci(in_name, "MIDIIN2")) continue;
-        std::string expected_out = in_name;
-        const size_t pos = expected_out.find("MIDIIN2");
-        if (pos != std::string::npos) expected_out.replace(pos, 7u, "MIDIOUT2");
-        if (std::find(outs.begin(), outs.end(), expected_out) != outs.end()) {
-            const bool dup = std::any_of(candidates.begin(), candidates.end(), [&](const MidiEndpoint& e) {
-                return e.in_name == in_name && e.out_name == expected_out;
-            });
-            if (!dup) candidates.push_back({in_name, expected_out, true});
-        }
-    }
-    // Fallback: exact matching port names (excluding Microsoft GS Wavetable Synth).
-    for (const auto& in_name : ins) {
-        if (contains_ci(in_name, "Wavetable")) continue;
-        if (std::find(outs.begin(), outs.end(), in_name) != outs.end())
-            candidates.push_back({in_name, in_name, false});
-    }
-    return candidates;
+    return slate_endpoints(ins, outs);
 }
 
 bool WinMmTransport::open(const MidiEndpoint& endpoint) {
@@ -258,10 +267,8 @@ bool WinMmTransport::receive_sysex(std::vector<uint8_t>& frame, uint32_t timeout
 #include <alsa/asoundlib.h>
 #include <poll.h>
 
-#include <algorithm>
 #include <chrono>
 #include <cstdio>
-#include <cstring>
 #include <deque>
 #include <mutex>
 
@@ -272,23 +279,7 @@ constexpr size_t kMaxSysExBytes = 4096u;
 constexpr uint8_t kSysExStart = 0xF0u;
 constexpr uint8_t kSysExEnd = 0xF7u;
 constexpr uint8_t kRealtimeMin = 0xF8u;
-
-bool contains_ci_linux(const std::string& haystack, const char* needle) {
-    const size_t nlen = std::strlen(needle);
-    if (nlen == 0 || haystack.size() < nlen) return false;
-    for (size_t i = 0; i + nlen <= haystack.size(); ++i) {
-        bool match = true;
-        for (size_t j = 0; j < nlen; ++j) {
-            char a = haystack[i + j];
-            char b = needle[j];
-            if (a >= 'A' && a <= 'Z') a = static_cast<char>(a - 'A' + 'a');
-            if (b >= 'A' && b <= 'Z') b = static_cast<char>(b - 'A' + 'a');
-            if (a != b) { match = false; break; }
-        }
-        if (match) return true;
-    }
-    return false;
-}
+constexpr unsigned kEditorCable = 1u;
 
 std::string alsa_hw_name(int card, int device, int subdevice) {
     char buf[48];
@@ -340,21 +331,18 @@ std::vector<MidiEndpoint> AlsaRawMidiTransport::enumerate_candidates() {
                 if (snd_ctl_rawmidi_info(ctl, info) < 0) continue;
                 const char* sub_name = snd_rawmidi_info_get_subdevice_name(info);
                 const std::string label = (sub_name && *sub_name) ? std::string(sub_name) : dev_name;
-                if (!contains_ci_linux(label, "slate") && !contains_ci_linux(dev_name, "slate"))
+                if (!contains_ci(label, kProductName) && !contains_ci(dev_name, kProductName))
                     continue;
                 MidiEndpoint ep;
                 ep.in_name = alsa_hw_name(card, device, static_cast<int>(sub));
                 ep.out_name = ep.in_name;
-                ep.is_cable1_hint = (sub == 1u) || contains_ci_linux(label, "midiin2") ||
-                                    contains_ci_linux(label, " 2");
+                ep.is_cable1 = sub == kEditorCable || contains_ci(label, kEditorCableName);
                 out.push_back(std::move(ep));
             }
         }
         snd_ctl_close(ctl);
     }
-    std::stable_sort(out.begin(), out.end(), [](const MidiEndpoint& a, const MidiEndpoint& b) {
-        return a.is_cable1_hint && !b.is_cable1_hint;
-    });
+    keep_editor_cable(out);
     return out;
 }
 

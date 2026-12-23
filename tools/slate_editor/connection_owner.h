@@ -137,6 +137,7 @@ public:
 
     static ConnectionOwner& shared(const CatalogModel& catalog);
 
+    /* The worker runs, and may hold the MIDI port, only while a client is registered. */
     std::shared_ptr<ClientChannel> register_client();
     void unregister_client(const std::shared_ptr<ClientChannel>& channel);
 
@@ -147,11 +148,11 @@ public:
     uint64_t snapshot_version() const { return snapshot_version_.load(std::memory_order_acquire); }
     std::shared_ptr<void> watch();
 
-    void start();
-    void stop();
     void wake_worker();
 
 private:
+    void start();
+    void stop();
     void worker_loop();
     void disconnect_locked(ConnectionState next_state, const std::string& reason);
     bool probe_and_connect();
@@ -189,6 +190,7 @@ private:
     std::unique_ptr<MidiTransport> transport_;
     const CatalogModel& catalog_;
 
+    std::mutex lifecycle_mutex_;
     mutable std::mutex clients_mutex_;
     std::vector<std::shared_ptr<ClientChannel>> clients_;
     uint64_t next_client_id_{1};
