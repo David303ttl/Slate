@@ -117,6 +117,7 @@ Each route row holds a source, a destination and a signed depth from −1 to 1. 
 - A stored route whose destination does not apply shows `INVALID ROUTE` and accepts no nonzero depth.
 - Destinations are the engine's modulation-enabled fields, plus Timbre Level, cutoff, resonance, LFO rate and amount, and Morph amount. The MIDI controllers CC A–D are assignable in Setup → MIDI → CC SRC.
 - Each timbre refreshes its complete modulation program every second 32-frame audio block.
+- Full LFO, envelope, MOD SEQ, velocity, accent and sequencer interaction details: [Modulation and interaction](15-modulation.md#modulation-and-interaction).
 
 ### LFOs
 

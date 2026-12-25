@@ -23,14 +23,6 @@ def _sources():
 
 
 def _test_links_and_directives():
-    document, headings, metadata = render.assemble()
-    pending = render.unset_fields(metadata)
-    if pending:
-        raise RuntimeError(f"guide metadata has unset release fields: {', '.join(pending)}")
-    identifiers = {heading.identifier for heading in headings}
-    for target in re.findall(r'href="#([^"]+)"', document):
-        if target not in identifiers:
-            raise RuntimeError(f"rendered anchor #{target} has no heading")
     generators = catalog.generators()
     for source in _sources():
         text = source.read_text(encoding="utf-8")
@@ -42,8 +34,24 @@ def _test_links_and_directives():
             match = GENERATE_DIRECTIVE.match(line.strip())
             if match and match.group(1) not in generators:
                 raise RuntimeError(f"{source.name}: unknown generator {match.group(1)}")
-    if "<svg" not in document:
-        raise RuntimeError("guide renders no figures")
+
+    for spec in render.DOCUMENTS:
+        document, headings, metadata = render.assemble(spec.key)
+        pending = render.unset_fields(metadata)
+        if pending:
+            raise RuntimeError(f"guide metadata has unset release fields: {', '.join(pending)}")
+        identifiers = {heading.identifier for heading in headings}
+        for target in re.findall(r'href="#([^"]+)"', document):
+            if target not in identifiers:
+                raise RuntimeError(f"{spec.key}: rendered anchor #{target} has no heading")
+        if re.search(r'href="[^"#]+\.md', document):
+            raise RuntimeError(f"{spec.key}: unresolved markdown link in HTML output")
+        if spec.key in ("manual", "signal-chain", "sequencer-modulation",
+                        "engine-sub", "engine-acid", "engine-wavetable", "engine-fm", "engine-kick"):
+            if "<svg" not in document:
+                raise RuntimeError(f"{spec.key}: guide renders no figures")
+        if spec.key == "manual" and len([h for h in headings if h.level == 1]) != len(_sources()):
+            raise RuntimeError("manual does not include every chapter source")
 
 
 def _test_fm_graphs():

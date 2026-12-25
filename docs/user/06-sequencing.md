@@ -2,19 +2,21 @@
 
 ## Modes
 
+<!-- @generate flow sequencer -->
+
 SEQ → **MODE** selects the note source for the selected timbre. Each timbre has its own mode.
 
-| Mode | Trigger | Output |
-| --- | --- | --- |
-| OFF | none | Receive-channel MIDI notes play the voice |
-| LINEAR | CLOCK (default), EUCLIDEAN or NOTE | One authored phrase cell per trigger |
-| EUCLIDEAN DIRECT | none | One note per audible pulse at the playback root |
-| ACID | CLOCK (default) or EUCLIDEAN | One native ACID timing event per trigger |
+| Mode | Trigger | Output | Incoming MIDI notes |
+| --- | --- | --- | --- |
+| OFF | none | Direct MIDI note stream | Plays the voice directly |
+| LINEAR | CLOCK (default), EUCLIDEAN or NOTE | One authored phrase cell per trigger | Overrides playback root (or appends cells while RECORD is armed; drives steps in NOTE trigger) |
+| EUCLIDEAN DIRECT | none | One note per audible pulse at playback root | Overrides playback root |
+| ACID | CLOCK (default) or EUCLIDEAN | One native ACID timing event per trigger | Selects ACID root |
 
 - NOTE trigger is not available in ACID.
-- An EUCLIDEAN trigger makes the Euclidean rhythm drive the selected LINEAR or ACID generator.
+- An EUCLIDEAN trigger makes the Euclidean rhythm drive the selected LINEAR or ACID generator instead of emitting a second note stream. A driven step sounds only when both the Euclidean pulse `COND` and the LINEAR/ACID step `COND` pass.
 - A mode change clears the timbre's held input, library playback and NOTE session. Transport position and cursors are kept.
-- In LINEAR, EUCLIDEAN DIRECT and ACID, incoming notes select the root instead of playing directly.
+- For how sequencers, triggers and modulation interact per event: [How sequencer, Euclidean and modulation relate](15-modulation.md#how-sequencer-euclidean-and-modulation-relate).
 
 ### Sequencer pages
 
@@ -164,7 +166,7 @@ A LINEAR phrase holds 0 to 64 cells. Length 0 plays nothing.
 
 ## Pattern library
 
-LINEAR, EUCLIDEAN and ACID Patterns are stored per bank in the Project. Library pages offer LOAD, SAVE, SAVE AS, RENAME, DELETE and WORK.
+LINEAR, EUCLIDEAN and ACID Patterns are stored per bank in the Project. Library pages (`SEQ → LIBRARY` for LINEAR and ACID, `SEQ → E-LIB` for EUCLIDEAN) offer LOAD, SAVE, SAVE AS, RENAME, DELETE and WORK.
 
 | Action | Result |
 | --- | --- |
@@ -177,3 +179,27 @@ LINEAR, EUCLIDEAN and ACID Patterns are stored per bank in the Project. Library 
 
 - MIDI Program Receive and Pattern Receive recall Programs and Patterns. See [MIDI messages](31-ref-midi.md#midi-messages).
 - Recalling a library Pattern over MIDI does not change the working Patterns.
+
+### Factory pattern banks (`P000`)
+
+The factory Project `P000` ships with two populated pattern banks (`SLATE/PROJ/P000`):
+
+| Bank | ACID | LINEAR | Euclidean |
+| --- | --- | --- | --- |
+| `B000` | 128 patterns | 128 patterns (bass, riffs/leads, stabs/plucks, drones, kick/percussion, effects) | 16 rhythms |
+| `B001` | — | 128 kick and percussion patterns | 16 rhythms |
+
+## Generated MIDI OUT
+
+Any sequenced timbre (`LINEAR`, `EUCLIDEAN DIRECT` or `ACID`) can drive external hardware or a DAW over **DIN MIDI OUT** and **USB MIDI** (`Slate`), alongside Clock and Transport:
+
+| Setting (`TOOLS → Setup → MIDI`) | Function | Default |
+| --- | --- | --- |
+| `OUT → OUT` | Output channel per timbre (`OFF` or `1–16`) | `OFF` |
+| `THRU → DING` / `USBG` | Enable generated MIDI output on DIN / USB | `ON` / `ON` |
+| `PORTS → DINT` / `USBT` | Port transmit master (`ALL`, `MIX`, etc.) | `ALL` |
+| `FILTERS` (`OUT`) | Permits `notes`, `clock` and `transport` groups | `ON` |
+
+- **Notes:** Emits Note On with step velocity and Note Off (velocity 0) on the timbre's `OUT` channel, shaped by `SEQ → KEY`. On legato or ACID `Slide` to a different pitch, the new Note On is sent before the old Note Off; `TIE` and repeated same-key holds do not retrigger.
+- **Clock & Transport:** While running, emits 24 PPQN MIDI **Clock** locked to the active clock source, plus **Start**, **Continue**, **Song Position**, and **Stop** (on stop, clock loss or Panic).
+- Changing `OUT` to `OFF` or to another channel, or disabling `DING`/`USBG`, automatically emits Note Off cleanup for any sounding generated notes.

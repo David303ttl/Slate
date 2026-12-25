@@ -154,8 +154,15 @@ Copy on a computer with the key fitted there, or with the key fitted in the R5:
 4. Eject the drive safely on the computer.
 5. Press **MENU/BACK** on the R5 and select **Boot Synth**.
 
-<!-- @generate factory_banks -->
+- Factory bank and pattern catalogs: [Factory Programs and Patterns](33-ref-limits.md#factory-programs).
 
-<!-- @generate factory_patterns -->
+## Install VST3 plug-ins
+
+Copy `Slate Capture.vst3` and `Slate Editor.vst3` into your DAW's VST3 scan folder (for example `%LOCALAPPDATA%\Programs\Common\VST3` on Windows) and rescan plug-ins. Both appear as VST3 instruments under vendor `David303ttl`.
+
+- **Slate Capture:** records 48 kHz stereo USB Audio in real time (`MIX` or `SPLIT` buses). Enable **TOOLS → Setup → USB Audio → ON** on Slate, set the DAW to 48 kHz, and route MIDI separately.
+- **Slate Editor:** live parameter editor, DAW automation, and USB key library browser over USB cable 1 (`Slate Control`). Opening a DAW project never overwrites Slate until **Restore DAW State** is clicked.
+
+Full tool reference: [Desktop tools](07-desktop-tools.md#desktop-tools).
 
 Once firmware and the factory USB key are ready, continue with [First 10 minutes with the box](03-first-10-minutes.md#first-10-minutes-with-the-box).

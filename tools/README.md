@@ -25,9 +25,14 @@ The PowerShell examples below use `$python = .\.toolchain\python\python.exe` (on
 | `verify`, `verify-timing` | Gates and receipts required for flashing |
 | `verify-assets`, `verify-capture`, `verify-editor` | Factory assets, Slate Capture, Slate Editor |
 | `verify-all` | Everything above |
-| `package-manager`, `build-quickstart`, `pack-release` | Freeze Slate Manager, render the user guide, pack release archives |
+| `package-manager`, `build-quickstart`, `build-docs`, `pack-release` | Freeze Slate Manager, render PDF docs, pack release archives |
 
-Keep a Timing image on the R5 during development. Flash:
+Keep a Timing image on the R5 during development. Once the Slate bootloader is installed, hardware-in-the-loop development runs over **USB-B** (with a FAT32 key in **USB-A**) without ST-Link or **JMP3**:
+
+- **Automated reset, flash and boot:** `tools/enter_rom_dfu.py` sends a replay-protected SysEx reset on the `Slate` MIDI port into STM32 ROM DFU (`0483:DF11`); `flash-application` snapshots Flash, writes application sectors with exact readback (preserving the bootloader), and `exit-rom-dfu` boots through the bootloader base (`0x08000000`).
+- **Control, profiling and audio capture:** `Timing` builds (`verify-timing`) enable cycle counters, stack/foreground metrics and diagnostic SysEx queries. Runners drive MIDI/SysEx, panel buttons, LCD readback and `tools/usb_audio.py`, and capture 48 kHz USB Audio over the same **USB-B** cable through REAPER + Slate Capture (see [R5 checks](#r5-checks) and [REAPER setup](#reaper-setup-for-r5)). Pass the resulting `build/hardware/<exit-session>` directory to `--dfu-exit` to reuse the flashed image across runners.
+
+Flash (`verify` or `verify-timing` must pass first):
 
 ```powershell
 & $python -I -S tools/enter_rom_dfu.py
@@ -42,7 +47,7 @@ Keep a Timing image on the R5 during development. Flash:
 
 ## User guide
 
-`build-quickstart` renders `docs/user/` to `distr/docs/Slate-Quickstart.pdf` through headless Edge or Chrome (`SLATE_BROWSER` overrides discovery). Parameter, MIDI, SysEx and limit tables are generated from the canonical definitions. Release version and download locations are set in `docs/user/guide.json`.
+`build-quickstart` renders `distr/docs/Slate-Quickstart.pdf` and `build-docs` renders all 10 PDFs (`Slate-Quickstart.pdf`, `Slate-Manual.pdf`, `Slate-Signal-Chain.pdf`, `Slate-Sequencer-and-Modulation.pdf`, `Slate-Desktop-Tools.pdf`, and `Slate-Engine-*.pdf`) from `docs/user/` through headless Edge or Chrome (`SLATE_BROWSER` overrides discovery). Parameter, MIDI, SysEx and limit tables are generated from the canonical definitions. Release version and download locations are set in `docs/user/guide.json`.
 
 ## Release packaging
 

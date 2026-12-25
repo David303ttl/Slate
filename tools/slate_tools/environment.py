@@ -91,7 +91,7 @@ def task_tool_roles(task: str) -> frozenset[str]:
     """Return only the pinned executables used by a public task."""
     if task in {"doctor", "verify-all"}:
         return frozenset(REQUIRED_TOOL_NAMES)
-    if task in {"setup", "generate", "check", "measure-runtime", "package-manager", "build-quickstart", "pack-release"}:
+    if task in {"setup", "generate", "check", "measure-runtime", "package-manager", "build-quickstart", "build-docs", "pack-release"}:
         return PYTHON_ROLES
     if task in {"test", "verify-assets", "generate-banks", "prepare-bank"}:
         return HOST_TEST_ROLES

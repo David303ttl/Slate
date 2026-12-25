@@ -70,8 +70,8 @@ def _test_task_scoped_tools() -> None:
             raise RuntimeError(f"{task} requires unrelated toolchain roles")
     if task_tool_roles("package-manager") != PYTHON_ROLES:
         raise RuntimeError("Slate Manager packaging selected unrelated development tools")
-    if task_tool_roles("build-quickstart") != PYTHON_ROLES:
-        raise RuntimeError("quickstart guide build selected unrelated development tools")
+    if task_tool_roles("build-quickstart") != PYTHON_ROLES or task_tool_roles("build-docs") != PYTHON_ROLES:
+        raise RuntimeError("guide build selected unrelated development tools")
     if task_tool_roles("pack-release") != PYTHON_ROLES:
         raise RuntimeError("release packaging selected unrelated development tools")
     if task_tool_roles("doctor") != complete or task_tool_roles("verify-all") != complete:

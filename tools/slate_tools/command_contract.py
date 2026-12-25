@@ -23,6 +23,7 @@ TASK_VERIFY_ALL = "verify-all"
 TASK_MEASURE_RUNTIME = "measure-runtime"
 TASK_PACKAGE_MANAGER = "package-manager"
 TASK_BUILD_QUICKSTART = "build-quickstart"
+TASK_BUILD_DOCS = "build-docs"
 TASK_PACK_RELEASE = "pack-release"
 
 TASK_DEVICE_INFO = "device-info"
@@ -52,6 +53,7 @@ GENERAL_TASKS = (
     TASK_MEASURE_RUNTIME,
     TASK_PACKAGE_MANAGER,
     TASK_BUILD_QUICKSTART,
+    TASK_BUILD_DOCS,
     TASK_PACK_RELEASE,
 )
 DEVICE_TASKS = (

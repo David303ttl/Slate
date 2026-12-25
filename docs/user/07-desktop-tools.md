@@ -6,7 +6,7 @@
 | Slate Capture | VST3 instrument | Records Slate's USB Audio inside a DAW |
 | Slate Editor | VST3 instrument | Edits Slate from a DAW over USB, with DAW automation |
 
-- All three run on Windows x64 and Linux.
+- Windows x64 is verified on hardware and in a live DAW; Linux (`x86_64`/`aarch64`) builds and host tests have run in Docker only and are not yet verified with bare-metal `usbfs`, ALSA, X11/OpenGL or a live DAW.
 - Slate Capture and Slate Editor appear under vendor `David303ttl`. Place the `.vst3` bundles where the DAW scans for VST3 plug-ins, then rescan.
 
 ## Slate Manager

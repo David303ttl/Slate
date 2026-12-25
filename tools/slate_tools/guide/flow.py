@@ -187,5 +187,122 @@ def synth_flow():
     return _svg(width, lower_y + BOX_HEIGHT + MARGIN, "".join(body), "whole-synth signal chain")
 
 
+def _bus_group(body, x, centers, width, bus_x, target_x, target_y):
+    if len(centers) > 1:
+        body.append(f'<line x1="{bus_x:.1f}" y1="{centers[0]:.1f}" x2="{bus_x:.1f}" y2="{centers[-1]:.1f}" stroke="{INK}"/>')
+    for center in centers:
+        body.append(f'<line x1="{x + width:.1f}" y1="{center:.1f}" x2="{bus_x:.1f}" y2="{center:.1f}" stroke="{INK}"/>')
+    body.append(_arrow(bus_x, target_y, target_x, target_y))
+
+
+def sequencer_flow():
+    inputs = [
+        ("Clock & Loop", "24 PPQN, AUTO / 1–16 bar"),
+        ("MIDI Note In", "play, root, NOTE trig"),
+        ("Euclidean", "N steps, K pulses, COND"),
+    ]
+    modes = [
+        ("OFF Mode", "direct MIDI notes"),
+        ("LINEAR", "CLOCK / EUC / NOTE"),
+        ("ACID / EUC D", "CLOCK or EUC pulses"),
+    ]
+    chain = [
+        ("COND Gate", "EUC × pattern COND", STAGE_FILL),
+        ("KEY & Scale", "OCT, SEMI, KEY, SCL", STAGE_FILL),
+    ]
+    outputs = [
+        ("Voice & Mod", "pitch, gate, Slide, Accent"),
+        ("MIDI Out", "DIN / USB notes, Clk, Transp"),
+    ]
+    in_w = max(_width(*item) for item in inputs)
+    mode_w = max(_width(*item) for item in modes)
+    centers = [MARGIN + index * (BOX_HEIGHT + ROW_GAP) + BOX_HEIGHT / 2 for index in range(3)]
+    body = []
+    for index, (title, subtitle) in enumerate(inputs):
+        body.append(_box(MARGIN, centers[index] - BOX_HEIGHT / 2, in_w, title, subtitle, SOURCE_FILL))
+    in_bus = MARGIN + in_w + 14
+    mode_x = in_bus + BOX_GAP
+    _bus_group(body, MARGIN, centers, in_w, in_bus, mode_x, centers[1])
+    if len(centers) > 1:
+        body.append(f'<line x1="{in_bus + 12:.1f}" y1="{centers[0]:.1f}" x2="{in_bus + 12:.1f}" y2="{centers[2]:.1f}" stroke="{INK}"/>')
+        for cy in (centers[0], centers[2]):
+            body.append(_arrow(in_bus + 12, cy, mode_x, cy))
+        body.append(f'<line x1="{in_bus:.1f}" y1="{centers[1]:.1f}" x2="{in_bus + 12:.1f}" y2="{centers[1]:.1f}" stroke="{INK}"/>')
+    for index, (title, subtitle) in enumerate(modes):
+        body.append(_box(mode_x, centers[index] - BOX_HEIGHT / 2, mode_w, title, subtitle, STAGE_FILL))
+    mode_bus = mode_x + mode_w + 14
+    body.append(f'<line x1="{mode_bus:.1f}" y1="{centers[1]:.1f}" x2="{mode_bus:.1f}" y2="{centers[2]:.1f}" stroke="{INK}"/>')
+    for cy in (centers[1], centers[2]):
+        body.append(f'<line x1="{mode_x + mode_w:.1f}" y1="{cy:.1f}" x2="{mode_bus:.1f}" y2="{cy:.1f}" stroke="{INK}"/>')
+    cond_x = mode_bus + BOX_GAP
+    cond_w = _width(chain[0][0], chain[0][1])
+    key_x = cond_x + cond_w + BOX_GAP
+    key_w = _width(chain[1][0], chain[1][1])
+    out_bus = key_x + key_w + 14
+    out_x = out_bus + BOX_GAP
+    out_w = max(_width(*item) for item in outputs)
+    seq_y = (centers[1] + centers[2]) / 2
+    out_centers = [seq_y - (BOX_HEIGHT + ROW_GAP) / 2, seq_y + (BOX_HEIGHT + ROW_GAP) / 2]
+    body.append(_arrow(mode_bus, seq_y, cond_x, seq_y))
+    body.append(_box(cond_x, seq_y - BOX_HEIGHT / 2, cond_w, *chain[0]))
+    body.append(_arrow(cond_x + cond_w, seq_y, key_x, seq_y))
+    body.append(_box(key_x, seq_y - BOX_HEIGHT / 2, key_w, *chain[1]))
+    body.append(f'<path d="M {mode_x + mode_w:.1f} {centers[0]:.1f} H {key_x + key_w / 2:.1f} V {seq_y - BOX_HEIGHT / 2 - ARROW:.1f}" fill="none" stroke="{INK}"/>')
+    body.append(_down_arrow(key_x + key_w / 2, seq_y - BOX_HEIGHT / 2 - ARROW - 1, seq_y - BOX_HEIGHT / 2))
+    body.append(f'<line x1="{key_x + key_w:.1f}" y1="{seq_y:.1f}" x2="{out_bus:.1f}" y2="{seq_y:.1f}" stroke="{INK}"/>')
+    body.append(f'<line x1="{out_bus:.1f}" y1="{out_centers[0]:.1f}" x2="{out_bus:.1f}" y2="{out_centers[1]:.1f}" stroke="{INK}"/>')
+    for index, (title, subtitle) in enumerate(outputs):
+        body.append(_arrow(out_bus, out_centers[index], out_x, out_centers[index]))
+        body.append(_box(out_x, out_centers[index] - BOX_HEIGHT / 2, out_w, title, subtitle, OUTPUT_FILL))
+    bottom = max(centers[-1] + BOX_HEIGHT / 2, out_centers[-1] + BOX_HEIGHT / 2)
+    return _svg(out_x + out_w + MARGIN, bottom + MARGIN, "".join(body), "sequencer and trigger flow")
+
+
+def modulation_flow():
+    sources = [
+        ("Clocked / Free", "LFO 1–3, MOD SEQ 1–16"),
+        ("Articulation", "AMP, FILT, MOD1–2, VEL, KEY, RND"),
+        ("Live MIDI", "Bend, Press, MW, Brth, Expr, CC A–D"),
+    ]
+    targets = [
+        ("Engine & Pitch", "osc, ops, layers, slide/port"),
+        ("Filter & Output", "Utility, LP, VCA, Level, LFO, SQ"),
+        ("MORPH Amount", "blends A ↔ B (16 targets)"),
+    ]
+    src_w = max(_width(*item) for item in sources)
+    tgt_w = max(_width(*item) for item in targets)
+    routes_title, routes_sub = "8 MOD Routes", "source × depth [-1, +1]"
+    comp_title, comp_sub = "Compile & Refresh", "max 16 dests, 2-block cycle"
+    routes_w = _width(routes_title, routes_sub)
+    comp_w = _width(comp_title, comp_sub)
+    centers = [MARGIN + index * (BOX_HEIGHT + ROW_GAP) + BOX_HEIGHT / 2 for index in range(3)]
+    body = []
+    for index, (title, subtitle) in enumerate(sources):
+        body.append(_box(MARGIN, centers[index] - BOX_HEIGHT / 2, src_w, title, subtitle, SOURCE_FILL))
+    src_bus = MARGIN + src_w + 14
+    routes_x = src_bus + BOX_GAP
+    _bus_group(body, MARGIN, centers, src_w, src_bus, routes_x, centers[1])
+    body.append(_box(routes_x, centers[1] - BOX_HEIGHT / 2, routes_w, routes_title, routes_sub, STAGE_FILL))
+    comp_x = routes_x + routes_w + BOX_GAP
+    body.append(_arrow(routes_x + routes_w, centers[1], comp_x, centers[1]))
+    body.append(_box(comp_x, centers[1] - BOX_HEIGHT / 2, comp_w, comp_title, comp_sub, STAGE_FILL))
+    out_bus = comp_x + comp_w + BOX_GAP
+    tgt_x = out_bus + 14
+    body.append(f'<line x1="{comp_x + comp_w:.1f}" y1="{centers[1]:.1f}" x2="{out_bus:.1f}" y2="{centers[1]:.1f}" stroke="{INK}"/>')
+    body.append(f'<line x1="{out_bus:.1f}" y1="{centers[0]:.1f}" x2="{out_bus:.1f}" y2="{centers[-1]:.1f}" stroke="{INK}"/>')
+    for index, (title, subtitle) in enumerate(targets):
+        body.append(_arrow(out_bus, centers[index], tgt_x, centers[index]))
+        body.append(_box(tgt_x, centers[index] - BOX_HEIGHT / 2, tgt_w, title, subtitle, OUTPUT_FILL))
+    return _svg(tgt_x + tgt_w + MARGIN, centers[-1] + BOX_HEIGHT / 2 + MARGIN, "".join(body), "modulation routing flow")
+
+
 def generate(name):
-    return RAW_HTML_MARK + f'<figure class="flow-figure">{synth_flow() if name == "synth" else engine_flow(name)}</figure>'
+    if name == "synth":
+        diagram = synth_flow()
+    elif name == "sequencer":
+        diagram = sequencer_flow()
+    elif name == "modulation":
+        diagram = modulation_flow()
+    else:
+        diagram = engine_flow(name)
+    return RAW_HTML_MARK + f'<figure class="flow-figure">{diagram}</figure>'

@@ -34,7 +34,7 @@ Project `P000` holds the factory Programs.
 
 ## Factory Patterns
 
-Project `P000` also holds the factory Patterns.
+Project `P000` also holds the factory Patterns (`B000`: 128 ACID, 128 LINEAR mixed, 16 Euclidean; `B001`: 128 LINEAR kick/percussion, 16 Euclidean).
 
 <!-- @generate factory_patterns -->
 

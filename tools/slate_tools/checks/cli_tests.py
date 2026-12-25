@@ -50,11 +50,12 @@ def _test_development_task_boundaries() -> None:
         replace(manager_package, "package", "package-manager")
         from slate_tools.guide import render as guide_render
         replace(guide_render, "build", "build-quickstart")
+        replace(guide_render, "build_all", "build-docs")
         from slate_tools.build import release_package
         replace(release_package, "pack", "pack-release")
         regressions = replace(contract, "_verify_all_regressions", "verify-all-regressions")
         replace(contract.commands, "record_verification", "receipt")
-        tasks = ("test", "build", "build-timing", "package-manager", "build-quickstart", "pack-release",
+        tasks = ("test", "build", "build-timing", "package-manager", "build-quickstart", "build-docs", "pack-release",
                  "verify", "verify-timing", "verify-assets", "generate-banks", "prepare-bank",
                  "verify-capture", "verify-editor", "verify-all")
         for task in tasks:
@@ -72,7 +73,7 @@ def _test_development_task_boundaries() -> None:
             elif task in ("build", "build-timing"):
                 assert labels == ["build"]
                 assert calls[0][2] == dict(timing=task == "build-timing")
-            elif task in ("package-manager", "build-quickstart", "pack-release"):
+            elif task in ("package-manager", "build-quickstart", "build-docs", "pack-release"):
                 assert labels == [task]
             elif task == "verify-all":
                 assert labels == ["qualification", "verify-capture", "verify-editor", "verify-normal-application",

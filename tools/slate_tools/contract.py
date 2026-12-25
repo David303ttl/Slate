@@ -23,6 +23,7 @@ from slate_tools.command_contract import (
     TASK_BUILD_TIMING,
     TASK_PACKAGE_MANAGER,
     TASK_BUILD_QUICKSTART,
+    TASK_BUILD_DOCS,
     TASK_PACK_RELEASE,
     TASK_CHECK,
     TASK_GENERATE,
@@ -176,6 +177,10 @@ def dispatch(arguments: argparse.Namespace) -> int:
         if task == TASK_BUILD_QUICKSTART:
             from slate_tools.guide import render
             render.build()
+            return 0
+        if task == TASK_BUILD_DOCS:
+            from slate_tools.guide import render
+            render.build_all()
             return 0
         if task == TASK_PACK_RELEASE:
             from slate_tools.build import release_package

@@ -90,4 +90,4 @@ Try pairing **Kick** on Timbre A with **Acid** on Timbre B:
 - **USB MIDI disconnects when enabling USB Audio:** `Setup → USB Audio` defaults to `OFF`. Switching it `ON` briefly re-enumerates USB (`USB MIDI DROPS > ON`), so reselect the MIDI port in your DAW or Slate Editor afterward.
 - **Working edits stay in RAM:** Tweaks to Programs and patterns are lost on power-off until saved (`TOOLS → Program` → `SAVE`, `SEQ → LIBRARY` → `SAVE`, or `TOOLS → Projects` → `SAVE`).
 
-Continue with [Panel](04-panel.md#panel) for all panel controls and Setup pages, [Signal chain](05-signal-chain.md#signal-chain) for filters and Drive, and [Sequencing and clock](06-sequencing.md#sequencing-and-clock) for recording, conditions and MIDI sync.
+Continue with [Panel](04-panel.md#panel) for all panel controls and Setup pages, [Signal chain](05-signal-chain.md#signal-chain) for filters and Drive, [Sequencing and clock](06-sequencing.md#sequencing-and-clock) for recording, conditions and MIDI sync, and [Modulation](15-modulation.md#modulation-and-interaction) for LFOs, MOD SEQ, routes and velocity/accent.
