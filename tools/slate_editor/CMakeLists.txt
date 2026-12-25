@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Pawel Marczak
 # SPDX-License-Identifier: GPL-3.0-only
 cmake_minimum_required(VERSION 3.25)
-project(SlateEditor VERSION 0.1.0 LANGUAGES C CXX)
+project(SlateEditor VERSION 0.1.1 LANGUAGES C CXX)
 
 if(WIN32)
     if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR
@@ -133,6 +133,7 @@ smtg_add_vst3plugin(slate_editor_vst3 PACKAGE_NAME "Slate Editor" SOURCES_LIST
     plugin.cpp
     ${SLATE_EDITOR_VIEW_SOURCE}
     "${public_sdk_SOURCE_DIR}/source/vst/vstsinglecomponenteffect.cpp")
+target_compile_definitions(slate_editor_vst3 PRIVATE SLATE_EDITOR_VERSION="${PROJECT_VERSION}")
 target_compile_features(slate_editor_vst3 PRIVATE cxx_std_17)
 target_compile_options(slate_editor_vst3 PRIVATE ${SLATE_EDITOR_WARN_FLAGS})
 if(WIN32)

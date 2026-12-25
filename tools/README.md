@@ -56,11 +56,11 @@ Flash (`verify` or `verify-timing` must pass first):
 ```powershell
 .\tools\slate.ps1 verify-all
 .\tools\slate.ps1 package-manager
-.\tools\slate.ps1 build-quickstart
+.\tools\slate.ps1 build-docs
 .\tools\slate.ps1 pack-release
 ```
 
-- Prerequisites: current verification receipts for `normal`, `bootloader`, `wavetable`, `preset-bank`, `capture` and `editor`; a matching `distr/manager/SlateManager[.exe]` and `inspection.json`; `distr/docs/Slate-Quickstart.pdf`; and no unset fields in `docs/user/guide.json`.
+- Prerequisites: current verification receipts for `normal`, `bootloader`, `wavetable`, `preset-bank`, `capture` and `editor`; a matching `distr/manager/SlateManager[.exe]` and `inspection.json`; all 10 rendered PDFs in `distr/docs/`; and no unset fields in `docs/user/guide.json`.
 - Outputs in `distr/release/`: `Slate-v<version>-windows-x86_64.zip` (Windows) or `Slate-v<version>-<platform>.tar.gz` (Linux), `Slate-v<version>-factory-content.zip`, and `SHA256SUMS-<platform>.txt`.
 - Excludes `.elf`, `.map`, `inspection.json` and `firmware/timing/`.
 

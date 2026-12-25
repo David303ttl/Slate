@@ -423,7 +423,7 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 
 #ifndef SLATE_CAPTURE_VERSION
-#define SLATE_CAPTURE_VERSION "0.1.0"
+#define SLATE_CAPTURE_VERSION "0.1.1"
 #endif
 
 BEGIN_FACTORY("David303ttl", "", "", PFactoryInfo::kUnicode)

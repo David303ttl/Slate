@@ -315,6 +315,10 @@ private:
 } // namespace
 } // namespace slate_editor
 
+#ifndef SLATE_EDITOR_VERSION
+#define SLATE_EDITOR_VERSION "0.1.1"
+#endif
+
 BEGIN_FACTORY("David303ttl", "https://github.com/David303ttl/Slate", "", PFactoryInfo::kUnicode)
     DEF_CLASS2(INLINE_UID_FROM_FUID(slate_editor::kEditorClassId),
                PClassInfo::kManyInstances,
@@ -322,7 +326,7 @@ BEGIN_FACTORY("David303ttl", "https://github.com/David303ttl/Slate", "", PFactor
                slate_editor::kPluginName,
                Steinberg::Vst::kDistributable,
                Steinberg::Vst::PlugType::kInstrumentSynth,
-               "0.1.0",
+               SLATE_EDITOR_VERSION,
                kVstVersionString,
                slate_editor::EditorEffect::create)
 END_FACTORY

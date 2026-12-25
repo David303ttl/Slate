@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Pawel Marczak
 # SPDX-License-Identifier: GPL-3.0-only
-"""Pack verified firmware, desktop tools, quickstart guide and factory content into distr/release."""
+"""Pack verified firmware, desktop tools, user guide PDFs and factory content into distr/release."""
 
 import os
 from pathlib import Path
@@ -55,15 +55,19 @@ def _require_manager() -> Path:
     return executable
 
 
-def _require_quickstart() -> Path:
-    pdf_path = render.PDF_OUTPUT
-    if not pdf_path.is_file():
-        raise RuntimeError("missing user guide PDF; run build-quickstart")
-    with pdf_path.open("rb") as handle:
-        header = handle.read(len(render.PDF_SIGNATURE))
-    if header != render.PDF_SIGNATURE:
-        raise RuntimeError(f"invalid user guide PDF {pdf_path.relative_to(ROOT).as_posix()}; rerun build-quickstart")
-    return pdf_path
+def _require_docs() -> list[Path]:
+    docs_dir = render.PDF_OUTPUT.parent
+    paths: list[Path] = []
+    for spec in render.DOCUMENTS:
+        pdf_path = docs_dir / spec.filename
+        if not pdf_path.is_file():
+            raise RuntimeError(f"missing user guide PDF {spec.filename}; run build-docs")
+        with pdf_path.open("rb") as handle:
+            header = handle.read(len(render.PDF_SIGNATURE))
+        if header != render.PDF_SIGNATURE:
+            raise RuntimeError(f"invalid user guide PDF {pdf_path.relative_to(ROOT).as_posix()}; rerun build-docs")
+        paths.append(pdf_path)
+    return paths
 
 
 def _bundle_entries(bundle_dir: Path, archive_root: Path) -> list[tuple[Path, Path]]:
@@ -135,7 +139,7 @@ def pack() -> tuple[Path, Path, Path]:
     bootloader = artifacts.programming_path("bootloader")
     application = artifacts.programming_path("application")
     manager = _require_manager()
-    quickstart = _require_quickstart()
+    docs = _require_docs()
     capture_dir = ROOT / verification.PLUGIN_BUNDLES["capture"]
     editor_dir = ROOT / verification.PLUGIN_BUNDLES["editor"]
 
@@ -147,7 +151,7 @@ def pack() -> tuple[Path, Path, Path]:
     ]
     platform_entries = [
         (license_path, prefix / "LICENSE"),
-        (quickstart, prefix / quickstart.name),
+        *((doc, prefix / "docs" / doc.name) for doc in docs),
         (bootloader, prefix / "bootloader" / bootloader.name),
         (application, prefix / "firmware" / application.name),
         (manager, prefix / "manager" / manager.name),

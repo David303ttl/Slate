@@ -29,7 +29,7 @@
 
 - `build`: Normal application and bootloader. `build-timing`: Timing application, in `build/firmware-timing`.
 - `verify`, `verify-timing`, `verify-assets`, `verify-capture` and `verify-editor` run their scoped gates and write receipts. `verify-all` runs every gate and suite.
-- `package-manager`: freezes `SlateManager[.exe]`. `build-quickstart`: renders `distr/docs/Slate-Quickstart.pdf`. `build-docs`: renders the Quickstart, full User Manual, Signal Chain, Sequencer & Modulation, Desktop Tools, and per-engine PDFs under `distr/docs/`. `pack-release`: validates verification receipts, `SlateManager` inspection, `Slate-Quickstart.pdf` and `docs/user/guide.json`, then writes release archives under `distr/release/`.
+- `package-manager`: freezes `SlateManager[.exe]`. `build-quickstart`: renders `distr/docs/Slate-Quickstart.pdf`. `build-docs`: renders the Quickstart, full User Manual, Signal Chain, Sequencer & Modulation, Desktop Tools, and per-engine PDFs under `distr/docs/`. `pack-release`: validates verification receipts, `SlateManager` inspection, all rendered PDFs under `distr/docs/` and `docs/user/guide.json`, then writes release archives under `distr/release/`.
 - Optimization (`production.imageOptimization`): application C++17 `-O3`, application C11 `-O2`, bootloader `-O2`. No heap closure.
 - Source and image checks: platform-header isolation, generated constants, bounded static state, vectors, layout, constructor and unwind sections, forbidden runtime dependencies (`ELF_FORBIDDEN_SYMBOLS`, including software FP64 helpers), and the ELF attribute audit.
 - Image metadata: [application image format](../platform/bootloader-maintenance-boundary.md#application-image-encoding). Source identity covers firmware sources, generated inputs, linker inputs and build settings. Build identity covers the ARM tools and audited commands.
@@ -43,7 +43,7 @@
 | Slate Capture bundle | `distr/Slate Capture.vst3` |
 | Slate Editor bundle | `distr/Slate Editor.vst3` |
 | Slate Manager | `distr/manager/SlateManager[.exe]` |
-| Quickstart guide | `distr/docs/Slate-Quickstart.pdf` |
+| User guides | `distr/docs/` (`Slate-Quickstart.pdf`, `Slate-Manual.pdf`, topic and engine PDFs) |
 | Release archives | `distr/release/Slate-v<version>-<platform>.{zip,tar.gz}`, `Slate-v<version>-factory-content.zip` |
 | Factory wavetable banks | `banks/SLATE/WAVES/` ([format](../engines/wavetable-flash-profile.md#bank-file-format)) |
 | Factory project | `banks/SLATE/PROJ/P000/` |

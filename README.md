@@ -13,9 +13,9 @@ Synthesizer firmware, bootloader, library manager and DAW plug-ins for the **Pre
 
 ## Install from Releases
 
-Pre-built binaries and `Slate-Quickstart.pdf` are published on [Releases](https://github.com/David303ttl/Slate/releases) (only **Windows x64** builds are verified on hardware and in a live DAW; Linux builds and host tests have only run in Docker without real USB/ALSA hardware or X11/DAW testing):
+Pre-built binaries and PDF guides are published on [Releases](https://github.com/David303ttl/Slate/releases) (only **Windows x64** builds are verified on hardware and in a live DAW; Linux builds and host tests have only run in Docker without real USB/ALSA hardware or X11/DAW testing):
 
-- `Slate-v<version>-<platform>.zip` / `.tar.gz`: `bootloader/`, `firmware/`, `manager/SlateManager[.exe]`, `Slate Capture.vst3`, `Slate Editor.vst3`, `Slate-Quickstart.pdf`, `LICENSE`.
+- `Slate-v<version>-<platform>.zip` / `.tar.gz`: `bootloader/`, `firmware/`, `manager/SlateManager[.exe]`, `Slate Capture.vst3`, `Slate Editor.vst3`, `docs/` (all 10 PDF guides), `LICENSE`.
 - `Slate-v<version>-factory-content.zip`: `SLATE/PROJ/P000` (factory Programs and Patterns) and `SLATE/WAVES/` (shared wavetable banks).
 
 ### 1. One-time USB driver setup (`0483:DF11`)
@@ -105,7 +105,7 @@ Full CLI, R5 measurement, and release packaging reference: [tools/README.md](too
 | `definitions/` | Canonical parameter, MIDI, platform, boot, build, preset and wavetable definitions |
 | `banks/SLATE/` | Factory project (`P000`) and shared wavetable banks in USB-key layout |
 | `tests/fixtures/` | Host and REAPER test fixtures |
-| `distr/` | Git-ignored firmware, bootloader, VST3, manager, quickstart and release outputs |
+| `distr/` | Git-ignored firmware, bootloader, VST3, manager, docs and release outputs |
 
 ## Licensing
 

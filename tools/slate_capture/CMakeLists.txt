@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Pawel Marczak
 # SPDX-License-Identifier: GPL-3.0-only
 cmake_minimum_required(VERSION 3.25)
-project(SlateCapture VERSION 0.1.0 LANGUAGES C CXX)
+project(SlateCapture VERSION 0.1.1 LANGUAGES C CXX)
 
 if(WIN32)
     if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR

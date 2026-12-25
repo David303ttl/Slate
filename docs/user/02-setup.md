@@ -35,7 +35,7 @@ The platform release archive includes:
 | `bootloader/slate_bootloader_v<version>.bin` | Slate bootloader (first-time JMP3 install or recovery only) |
 | `firmware/slate_firmware_v<version>.bin` | Slate synthesizer firmware |
 | `Slate Capture.vst3`, `Slate Editor.vst3` | Optional DAW plug-ins |
-| `Slate-Quickstart.pdf`, `LICENSE` | User guide and GPL-3.0-only license |
+| `docs/`, `LICENSE` | User guides (`Slate-Quickstart.pdf`, `Slate-Manual.pdf`, topic and engine PDFs) and GPL-3.0-only license |
 
 - When using `distr/` directly after a source build, ignore `.elf`, `.map`, `inspection.json`, and `firmware/timing/` (developer diagnostics).
 - When running Slate Manager from a source checkout instead of a release archive, run `.\tools\slate.ps1 setup` (Windows) or `./tools/slate.sh setup` (Linux) once, then launch `.\.toolchain\python\python.exe -I -S tools/slate_manager.py` (Windows) or `.toolchain/python/bin/python3 -I -S tools/slate_manager.py` (Linux).

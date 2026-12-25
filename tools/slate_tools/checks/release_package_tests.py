@@ -55,15 +55,18 @@ def run() -> None:
         guide_payload = {
             "title": "Slate",
             "subtitle": "Quickstart Guide",
-            "version": "0.1.0",
-            "downloads": [{"label": "Firmware", "url": "https://example.com/v0.1.0"}],
+            "version": "0.1.1",
+            "downloads": [{"label": "Firmware", "url": "https://example.com/v0.1.1"}],
             "legal": "GPL-3.0-only",
         }
         guide_meta.write_text(json.dumps(guide_payload), encoding="utf-8")
 
-        pdf = distr / "docs/Slate-Quickstart.pdf"
-        pdf.parent.mkdir(parents=True, exist_ok=True)
-        pdf.write_bytes(b"%PDF-1.7\nfixture\n")
+        docs_dir = distr / "docs"
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        for spec in render.DOCUMENTS:
+            (docs_dir / spec.filename).write_bytes(b"%PDF-1.7\nfixture\n")
+        pdf = docs_dir / "Slate-Quickstart.pdf"
+        manual_pdf = docs_dir / "Slate-Manual.pdf"
 
         boot_dir = distr / "bootloader"
         app_dir = distr / "firmware"
@@ -170,10 +173,10 @@ def run() -> None:
             assert [call.args[0] for call in require_verif.call_args_list] == list(
                 release_package.REQUIRED_VERIFICATION_PROFILES
             )
-            prefix = f"Slate-v0.1.0-{platform_id}"
+            prefix = f"Slate-v0.1.1-{platform_id}"
             expected_platform = {
                 f"{prefix}/LICENSE",
-                f"{prefix}/Slate-Quickstart.pdf",
+                *(f"{prefix}/docs/{spec.filename}" for spec in render.DOCUMENTS),
                 f"{prefix}/bootloader/slate_bootloader_v0.1.bin",
                 f"{prefix}/firmware/slate_firmware_v0.1.bin",
                 f"{prefix}/manager/{manager_name}",
@@ -217,10 +220,10 @@ def run() -> None:
             versions.write_text(json.dumps({"bootloader": "0.1", "application": "0.1"}), encoding="utf-8")
             checks += 2
 
-            # Reject invalid or missing Quickstart PDF.
-            pdf.write_bytes(b"not a pdf")
+            # Reject invalid or missing documentation PDF.
+            manual_pdf.write_bytes(b"not a pdf")
             _reject(release_package.pack, "invalid user guide PDF")
-            pdf.unlink()
+            manual_pdf.unlink()
             _reject(release_package.pack, "missing user guide PDF")
             checks += 2
 
