@@ -47,7 +47,7 @@ Flash (`verify` or `verify-timing` must pass first):
 
 ## User guide
 
-`build-quickstart` renders `distr/docs/Slate-Quickstart.pdf` and `build-docs` renders all 10 PDFs (`Slate-Quickstart.pdf`, `Slate-Manual.pdf`, `Slate-Signal-Chain.pdf`, `Slate-Sequencer-and-Modulation.pdf`, `Slate-Desktop-Tools.pdf`, and `Slate-Engine-*.pdf`) from `docs/user/` through headless Edge or Chrome (`SLATE_BROWSER` overrides discovery). Parameter, MIDI, SysEx and limit tables are generated from the canonical definitions. Release version and download locations are set in `docs/user/guide.json`.
+`build-quickstart` renders `distr/docs/Slate-Quickstart.pdf` and `build-docs` renders all 10 PDFs (`Slate-Quickstart.pdf`, `Slate-Manual.pdf`, `Slate-Signal-Chain.pdf`, `Slate-Sequencer-and-Modulation.pdf`, `Slate-Desktop-Tools.pdf`, and `Slate-Engine-*.pdf`) from `docs/user/` through headless Edge or Chrome (`SLATE_BROWSER` overrides discovery). Parameter, MIDI, SysEx and limit tables are generated from the canonical definitions. Release version and download locations are set in `docs/user/guide.json`; the plug-in builds read the version from it.
 
 ## Release packaging
 

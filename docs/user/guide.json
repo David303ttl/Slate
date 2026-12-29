@@ -1,11 +1,11 @@
 {
   "title": "Slate",
   "subtitle": "Quickstart Guide",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "downloads": [
-    {"label": "Firmware", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.1"},
-    {"label": "Slate Manager, Slate Capture, Slate Editor", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.1"},
-    {"label": "Factory content", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.1"}
+    {"label": "Firmware", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.2"},
+    {"label": "Slate Manager, Slate Capture, Slate Editor", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.2"},
+    {"label": "Factory content", "url": "https://github.com/David303ttl/Slate/releases/tag/v0.1.2"}
   ],
   "legal": "Slate is licensed GPL-3.0-only. Copyright 2026 Pawel Marczak."
 }

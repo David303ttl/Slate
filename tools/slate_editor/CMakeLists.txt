@@ -1,7 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Pawel Marczak
 # SPDX-License-Identifier: GPL-3.0-only
 cmake_minimum_required(VERSION 3.25)
-project(SlateEditor VERSION 0.1.1 LANGUAGES C CXX)
+set(release_metadata "${CMAKE_CURRENT_SOURCE_DIR}/../../docs/user/guide.json")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${release_metadata}")
+file(READ "${release_metadata}" release_metadata_json)
+string(JSON release_version GET "${release_metadata_json}" version)
+project(SlateEditor VERSION ${release_version} LANGUAGES C CXX)
 
 if(WIN32)
     if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR
