@@ -19,6 +19,7 @@ from slate_tools.device.midi_automation import (
     DATA_BITS, automation_map, automation_map_identity, nrpn_messages, wire_for_position,
 )
 from slate_tools.device.parameter_controls import parameter_catalog
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument, require_din_port
 from slate_tools.device.reaper_capture import ReaperCapture, add_reaper_arguments, record_take, stereo_pcm
 from slate_tools.device.sequencer_audio import SAMPLE_RATE_HZ
 from slate_tools.device import usb_audio_setting
@@ -420,7 +421,7 @@ def cleanup(ports):
 def run(arguments):
     identity = dfu_identity(arguments.dfu_exit.resolve())
     arguments.output.mkdir(parents=True, exist_ok=False)
-    midi_ports = dict(din=arguments.din_port, usb=arguments.usb_port)
+    midi_ports = dict(din=require_din_port(arguments.din_port), usb=arguments.usb_port)
     metadata = dict(captured_utc=datetime.now(timezone.utc).isoformat(), image=identity,
                     identity_basis='guarded application readback and bootloader-directed exit',
                     capture_rate_hz=SAMPLE_RATE_HZ, midi_ports=midi_ports,
@@ -491,8 +492,8 @@ def add_hardware_arguments(parser, *, require_dfu_exit=True):
     parser.add_argument('--dfu-exit', type=Path, required=require_dfu_exit,
                         help='guarded exit session directory under build/hardware')
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--din-port', default='HDSP9632 Midi')
-    parser.add_argument('--usb-port', default='Slate')
+    add_din_port_argument(parser)
+    parser.add_argument('--usb-port', default=APPLICATION_PORT)
 
 
 if __name__ == '__main__':

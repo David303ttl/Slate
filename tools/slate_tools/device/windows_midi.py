@@ -6,6 +6,8 @@ from collections import deque
 import os
 import time
 
+from slate_tools.device.midi_transport import APPLICATION_PORT
+
 if os.name == "nt":
     from ctypes import wintypes as w
 else:
@@ -60,8 +62,6 @@ class Header(c.Structure):
                 ("reserved_words", c.c_size_t * HEADER_RESERVED_WORDS)]
 
 
-# The application's USB MIDI device name, from its USB product string.
-APPLICATION_PORT = "Slate"
 # Windows enumerates the application after ROM DFU exit; observed within a few seconds.
 ENUMERATION_TIMEOUT_SECONDS = 30.0
 ENUMERATION_POLL_SECONDS = 0.25

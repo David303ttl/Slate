@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from slate_tools.build import toolchain
 from slate_tools.build.host import build_targets
 from slate_tools.checks.wavetable_author_tests import check_authoring
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS
 from slate_tools.generation.wavetable_format import FORMAT
 from slate_tools.images import wavetable_author, wavetable_bank
 from slate_tools.images.wavetable_mips import mip_rows, single_pcm
@@ -273,7 +273,7 @@ def _production_readers(root):
             for label, data in malformed_cases(bank):
                 (root / f"bad{number:03d}-{label}.BIN").write_bytes(data)
     for target in targets:
-        executable = ROOT / "build/host-tests" / (target + toolchain.host_executable_suffix())
+        executable = HOST_TESTS / (target + toolchain.host_executable_suffix())
         toolchain.run([executable, root])
 
 
@@ -282,7 +282,7 @@ def _rendering():
                "wavetable_flash_access_test")
     build_targets(*targets)
     for target in targets:
-        toolchain.run([ROOT / "build/host-tests" / (target + toolchain.host_executable_suffix())])
+        toolchain.run([HOST_TESTS / (target + toolchain.host_executable_suffix())])
 
 
 def run():

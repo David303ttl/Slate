@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from slate_tools.build import host, toolchain
 from slate_tools.common import preset_files
 from slate_tools.common.files import read_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 from slate_tools.generation import parameters
 from slate_tools.images.preset_oracle import Oracle, Record, check_semantics, drive, read
 
@@ -236,7 +236,7 @@ def verify_native_files(project, staged, source=CATALOG):
         return
     oracle = Oracle(*parameters.inputs())
     host.build_targets('preset_host')
-    executable = ROOT / 'build/host-tests' / ('preset_host' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('preset_host' + toolchain.host_executable_suffix())
     with TemporaryDirectory(prefix='slate-pattern-codec-') as temporary:
         directory = Path(temporary)
         writes, reads, expected = [], [], {}

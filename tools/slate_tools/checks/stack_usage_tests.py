@@ -3,14 +3,14 @@
 """Host checks for bounded stack watermarking and conservative usage reporting."""
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS
 
 
 
 def run():
     from slate_tools.checks.host_tests import build_targets
     build_targets("stack_usage_test")
-    executable = ROOT / "build/host-tests" / ("stack_usage_test" + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ("stack_usage_test" + toolchain.host_executable_suffix())
     toolchain.run([executable])
     print("PASS stack watermark bounds: active guard untouched and reported usage monotonic")
 

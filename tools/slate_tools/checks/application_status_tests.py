@@ -3,13 +3,13 @@
 """Host checks for production runtime status and timing presentation."""
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS
 from slate_tools.device import diagnostic_snapshot as snapshot
 
 def run():
     from slate_tools.checks.host_tests import build_targets
     build_targets("application_status_normal", "application_status_timing")
-    directory = ROOT / "build/host-tests"
+    directory = HOST_TESTS
     for timing, name in ((False, "application_status_normal"), (True, "application_status_timing")):
         executable = directory / (name + toolchain.host_executable_suffix())
         output = toolchain.run([executable], capture=True)

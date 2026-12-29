@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 #include "midi_transport.h"
+#include "usb_names.h"
 #include "wire_protocol.h"
 
 #include <algorithm>
@@ -10,9 +11,6 @@
 
 namespace slate_editor {
 namespace {
-
-constexpr char kProductName[] = "Slate";
-constexpr char kEditorCableName[] = "Slate Control";
 
 bool contains_ci(const std::string& haystack, const char* needle) {
     const size_t nlen = std::strlen(needle);
@@ -47,13 +45,13 @@ std::vector<MidiEndpoint> slate_endpoints(const std::vector<std::string>& inputs
     const std::string cable1_output = "MIDIOUT2";
     std::vector<MidiEndpoint> endpoints;
     for (const auto& input : inputs) {
-        if (!contains_ci(input, kProductName)) continue;
+        if (!contains_ci(input, SLATE_USB_PRODUCT_NAME)) continue;
         std::string output = input;
         const size_t prefix = output.find(cable1_input);
         const bool second_cable = prefix != std::string::npos;
         if (second_cable) output.replace(prefix, cable1_input.size(), cable1_output);
         if (std::find(outputs.begin(), outputs.end(), output) == outputs.end()) continue;
-        endpoints.push_back({input, output, second_cable || contains_ci(input, kEditorCableName)});
+        endpoints.push_back({input, output, second_cable || contains_ci(input, SLATE_USB_EDITOR_CABLE_NAME)});
     }
     keep_editor_cable(endpoints);
     return endpoints;
@@ -331,12 +329,12 @@ std::vector<MidiEndpoint> AlsaRawMidiTransport::enumerate_candidates() {
                 if (snd_ctl_rawmidi_info(ctl, info) < 0) continue;
                 const char* sub_name = snd_rawmidi_info_get_subdevice_name(info);
                 const std::string label = (sub_name && *sub_name) ? std::string(sub_name) : dev_name;
-                if (!contains_ci(label, kProductName) && !contains_ci(dev_name, kProductName))
+                if (!contains_ci(label, SLATE_USB_PRODUCT_NAME) && !contains_ci(dev_name, SLATE_USB_PRODUCT_NAME))
                     continue;
                 MidiEndpoint ep;
                 ep.in_name = alsa_hw_name(card, device, static_cast<int>(sub));
                 ep.out_name = ep.in_name;
-                ep.is_cable1 = sub == kEditorCable || contains_ci(label, kEditorCableName);
+                ep.is_cable1 = sub == kEditorCable || contains_ci(label, SLATE_USB_EDITOR_CABLE_NAME);
                 out.push_back(std::move(ep));
             }
         }

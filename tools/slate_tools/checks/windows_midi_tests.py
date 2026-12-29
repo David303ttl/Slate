@@ -68,6 +68,27 @@ def fails(action, kind=RuntimeError):
     raise AssertionError('WinMM failure was not reported')
 
 
+def check_reaper_audio_configuration():
+    from slate_tools.device.reaper_capture import AUDIO_ASIO, AUDIO_DUMMY, AUDIO_PROFILE, audio_configuration
+    other = {'audioconfig': {'mode': '5', 'wasapi_srate': '44100'}}
+    asio = {'audioconfig': {'mode': '3', 'asio_driver_name': '"Studio ASIO"', 'asio_srate': '44100'}}
+    for profile in ({}, other, asio):
+        settings, driver = audio_configuration(profile, AUDIO_DUMMY)
+        assert settings['mode'] == '4' and settings['dummy_srate'] == '48000' and driver == ''
+    settings, driver = audio_configuration(other, AUDIO_PROFILE)
+    assert settings['mode'] == '5' and settings['wasapi_srate'] == '48000' and driver == ''
+    for selection in (AUDIO_PROFILE, AUDIO_ASIO):
+        settings, driver = audio_configuration(asio, selection)
+        assert settings['asio_srate'] == '48000' and settings['asio_srate_use'] == '1' and driver == 'Studio ASIO'
+    for profile, selection in (({}, AUDIO_PROFILE), ({}, AUDIO_ASIO), (other, AUDIO_ASIO)):
+        try:
+            audio_configuration(profile, selection)
+        except RuntimeError as error:
+            assert '--audio dummy' in str(error)
+        else:
+            raise AssertionError('REAPER runners admitted an unavailable audio device')
+
+
 def check_sequencer_reaper():
     from contextlib import nullcontext
     from qualify_sequencer_reaper import (
@@ -78,7 +99,7 @@ def check_sequencer_reaper():
         score_existing, semantic_take_plan, timed_semantic_playback,
     )
     from measure_linear import USB_AUDIO_COVERAGE_FAILURE
-    from slate_tools.common.paths import ROOT
+    from slate_tools.common.paths import MIDI_MAP, ROOT
     from slate_tools.device.sequencer_audio import (
         CHANNEL_COUNT, SAMPLE_RATE_HZ,
         IDENTITY_PITCH_SHAPE,
@@ -108,7 +129,7 @@ def check_sequencer_reaper():
         executable.write_bytes(b'external REAPER executable')
         configuration = root / 'reaper.ini'
         configuration.write_text(
-            '[reaper]\nlastversion=7.26\nvstpath64=C:/VST3\n[audioconfig]\nmode=ASIO\n',
+            '[reaper]\nlastversion=7.26\nvstpath64=C:/VST3\n[audioconfig]\nmode=3\nasio_driver_name="Studio ASIO"\n',
             encoding='utf-8')
         for name in ('reaper-reginfo2.ini', 'reaper-vstplugins64.ini', 'reaper-vstshells64.ini'):
             configuration.with_name(name).write_bytes(b'Other.vst3=1\r\nSlate_Capture.vst3=2\r\n')
@@ -119,7 +140,7 @@ def check_sequencer_reaper():
         module.parent.mkdir(parents=True)
         module.write_bytes(b'published Slate Capture')
         arguments = SimpleNamespace(output=output, reaper=executable, reaper_config=configuration,
-                                    project=project)
+                                    project=project, audio='asio')
         with (patch('slate_tools.device.reaper_capture.CAPTURE_BUNDLE', bundle),
               patch('slate_tools.device.reaper_capture.powershell_output', return_value=['452']) as orphans,
               patch('slate_tools.device.reaper_capture.subprocess.Popen', return_value=Process()) as launch):
@@ -128,6 +149,9 @@ def check_sequencer_reaper():
         command = launch.call_args.args[0]
         preferences = Path(command[command.index('-cfgfile') + 1])
         settings = preferences.read_text(encoding='utf-8')
+        assert launch.call_args.kwargs['env']['SLATE_REAPER_DEVICE'] == 'Studio ASIO'
+        assert 'audiocloseinactive=0' in settings and 'mode=3' in settings and 'asio_srate=48000' in settings
+        check_reaper_audio_configuration()
         assert '[reaper]\n' in settings and 'midiouts=0' in settings and f'vstpath64=C:/VST3;{bundle.parent}' in settings
         assert (preferences.parent / 'reaper-vstplugins64.ini').read_bytes() == b'Other.vst3=1\r\n'
         reaper.wait = lambda _seconds: 'ready 7.26/x64'
@@ -285,7 +309,7 @@ def check_key_edits():
         key_edit_shape_keys, score_key_bars,
     )
     from slate_tools.common.files import read_json
-    from slate_tools.common.paths import ROOT
+    from slate_tools.common.paths import MIDI_MAP, ROOT
     from slate_tools.device.midi_automation import CONTROL_CHANGE, nrpn_messages, nrpn_wire_value
     from slate_tools.device.sequencer_audio import IDENTITY_PITCH_SHAPE, PITCH_SHAPE
 
@@ -303,7 +327,7 @@ def check_key_edits():
         assert state[field] != value, 'every burst edit must change its field'
         state[field] = value
 
-    mapping = read_json(ROOT / 'firmware/generated/parameters/midi_map.json')
+    mapping = read_json(MIDI_MAP)
     routes = {row['parameter']: row for row in mapping['nrpn']}
     assert nrpn_wire_value(routes['pitch.transpose_semitone'], 2) == 75
     assert nrpn_wire_value(routes['pitch.transpose_semitone'], 0) == 64

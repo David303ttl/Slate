@@ -4,7 +4,7 @@
 from pathlib import Path
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 
 
 def _reject_invalid_engine_declarations(directory: Path) -> None:
@@ -36,7 +36,7 @@ def _reject_invalid_engine_declarations(directory: Path) -> None:
 def run():
     from slate_tools.checks.host_tests import build_targets
     build_targets("slate_host_tests")
-    directory = ROOT / "build/host-tests"
+    directory = HOST_TESTS
     normal = (directory / 'sub-runtime-normal.bin').read_bytes()
     timing = (directory / 'sub-runtime-timing.bin').read_bytes()
     assert normal and normal == timing, 'normal/timing production SUB samples differ'

@@ -2,13 +2,11 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 #include "capture.h"
+#include "usb_names.h"
 
 #include <alsa/asoundlib.h>
 #include <dirent.h>
 #include <errno.h>
-#include <fcntl.h>
-#include <sys/file.h>
-#include <unistd.h>
 
 #include <algorithm>
 #include <cstdint>
@@ -26,7 +24,6 @@ constexpr unsigned slateVendorId = SLATE_USB_TEST_VID;
 constexpr unsigned slateProductId = SLATE_USB_TEST_PID;
 constexpr snd_pcm_uframes_t periodFrames = 192;
 constexpr unsigned periodsPerBuffer = 2;
-constexpr char lockFilePath[] = "/tmp/slate-capture-usb-audio.lock";
 
 bool readTextFile(const std::string& path, std::string& out) {
     std::ifstream in(path);
@@ -54,8 +51,11 @@ bool matchesSlateUsbCard(const std::string& cardDir) {
     std::string dir = cardDir + "/device";
     for (int depth = 0; depth < 4; ++depth) {
         unsigned vid = 0, pid = 0;
-        if (readHexFile(dir + "/idVendor", vid) && readHexFile(dir + "/idProduct", pid))
-            return vid == slateVendorId && pid == slateProductId;
+        if (readHexFile(dir + "/idVendor", vid) && readHexFile(dir + "/idProduct", pid)) {
+            std::string product;
+            return vid == slateVendorId && pid == slateProductId &&
+                   readTextFile(dir + "/product", product) && product == SLATE_USB_PRODUCT_NAME;
+        }
         dir += "/..";
     }
     return false;
@@ -82,31 +82,6 @@ std::vector<int> findSlateAudioCards() {
     return cards;
 }
 
-class InstanceLock {
-public:
-    InstanceLock() : fd_(::open(lockFilePath, O_CREAT | O_RDWR, 0666)) {
-        if (fd_ >= 0 && ::flock(fd_, LOCK_EX | LOCK_NB) == 0) {
-            locked_ = true;
-        } else if (fd_ >= 0) {
-            ::close(fd_);
-            fd_ = -1;
-        }
-    }
-    ~InstanceLock() {
-        if (fd_ >= 0) {
-            ::flock(fd_, LOCK_UN);
-            ::close(fd_);
-        }
-    }
-    InstanceLock(const InstanceLock&) = delete;
-    InstanceLock& operator=(const InstanceLock&) = delete;
-    bool acquired() const noexcept { return locked_; }
-
-private:
-    int fd_ = -1;
-    bool locked_ = false;
-};
-
 class PcmHandle {
 public:
     PcmHandle() = default;
@@ -114,10 +89,10 @@ public:
     PcmHandle(const PcmHandle&) = delete;
     PcmHandle& operator=(const PcmHandle&) = delete;
 
-    bool open(int card) {
+    int open(int card) {
         char name[32];
         std::snprintf(name, sizeof(name), "hw:%d,0", card);
-        return snd_pcm_open(&pcm_, name, SND_PCM_STREAM_CAPTURE, 0) == 0;
+        return snd_pcm_open(&pcm_, name, SND_PCM_STREAM_CAPTURE, SND_PCM_NONBLOCK);
     }
 
     void close() {
@@ -134,66 +109,53 @@ private:
     snd_pcm_t* pcm_ = nullptr;
 };
 
+// A capture stream delivers nothing to poll for until it is started.
+bool startCapture(snd_pcm_t* pcm) { return snd_pcm_prepare(pcm) == 0 && snd_pcm_start(pcm) == 0; }
+
 } // namespace
 
-void Capture::start() {
-    if (worker_.joinable())
-        return;
-    {
-        std::lock_guard<std::mutex> lock(stopMutex_);
-        stopRequested_ = false;
-    }
-    worker_ = std::thread([this] { run(); });
-}
-
 void Capture::stop() {
+    stream_->request(false);
     if (!worker_.joinable())
         return;
+    stream_->stop();
+    worker_.join();
+}
+
+void Stream::stop() noexcept {
     {
         std::lock_guard<std::mutex> lock(stopMutex_);
         stopRequested_ = true;
     }
     stopCv_.notify_all();
-    worker_.join();
 }
 
-void Capture::run() {
-    while (!stopping(0)) {
+void Stream::run() {
+    while (!stopping(statePollMs)) {
         if (!requested()) {
-            status_.store(Status::idle, std::memory_order_relaxed);
-            streamStart_.store(CaptureBuffer::disconnected, std::memory_order_release);
-            if (stopping(statePollMs))
-                break;
+            setStatus(Status::idle);
             continue;
         }
         openAndMonitor();
-        if (stopping(retryMs))
-            break;
+        pauseBeforeRetry();
     }
-    status_.store(Status::idle, std::memory_order_relaxed);
-    streamStart_.store(CaptureBuffer::disconnected, std::memory_order_release);
+    setStatus(Status::idle);
 }
 
-void Capture::openAndMonitor() {
+void Stream::openAndMonitor() {
     const auto cards = findSlateAudioCards();
     if (cards.empty()) {
-        status_.store(Status::waiting, std::memory_order_relaxed);
+        setStatus(Status::waiting);
         return;
     }
     if (cards.size() > 1) {
-        status_.store(Status::ambiguous, std::memory_order_relaxed);
-        return;
-    }
-
-    InstanceLock instanceLock;
-    if (!instanceLock.acquired()) {
-        status_.store(Status::busy, std::memory_order_relaxed);
+        setStatus(Status::ambiguous);
         return;
     }
 
     PcmHandle pcm;
-    if (!pcm.open(cards.front())) {
-        status_.store(Status::unavailable, std::memory_order_relaxed);
+    if (const int opened = pcm.open(cards.front()); opened < 0) {
+        setStatus(opened == -EBUSY ? Status::busy : Status::unavailable);
         return;
     }
 
@@ -211,8 +173,8 @@ void Capture::openAndMonitor() {
         snd_pcm_hw_params_set_period_size_near(pcm.get(), params, &period, nullptr) < 0 ||
         snd_pcm_hw_params_set_buffer_size_near(pcm.get(), params, &bufferSize) < 0 ||
         snd_pcm_hw_params(pcm.get(), params) < 0 ||
-        snd_pcm_prepare(pcm.get()) < 0) {
-        status_.store(Status::unavailable, std::memory_order_relaxed);
+        !startCapture(pcm.get())) {
+        setStatus(Status::unavailable);
         return;
     }
 
@@ -220,33 +182,32 @@ void Capture::openAndMonitor() {
     inputLatency_.store(static_cast<float>(bufferSize) / static_cast<float>(sampleRateHz), std::memory_order_relaxed);
     largestBurst_.store(0, std::memory_order_relaxed);
     streamStart_.store(buffer_.writePosition(), std::memory_order_release);
-    status_.store(Status::connected, std::memory_order_relaxed);
+    setStatus(Status::connected);
 
-    while (!stopping(0) && requested()) {
-        const snd_pcm_sframes_t read = snd_pcm_readi(pcm.get(), samples.data(), period);
+    auto lastInput = steadyMs();
+    while (!stopping(0) && requested() && steadyMs() - lastInput < inputTimeoutMs) {
+        const int ready = snd_pcm_wait(pcm.get(), static_cast<int>(statePollMs));
+        const snd_pcm_sframes_t read = ready > 0 ? snd_pcm_readi(pcm.get(), samples.data(), period) : ready;
         if (read > 0) {
+            lastInput = steadyMs();
             const auto frames = static_cast<std::size_t>(read);
-            if (consuming_.load(std::memory_order_acquire)) {
-                buffer_.push(samples.data(), frames);
-                buffer_.anchor(buffer_.writePosition(), now());
-                buffer_.observePacket(frames);
-                const auto prevMax = largestBurst_.load(std::memory_order_relaxed);
-                if (frames > prevMax)
-                    largestBurst_.store(static_cast<std::uint32_t>(frames), std::memory_order_relaxed);
-            }
+            buffer_.push(samples.data(), frames);
+            buffer_.anchor(buffer_.writePosition(), now());
+            buffer_.observePacket(frames);
+            const auto prevMax = largestBurst_.load(std::memory_order_relaxed);
+            if (frames > prevMax)
+                largestBurst_.store(static_cast<std::uint32_t>(frames), std::memory_order_relaxed);
         } else if (read == -EPIPE) {
             buffer_.countError();
-            if (snd_pcm_prepare(pcm.get()) < 0)
+            if (!startCapture(pcm.get()))
                 break;
-        } else if (read == -EINTR) {
-            continue;
-        } else {
+        } else if (read != 0 && read != -EAGAIN && read != -EINTR) {
             break;
         }
     }
 
     streamStart_.store(CaptureBuffer::disconnected, std::memory_order_release);
-    status_.store(Status::waiting, std::memory_order_relaxed);
+    setStatus(Status::waiting);
 }
 
 } // namespace slate_capture

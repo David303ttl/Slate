@@ -152,9 +152,9 @@ Run identical workloads with `--usb-audio idle` (setting OFF, then ON with the r
 
 ## REAPER setup for R5
 
-1. RME DIN OUT → Slate DIN IN; Slate USB MIDI connected.
-2. 48 kHz audio; record over USB through Slate Capture only.
-3. MIDI outputs `HDSP9632 Midi` and `Slate` enabled; receive channels A = 1, B = 2.
+1. Host DIN OUT → Slate DIN IN; name that host MIDI port with `--din-port` or `SLATE_DIN_PORT`; Slate USB MIDI connected.
+2. `--audio` selects the REAPER audio device at 48 kHz: `dummy` (default, no hardware), `profile` (the device selected in REAPER) or `asio` (that device, rejected unless it is ASIO). `SLATE_REAPER_AUDIO` changes the default. Record over USB through Slate Capture only.
+3. MIDI outputs of the DIN port and `Slate` enabled; receive channels A = 1, B = 2.
 4. Finish the plug-in scan once in a normal session and close REAPER before running a runner.
 
 Manual projects (copy to the system temporary directory before editing):
@@ -183,7 +183,8 @@ Build the [Slate Capture bundle](slate_capture/README.md) with `verify-capture`.
 | default, `--case <name>` | Sequencer articulation, tempo and clock takes |
 | `--integration` | Scenario × engine-pair matrix |
 | `--capture-latency` | 4 fresh REAPER sessions × 2 takes: Slate Capture age, jitter and buffer errors from the plugin, plus Slate MIDI out → captured audio; passes on age spread ≤ 1 ms, jitter ≤ 1 ms, 0 errors; under 3 min |
-| `--midi-out` | LINEAR 120, ACID slide 120 and ACID 300 BPM takes × internal, USB and DIN clock: audio score, plus generated notes, Clock, Start and Stop received on USB `Slate` and `HDSP9632 Midi` (Slate DIN OUT → RME MIDI IN); keys, release, clock count and note-timing spread, USB and DIN streams identical; 8 loops per take and a 10 s cable-0 SysEx stress window at 300 BPM; per-take latency on the QPC clock (WinMM driver timestamps, REAPER `clock` samples): MIDI loop, Slate MIDI out → captured audio, host send → captured audio; under 4 min |
+| `--capture-release` | Running image, no flash: Slate Capture connects, 5 s without buffer errors, input free within 3 s of REAPER closing its audio device, reconnect, input free after exit; under 1 min |
+| `--midi-out` | LINEAR 120, ACID slide 120 and ACID 300 BPM takes × internal, USB and DIN clock: audio score, plus generated notes, Clock, Start and Stop received on USB `Slate` and the `--din-port` input (Slate DIN OUT → host MIDI IN); keys, release, clock count and note-timing spread, USB and DIN streams identical; 8 loops per take and a 10 s cable-0 SysEx stress window at 300 BPM; per-take latency on the QPC clock (WinMM driver timestamps, REAPER `clock` samples): MIDI loop, Slate MIDI out → captured audio, host send → captured audio; under 4 min |
 | `--output-controls` | MIX, SPLIT and mute |
 | `--modulation`, `--filters`, `--fm`, `--direct`, `--waveform-baseline`, `--wavetable` | Load windows, at most 300 s each |
 | `--wavetable-normal` | Wavetable recall and playback on Normal |

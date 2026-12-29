@@ -20,7 +20,7 @@ from slate_tools.common.preset_files import PROJECT
 from slate_tools.build.production import image_source_identity
 from slate_tools.common import preset_files
 from slate_tools.common.files import read_json, write_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import MIDI_MAP
 from slate_tools.generation import fm_algorithms
 from slate_tools.generation import parameters
 from slate_tools.images import artifacts
@@ -309,7 +309,7 @@ def verify_output_recall(args, report):
     mode = 'output.mode'
     mute = 'output.timbre_mute'
     levels = (-3.0, -9.0)
-    midi_map = read_json(ROOT / 'firmware/generated/parameters/midi_map.json')
+    midi_map = read_json(MIDI_MAP)
     definition = parameters.inputs()[0]
 
     def editor_for(panel):
@@ -821,7 +821,7 @@ def verify_morph(panel, controls, usb, report):
     report['morph'] = {}
     failures = []
     client = panel.client
-    editor = PublicParameterEditor(client, read_json(ROOT / 'firmware/generated/parameters/midi_map.json'),
+    editor = PublicParameterEditor(client, read_json(MIDI_MAP),
                                    parameters.inputs()[0])
     receive_timbre_channels(controls)
     for engine in PERFORMANCE_ENGINES:
@@ -1013,7 +1013,7 @@ def run(args):
                 controls.expect(PC, 1, target)
                 controls.expect(source, 'off')
             groups = 'midi.din.rx.groups'
-            controls.expect(groups, midi_group_mask(read_json(ROOT / 'firmware/generated/parameters/midi_map.json')['midi_groups']))
+            controls.expect(groups, midi_group_mask(read_json(MIDI_MAP)['midi_groups']))
             report['health_before'] = capture.read()
             panel.open(TOOL_PROGRAM)
             panel.turn(3, 1)

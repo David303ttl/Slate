@@ -6,15 +6,13 @@ from functools import cache
 import re
 
 from slate_tools.common.files import read_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import MIDI_MAP, PRESET_LIMITS, ROOT
 from slate_tools.generation.parameter_validation import expand_layout_pattern
 from slate_tools.guide import flow, fm_graph
 from slate_tools.guide.markdown import RAW_HTML_MARK
 
 PARAMETERS = ROOT / "definitions/parameters/parameters.json"
 NRPN_LAYOUT = ROOT / "definitions/parameters/nrpn_layout.json"
-MIDI_MAP = ROOT / "firmware/generated/parameters/midi_map.json"
-LIMITS = ROOT / "firmware/generated/parameters/preset_limits.json"
 WIRE = ROOT / "definitions/midi/wire.json"
 BANKS = ROOT / "definitions/presets/official_banks.json"
 PATTERNS = ROOT / "definitions/presets/patterns.json"
@@ -53,7 +51,7 @@ def _midi():
 
 @cache
 def _limits():
-    return read_json(LIMITS)
+    return read_json(PRESET_LIMITS)
 
 
 @cache

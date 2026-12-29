@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from zlib import crc32
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 from slate_tools.common import preset_files
 from slate_tools.generation import parameters
 from slate_tools.generation.parameter_rendering import DIRECTORY, render
@@ -527,7 +527,7 @@ def run_core():
     directory.mkdir(parents=True, exist_ok=True)
     from slate_tools.checks.host_tests import build_targets
     build_targets('preset_host')
-    executable = ROOT / 'build/host-tests' / ('preset_host' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('preset_host' + toolchain.host_executable_suffix())
     definition, ledger = parameters.inputs()
     oracle = Oracle(definition, ledger)
     check_generation(definition, ledger)

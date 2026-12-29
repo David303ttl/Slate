@@ -168,8 +168,8 @@ def dispatch(arguments: argparse.Namespace) -> int:
             setup_toolchain.run()
             return 0
         if task == TASK_MEASURE_RUNTIME:
-            from slate_tools.device import runtime_campaign
-            return runtime_campaign.run("Slate" if arguments.midi_port is None else arguments.midi_port, arguments.din_port)
+            from slate_tools.device import midi_transport, runtime_campaign
+            return runtime_campaign.run(midi_transport.APPLICATION_PORT if arguments.midi_port is None else arguments.midi_port, arguments.din_port)
         if task == TASK_PACKAGE_MANAGER:
             from slate_tools.build import manager_package
             manager_package.package()

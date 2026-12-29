@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Production boot-control, reset and transfer ordering and ARM instruction checks."""
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 from copy import deepcopy
 import json
 import re
@@ -17,7 +17,7 @@ def run(*, inspect_arm=True):
     from slate_tools.checks.host_tests import build_targets
     build_targets('boot_reset', 'boot_control', 'boot_firmware', 'boot_flash',
                   'boot_reset_capture', 'boot_platform')
-    executable_directory = ROOT / 'build' / 'host-tests'
+    executable_directory = HOST_TESTS
     suffix = toolchain.host_executable_suffix()
 
     def host(name, arguments=()):

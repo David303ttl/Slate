@@ -15,22 +15,47 @@ from slate_tools.common.files import sha256_file
 from slate_tools.common.paths import ROOT
 from slate_tools.device.sequencer_audio import CHANNEL_COUNT, SAMPLE_RATE_HZ
 from slate_tools.device.midi_transport import POLL_SECONDS
+from slate_tools.device.verification import PLUGIN_BUNDLES
 
 REAPER_START_SECONDS = 120
 REAPER_VST_CACHES = ("reaper-vstplugins64.ini", "reaper-vstshells64.ini")
-CAPTURE_BUNDLE = ROOT / "distr/Slate Capture.vst3"
-CAPTURE_MODULE = Path("Contents/x86_64-win/Slate Capture.vst3")
+CAPTURE_BUNDLE = ROOT / PLUGIN_BUNDLES["capture"]
+CAPTURE_MODULE = Path("Contents/x86_64-win") / CAPTURE_BUNDLE.name
+AUDIO_DUMMY, AUDIO_PROFILE, AUDIO_ASIO = "dummy", "profile", "asio"
+AUDIO_SELECTIONS = (AUDIO_DUMMY, AUDIO_PROFILE, AUDIO_ASIO)
+AUDIO_VARIABLE = "SLATE_REAPER_AUDIO"
+ASIO_AUDIO_MODE = "3"
+DUMMY_AUDIO_MODE = "4"
+DUMMY_AUDIO_BLOCK_FRAMES = "256"
+INPUT_PROBE = ROOT / "build/slate-capture/bin/Release/slate_capture_input_probe.exe"
 MODULE_QUERY_SECONDS = 10
 REAPER_SCRIPT = ROOT / "tools/sequencer_reaper.lua"
 REAPER_PROJECT = ROOT / "tests/fixtures/reaper/10 USB WAVETABLE TIMING.rpp"
 REAPER_COMMAND_SECONDS = 10
 CAPTURE_LABEL_LIMIT = 80
+CAPTURE_CONNECT_SECONDS = 8
+MILLISECONDS_PER_SECOND = 1000
 SESSION_PREFIX = "slate-sequencer-reaper-"
 
 
 def vst_path(profile, bundle):
     """Return the profile VST3 search path extended with the verified capture bundle directory."""
     return ";".join(filter(None, (profile.get("reaper", "vstpath64", fallback=""), str(bundle.parent))))
+
+
+def audio_configuration(profile, selection):
+    """Return the REAPER audio settings and the ASIO driver name that the script requires, if any."""
+    rate = str(SAMPLE_RATE_HZ)
+    if selection == AUDIO_DUMMY:
+        return {"mode": DUMMY_AUDIO_MODE, "dummy_srate": rate, "dummy_blocksize": DUMMY_AUDIO_BLOCK_FRAMES}, ""
+    configured = dict(profile["audioconfig"]) if "audioconfig" in profile else {}
+    if "mode" not in configured:
+        raise RuntimeError(f"Select an audio device in REAPER or pass --audio {AUDIO_DUMMY}")
+    driver = configured.get("asio_driver_name", "").strip('"') if configured["mode"] == ASIO_AUDIO_MODE else ""
+    if selection == AUDIO_ASIO and not driver:
+        raise RuntimeError(f"Select an ASIO device in REAPER or pass --audio {AUDIO_DUMMY}")
+    rates = {key: rate for key in configured if key.endswith("_srate")}
+    return {**configured, **rates, "asio_srate": rate, "asio_srate_use": "1"}, driver
 
 
 def copy_vst_caches(source, configuration):
@@ -61,10 +86,18 @@ def stop_orphaned_captures():
         print("stopped capture REAPER left by an interrupted run:", ", ".join(pids), flush=True)
 
 
+def input_is_free(seconds):
+    """Return whether another program can open the Slate USB Audio input within the time."""
+    if not INPUT_PROBE.is_file():
+        raise FileNotFoundError(f"Build Slate Capture with verify-capture first: {INPUT_PROBE}")
+    milliseconds = str(round(seconds * MILLISECONDS_PER_SECOND))
+    return subprocess.run((str(INPUT_PROBE), milliseconds), timeout=seconds + MODULE_QUERY_SECONDS).returncode == 0
+
+
 def loaded_capture_module(pid):
     command = ("[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n"
                f"(Get-Process -Id {pid} -ErrorAction Stop).Modules | "
-               "Where-Object ModuleName -eq 'Slate Capture.vst3' | ForEach-Object FileName")
+               f"Where-Object ModuleName -eq '{CAPTURE_MODULE.name}' | ForEach-Object FileName")
     paths = powershell_output(command)
     if len(paths) != 1:
         raise RuntimeError("REAPER must load exactly one Slate Capture module")
@@ -89,6 +122,8 @@ class ReaperCapture:
         profile.read(source, encoding="utf-8-sig")
         settings = configparser.ConfigParser(interpolation=None)
         reaper_settings = {
+            # REAPER otherwise closes the audio device when its window loses focus.
+            "audiocloseinactive": "0",
             "midiouts": "0",
             "midiouts_noreset": "0",
             "midiins": "0",
@@ -97,7 +132,7 @@ class ReaperCapture:
             "vst_scan": "0",
             "vstpath64": vst_path(profile, CAPTURE_BUNDLE),
         }
-        audio = dict(profile["audioconfig"], asio_srate=str(SAMPLE_RATE_HZ), asio_srate_use="1")
+        audio, audio_device = audio_configuration(profile, arguments.audio)
         settings.read_dict({"reaper": reaper_settings, "audioconfig": audio})
         if "nag" in profile:
             settings["nag"] = dict(profile["nag"])
@@ -111,6 +146,7 @@ class ReaperCapture:
         working.write_bytes(arguments.project.read_bytes())
         environment = os.environ.copy()
         environment["SLATE_REAPER_OUTPUT"] = str(self.directory.resolve())
+        environment["SLATE_REAPER_DEVICE"] = audio_device
         environment["SLATE_REAPER_AUDIO"] = str(audio_directory.resolve())
         self.identity = {
             "executable": {"path": str(executable), "sha256": sha256_file(executable), "version": None},
@@ -198,6 +234,26 @@ class ReaperCapture:
         return {"errors": int(float(errors)), "queue_ms": float(queue_ms), "input_ms": float(input_ms),
                 "largest_burst_frames": int(float(burst)), "age_ms": float(age_ms), "age_jitter_ms": float(jitter_ms)}
 
+    def is_connected(self):
+        self.send("connected")
+        return self.wait() == "connected 1"
+
+    def wait_connected(self, seconds=CAPTURE_CONNECT_SECONDS):
+        """Return whether Slate Capture connects within the time."""
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            if self.is_connected():
+                return True
+            time.sleep(POLL_SECONDS)
+        return False
+
+    def run_audio(self, running):
+        """Open or close the REAPER audio device."""
+        command = "audio start" if running else "audio stop"
+        self.send(command)
+        if self.wait() != command:
+            raise RuntimeError("REAPER did not switch its audio device")
+
     def stop(self):
         self.send("stop")
         reply = self.wait(REAPER_COMMAND_SECONDS)
@@ -244,10 +300,20 @@ def stereo_pcm(path):
     return values, scale, rate, frames, channels
 
 
+def add_reaper_audio_argument(parser):
+    default = os.environ.get(AUDIO_VARIABLE, AUDIO_DUMMY)
+    if default not in AUDIO_SELECTIONS:
+        parser.error(f"{AUDIO_VARIABLE} must be one of {', '.join(AUDIO_SELECTIONS)}")
+    parser.add_argument("--audio", choices=AUDIO_SELECTIONS, default=default,
+                        help="REAPER audio device: Dummy Audio, the device selected in REAPER, or that device "
+                             f"only if it is ASIO (default: {AUDIO_VARIABLE} or {AUDIO_DUMMY})")
+
+
 def add_reaper_arguments(parser):
     parser.add_argument("--project", type=Path, default=REAPER_PROJECT)
     parser.add_argument("--reaper", type=Path, default=Path(os.environ["ProgramFiles"]) / "REAPER (x64)/reaper.exe")
     parser.add_argument("--reaper-config", type=Path, default=Path(os.environ["APPDATA"]) / "REAPER/reaper.ini")
+    add_reaper_audio_argument(parser)
 
 
 class Clock:

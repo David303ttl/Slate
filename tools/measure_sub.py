@@ -12,13 +12,14 @@ import argparse
 import math
 from measure_linear import PerformanceControls
 from slate_tools.device.runtime_campaign import Capture
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument
 from slate_tools.device.windows_midi import MidiPort
 from slate_tools.device.sub_workload_campaign import CASES, MAXIMUM_SECONDS, run
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--midi-port', default='Slate')
-    parser.add_argument('--din-port')
+    parser.add_argument('--midi-port', default=APPLICATION_PORT)
+    add_din_port_argument(parser)
     parser.add_argument('--seconds', type=float,
                         help='Short intermediate comparison; never full-duration qualification')
     parser.add_argument('--cases', nargs='+', choices=CASES)

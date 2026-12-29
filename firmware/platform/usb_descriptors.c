@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 #include "usb_device.h"
+#include "usb_names.h"
 #if defined(SLATE_USB_STORAGE_DEVICE)
 #include "registers.h"
 #else
@@ -65,9 +66,10 @@
 #define SLATE_USB_EDITOR_JACK_STRING_INDEX UINT32_C(4)
 #define SLATE_USB_ENGLISH_US UINT32_C(0x0409)
 #define SLATE_USB_LANGUAGE_DESCRIPTOR_BYTES UINT32_C(4)
-#define SLATE_USB_PRODUCT_DESCRIPTOR_BYTES UINT32_C(12)
+#define SLATE_USB_STRING_DESCRIPTOR_HEADER_BYTES UINT32_C(2)
+#define SLATE_USB_PRODUCT_DESCRIPTOR_BYTES (SLATE_USB_STRING_DESCRIPTOR_HEADER_BYTES + SLATE_USB_PRODUCT_NAME_UTF16LE_BYTES)
 #define SLATE_USB_MANUFACTURER_DESCRIPTOR_BYTES UINT32_C(28)
-#define SLATE_USB_EDITOR_JACK_DESCRIPTOR_BYTES UINT32_C(28)
+#define SLATE_USB_EDITOR_JACK_DESCRIPTOR_BYTES (SLATE_USB_STRING_DESCRIPTOR_HEADER_BYTES + SLATE_USB_EDITOR_CABLE_NAME_UTF16LE_BYTES)
 #define SLATE_USB_LOW_BYTE(value) ((value) & UINT8_MAX)
 #define SLATE_USB_HIGH_BYTE(value) ((value) >> SLATE_USB_BITS_PER_BYTE)
 #define CONFIGURATION_HEADER(bytes, interfaces) \
@@ -182,9 +184,9 @@ _Static_assert(sizeof(midi_configuration_descriptor)==midi_configuration_bytes,"
 _Static_assert(sizeof(audio_configuration_descriptor)==audio_configuration_bytes,"audio configuration size");
 #endif
 static const uint8_t language_descriptor[] = {SLATE_USB_LANGUAGE_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,SLATE_USB_LOW_BYTE(SLATE_USB_ENGLISH_US),SLATE_USB_HIGH_BYTE(SLATE_USB_ENGLISH_US)};
-static const uint8_t product_descriptor[] = {SLATE_USB_PRODUCT_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,'S',0,'l',0,'a',0,'t',0,'e',0};
+static const uint8_t product_descriptor[] = {SLATE_USB_PRODUCT_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,SLATE_USB_PRODUCT_NAME_UTF16LE};
 #if !defined(SLATE_USB_STORAGE_DEVICE)
-static const uint8_t editor_jack_descriptor[] = {SLATE_USB_EDITOR_JACK_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,'S',0,'l',0,'a',0,'t',0,'e',0,' ',0,'C',0,'o',0,'n',0,'t',0,'r',0,'o',0,'l',0};
+static const uint8_t editor_jack_descriptor[] = {SLATE_USB_EDITOR_JACK_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,SLATE_USB_EDITOR_CABLE_NAME_UTF16LE};
 #endif
 static const uint8_t manufacturer_descriptor[] = {SLATE_USB_MANUFACTURER_DESCRIPTOR_BYTES,SLATE_USB_STRING_DESCRIPTOR,'P',0,'a',0,'w',0,'e',0,'l',0,' ',0,'M',0,'a',0,'r',0,'c',0,'z',0,'a',0,'k',0};
 _Static_assert(sizeof(device_descriptor)==SLATE_USB_DEVICE_DESCRIPTOR_BYTES,"device descriptor size");

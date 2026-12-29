@@ -7,7 +7,7 @@ import csv
 import io
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 from slate_tools.waveform import view_file
 
 OUTPUT = ROOT / "build/wavetable-fm-analysis"
@@ -38,7 +38,7 @@ def run(executable=None):
     if executable is None:
         from slate_tools.checks.host_tests import build_targets
         build_targets(ANALYSIS_TARGET)
-        executable = ROOT / "build/host-tests" / (ANALYSIS_TARGET + toolchain.host_executable_suffix())
+        executable = HOST_TESTS / (ANALYSIS_TARGET + toolchain.host_executable_suffix())
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sources = {name: view_file.source_view(number, frames)
                for number, (name, frames) in view_file.factory_sources().items()}

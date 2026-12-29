@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from slate_tools.common.paths import MIDI_MAP, ROOT
 from slate_tools.environment import validate_environment
 
 LEVEL = 'output.timbre_level'
@@ -16,8 +17,7 @@ FILTER_TYPE = 'filter.synthesis.lowpass.type'
 LEVEL_DECIMALS = 1
 # Timbre Level is linear and follows the VCA, so peaks measured with this headroom scale back exactly.
 MEASUREMENT_HEADROOM_DB = 24.0
-SOURCE = Path(__file__).resolve().parent.parent / 'definitions/presets/programs.json'
-MIDI_MAP = Path(__file__).resolve().parent.parent / 'firmware/generated/parameters/midi_map.json'
+SOURCE = ROOT / 'definitions/presets/programs.json'
 
 
 def level_maximum_db():

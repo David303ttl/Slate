@@ -12,13 +12,14 @@ if not sys.flags.isolated or not sys.flags.no_site:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from slate_tools.common.files import write_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS
 from slate_tools.device.rom_entry import enter
+from slate_tools.device.midi_transport import APPLICATION_PORT
 
 
 def run(midi_port):
     identity = enter(midi_port)
-    evidence = ROOT / 'build/hardware' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') +
+    evidence = HARDWARE_SESSIONS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') +
                                          '-rom-entry-' + uuid.uuid4().hex)
     evidence.mkdir(parents=True, exist_ok=False)
     write_json(evidence / 'result.json', dict(success=True, task='enter-rom-dfu',
@@ -29,5 +30,5 @@ def run(midi_port):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--midi-port', default='Slate')
+    parser.add_argument('--midi-port', default=APPLICATION_PORT)
     raise SystemExit(run(parser.parse_args().midi_port))

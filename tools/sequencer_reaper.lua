@@ -7,6 +7,8 @@ local audio_directory = assert(os.getenv("SLATE_REAPER_AUDIO"), "Slate audio dir
 local command_path, reply_path = directory .. "command", directory .. "reply"
 local quit_command, record_command, stop_and_save_command = 40004, 1013, 40667
 local connected_parameter = 1
+-- The ASIO driver of the REAPER profile; empty for Dummy Audio.
+local audio_device = os.getenv("SLATE_REAPER_DEVICE") or ""
 local connect_timeout_seconds = 8
 local midi_track
 local record_tracks = {}
@@ -51,6 +53,13 @@ local function track_by_name(name)
     return assert(result, "missing track " .. name)
 end
 
+local function require_audio_device()
+    local function info(key) return select(2, r.GetAudioDeviceInfo(key, "")) end
+    assert(audio_device == "" or (info("MODE") == "ASIO" and info("IDENT_OUT"):find(audio_device, 1, true)),
+           "expected " .. audio_device .. ", found " .. info("MODE") .. " " .. info("IDENT_OUT"))
+    assert(r.Audio_IsRunning() and tonumber(info("SRATE")) == 48000, "expected a running 48 kHz REAPER audio device")
+end
+
 local function initialize()
     midi_track = track_by_name("Slate USB MIDI")
     local capture_track = track_by_name("Slate Capture VST3")
@@ -62,9 +71,7 @@ local function initialize()
     assert(r.TrackFX_GetCount(capture_track) == 1, "expected one Slate Capture effect")
     local ok, effect = r.TrackFX_GetFXName(capture_track, 0, "")
     assert(ok and effect:find("Slate Capture", 1, true), "Slate Capture effect is unavailable")
-    local rate_ok, rate = r.GetAudioDeviceInfo("SRATE", "")
-    assert(r.Audio_IsRunning() and rate_ok and tonumber(rate) == 48000,
-           "expected a running 48 kHz REAPER audio device")
+    require_audio_device()
     for _, capture in ipairs(record_tracks) do
         r.SetMediaTrackInfo_Value(capture.track, "I_RECMON", 0)
         r.SetMediaTrackInfo_Value(capture.track, "I_RECARM", 0)
@@ -149,6 +156,21 @@ tick = function()
                 values[#values + 1] = (text:gsub("[^%d%.%-]", ""))
             end
             reply("capture " .. table.concat(values, " "))
+            return r.defer(tick)
+        end
+        if row == "connected" then
+            reply("connected " .. (connected() and "1" or "0"))
+            return r.defer(tick)
+        end
+        if row == "audio stop" or row == "audio start" then
+            assert(not recording, "cannot switch the audio device while recording")
+            if row == "audio stop" then
+                r.Audio_Quit()
+            else
+                r.Audio_Init()
+                require_audio_device()
+            end
+            reply(row)
             return r.defer(tick)
         end
         if row == "clock" then

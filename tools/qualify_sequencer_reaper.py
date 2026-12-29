@@ -53,13 +53,14 @@ from measure_linear import (
     stage_morph_b,
 )
 from slate_tools.device.parameter_controls import set_value
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument, require_din_port
 from qualify_panel import NAVIGATION_ENGINES, SETUP_GENERAL, SETUP_GENERAL_HEADINGS, TOOL_LOOP, Panel, page_position
 from slate_tools.images.preset_oracle import Oracle, Record, PROGRAM, frame as preset_frame
 from slate_tools.images.wavetable_author import factory_single_numbers
 from qualify_sub_playback import SCORE_LIMITS, db, dfu_identity
 from slate_tools.build.production import image_source_identity
 from slate_tools.common.files import read_json, sha256_file, write_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS, MIDI_MAP, ROOT
 from slate_tools.generation.parameter_validation import ENGINE_NAMES
 from slate_tools.device import diagnostic_protocol as protocol, public_sysex, rom_entry, usb_audio_setting, windows_usb
 from slate_tools.device import diagnostic_snapshot, filter_gain
@@ -68,7 +69,8 @@ from slate_tools.device.parameter_controls import parameter_catalog
 from slate_tools.device import phase_lock
 from slate_tools.device.morph_audio import score_captures as score_morph_captures
 from slate_tools.device.reaper_capture import (
-    CAPTURE_BUNDLE, CAPTURE_MODULE, REAPER_SCRIPT, ReaperCapture, add_reaper_arguments, stereo_pcm,
+    CAPTURE_BUNDLE, CAPTURE_MODULE, REAPER_SCRIPT, ReaperCapture, add_reaper_arguments,
+    audio_configuration, input_is_free, stereo_pcm,
 )
 from slate_tools.device.profile_snapshot import PROFILE
 from slate_tools.device.runtime_campaign import Capture
@@ -119,7 +121,6 @@ from slate_tools.generation import parameters
 from slate_tools.generation.parameter_validation import midi_group_mask
 from slate_tools.images import artifacts
 
-HARDWARE_DIRECTORY = ROOT / "build/hardware"
 PLAYBACK_SECONDS = 4.0
 MODULATION_WORKLOAD_SECONDS = 60
 LIVE_RUN_LIMIT_SECONDS = 300
@@ -253,9 +254,9 @@ def run_task(output, *arguments):
 
 
 def device_task(output, task, *arguments):
-    before = set(HARDWARE_DIRECTORY.iterdir()) if HARDWARE_DIRECTORY.is_dir() else set()
+    before = set(HARDWARE_SESSIONS.iterdir()) if HARDWARE_SESSIONS.is_dir() else set()
     run_task(output, task, *arguments)
-    created = set(HARDWARE_DIRECTORY.iterdir()) - before
+    created = set(HARDWARE_SESSIONS.iterdir()) - before
     matches = []
     for directory in created:
         record = directory / "execution.json"
@@ -652,8 +653,10 @@ def preflight(arguments):
     profile = configparser.ConfigParser(interpolation=None, strict=False)
     if arguments.reaper_config.is_file():
         profile.read(arguments.reaper_config, encoding="utf-8-sig")
-    if "audioconfig" not in profile:
-        missing.append("REAPER audio configuration")
+    try:
+        audio_configuration(profile, arguments.audio)
+    except RuntimeError as error:
+        missing.append(str(error))
     return {
         "passed": not missing,
         "missing": missing,
@@ -736,7 +739,7 @@ def run_direct_pitch_shape(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             editor = PublicParameterEditor(
-                client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"), definition)
+                client, read_json(MIDI_MAP), definition)
             controls.set("midi.usb.rx", 1)
             controls.set("midi.usb.rx.groups", midi_group_mask(definition["midi_groups"]))
             _stage_channels(controls)
@@ -892,7 +895,7 @@ def run_key_edits(arguments):
         usb_audio_setting.enable(arguments.usb_port)
         reaper = ReaperCapture(arguments)
         report["reaper"] = reaper.start()
-        mapping = read_json(ROOT / "firmware/generated/parameters/midi_map.json")
+        mapping = read_json(MIDI_MAP)
         routes = {row["parameter"]: row for row in mapping["nrpn"]}
         base_take = semantic_take_plan("pitch_shape")[0]
         groups = (profile_snapshot.PROFILE["groups"]["foreground"]
@@ -1122,7 +1125,7 @@ def run_launch_timing(arguments):
         usb_audio_setting.enable(arguments.usb_port)
         reaper = ReaperCapture(arguments)
         report["reaper"] = reaper.start()
-        mapping = read_json(ROOT / "firmware/generated/parameters/midi_map.json")
+        mapping = read_json(MIDI_MAP)
         base_take = next(take for take in semantic_take_plan("notes_rests_ties")
                          if take["engine"] == "acid" and take["mode"] == "native")
         groups = (profile_snapshot.PROFILE["groups"]["foreground"]
@@ -1395,7 +1398,7 @@ def run_phase_lock(arguments):
         usb_audio_setting.enable(arguments.usb_port)
         reaper = ReaperCapture(arguments)
         report["reaper"] = reaper.start()
-        mapping = read_json(ROOT / "firmware/generated/parameters/midi_map.json")
+        mapping = read_json(MIDI_MAP)
         routes = {row["parameter"]: row for row in mapping["nrpn"]}
         with MidiPort(arguments.usb_port, incoming=True) as incoming, MidiPort(arguments.usb_port) as outgoing:
             capture = Capture(incoming, outgoing)
@@ -1485,7 +1488,7 @@ def run_integration(arguments):
             client = public_sysex.Client(incoming, outgoing)
             client.verify_identity()
             definition, _ = parameters.inputs()
-            editor = PublicParameterEditor(client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"),
+            editor = PublicParameterEditor(client, read_json(MIDI_MAP),
                                            definition)
             controls = PerformanceControls(capture)
             groups = midi_group_mask(definition["midi_groups"])
@@ -1667,7 +1670,7 @@ def run_output_controls(arguments):
             client = public_sysex.Client(incoming, outgoing)
             client.verify_identity()
             definition, _ = parameters.inputs()
-            editor = PublicParameterEditor(client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"),
+            editor = PublicParameterEditor(client, read_json(MIDI_MAP),
                                            definition)
             controls = PerformanceControls(capture)
             panel = Panel(client, report["panel"])
@@ -1820,7 +1823,7 @@ def run_semantic(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             editor = PublicParameterEditor(
-                client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"), definition)
+                client, read_json(MIDI_MAP), definition)
             controls = PerformanceControls(capture)
             groups = midi_group_mask(definition["midi_groups"])
             controls.set("midi.usb.rx", 1)
@@ -1925,7 +1928,6 @@ def run_semantic(arguments):
 MIDI_OUT_REPORT = "midi-out-reaper.json"
 MIDI_OUT_TAKES = ("notes_rests_ties_sub_linear", "slide_acid", "combined_acid_300_straight")
 MIDI_OUT_CLOCKS = (INTERNAL_CLOCK, "usb", "din")
-MIDI_OUT_DIN_PORT = "HDSP9632 Midi"
 MIDI_OUT_CHANNEL = 1
 MIDI_OUT_RUN_LIMIT_SECONDS = 300
 MIDI_OUT_CLOCK_TOLERANCE = 2
@@ -2126,6 +2128,7 @@ def run_midi_out(arguments):
     plan = {take["label"]: take for take in semantic_take_plan()}
     takes = [dict(plan[name], clock=clock, loops=MIDI_OUT_LOOPS, label=f"{name}_{clock}")
              for name in MIDI_OUT_TAKES for clock in MIDI_OUT_CLOCKS]
+    din_port = require_din_port(arguments.din_port)
     arguments.output.mkdir(parents=True)
     report = {"mode": "midi-out", "passed": False, "runner_sha256": sha256_file(Path(__file__)),
               "limit_seconds": MIDI_OUT_RUN_LIMIT_SECONDS, "cases": []}
@@ -2145,8 +2148,8 @@ def run_midi_out(arguments):
         with ExitStack() as stack:
             incoming = stack.enter_context(MidiPort(arguments.usb_port, incoming=True, short_capture=True))
             outgoing = stack.enter_context(MidiPort(arguments.usb_port))
-            din_in = stack.enter_context(MidiPort(MIDI_OUT_DIN_PORT, incoming=True, short_capture=True))
-            din_out = stack.enter_context(MidiPort(MIDI_OUT_DIN_PORT))
+            din_in = stack.enter_context(MidiPort(din_port, incoming=True, short_capture=True))
+            din_out = stack.enter_context(MidiPort(din_port))
             interleaved = SysexRealtime(incoming)
             capture = Capture(incoming, outgoing)
             check_identity(capture.read(protocol.PROFILE_STATUS), expected)
@@ -2155,7 +2158,7 @@ def run_midi_out(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             editor = PublicParameterEditor(
-                client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"), definition)
+                client, read_json(MIDI_MAP), definition)
             controls = PerformanceControls(capture)
             groups = midi_group_mask(definition["midi_groups"])
             for port in ("din", "usb"):
@@ -2313,7 +2316,7 @@ def run_capture_latency(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             editor = PublicParameterEditor(
-                client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"), definition)
+                client, read_json(MIDI_MAP), definition)
             controls = PerformanceControls(capture)
             controls.set("midi.usb.tx.generated", 1)
             _stage_channels(controls)
@@ -2374,6 +2377,39 @@ def run_capture_latency(arguments):
     print("capture age", report.get("capture_age_ms"), "audio after MIDI", report.get("latency_ms"),
           "errors", report.get("errors"), "elapsed",
           report.get("elapsed_seconds"), "passed", report["passed"], report.get("error", ""), flush=True)
+    return 0 if report["passed"] else 1
+
+
+CAPTURE_RELEASE_REPORT = "capture-release-reaper.json"
+CAPTURE_RELEASE_SECONDS = 3.0
+CAPTURE_STEADY_SECONDS = 5.0
+
+
+def run_capture_release(arguments):
+    """Check that Slate Capture holds the input only while REAPER processes audio."""
+    arguments.output.mkdir(parents=True)
+    report = {"mode": "capture-release", "passed": False, "checks": {}}
+    checks = report["checks"]
+    try:
+        usb_audio_setting.select(arguments.usb_port, True)
+        with ReaperCapture(arguments) as reaper:
+            checks["connects"] = reaper.wait_connected()
+            before = reaper.capture_status()["errors"]
+            time.sleep(CAPTURE_STEADY_SECONDS)
+            report["steady_errors"] = reaper.capture_status()["errors"] - before
+            checks["steady_without_errors"] = report["steady_errors"] == 0 and reaper.is_connected()
+            checks["held_while_processing"] = not input_is_free(CAPTURE_RELEASE_SECONDS) and reaper.is_connected()
+            reaper.run_audio(False)
+            checks["free_while_stopped"] = input_is_free(CAPTURE_RELEASE_SECONDS)
+            reaper.run_audio(True)
+            checks["reconnects"] = reaper.wait_connected()
+        checks["free_after_exit"] = input_is_free(CAPTURE_RELEASE_SECONDS)
+        report["passed"] = all(checks.values())
+    except Exception as error:
+        report["error"] = error_text(error)
+    finally:
+        write_json(arguments.output / CAPTURE_RELEASE_REPORT, report)
+    print("capture release", checks, "passed", report["passed"], report.get("error", ""), flush=True)
     return 0 if report["passed"] else 1
 
 
@@ -2442,7 +2478,7 @@ def run_filter_gain(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             editor = PublicParameterEditor(
-                client, read_json(ROOT / "firmware/generated/parameters/midi_map.json"), definition)
+                client, read_json(MIDI_MAP), definition)
             controls = PerformanceControls(capture)
             controls.set("midi.usb.rx", 1)
             controls.set("midi.usb.rx.groups", midi_group_mask(definition["midi_groups"]))
@@ -2563,6 +2599,7 @@ def _run_dual_workloads(arguments, mode, cases):
     unknown = set(arguments.only or ()) - {case[0] for case in cases}
     if unknown:
         raise SystemExit(f"unknown case label for --{mode}: {', '.join(sorted(unknown))}")
+    din_port = require_din_port(arguments.din_port)
     selected = [case for case in cases if not arguments.only or case[0] in arguments.only]
     arguments.seconds = bounded_window_seconds(arguments.seconds, len(selected))
     arguments.output.mkdir(parents=True)
@@ -2615,7 +2652,7 @@ def _run_dual_workloads(arguments, mode, cases):
                 fm_waveforms = ([values[f"engine.fm.{op}.waveform"] for op in FM_OPERATORS]
                                 if all(f"engine.fm.{op}.waveform" in values for op in FM_OPERATORS) else None)
                 workload = argparse.Namespace(**{**vars(workload_parser().parse_args([])), **dict(
-                    midi_port=arguments.usb_port, din_port="HDSP9632 Midi", engines=engines,
+                    midi_port=arguments.usb_port, din_port=din_port, engines=engines,
                     rates=("maximum",), cases=(options.get("case", "dual-internal"),),
                     seconds=arguments.seconds, modulation=True,
                     velocity=False, automation=None, automation_burst=False, detail=arguments.detail,
@@ -2810,7 +2847,7 @@ def run_morph_modulation(arguments):
             client.verify_identity()
             definition, _ = parameters.inputs()
             controls = PerformanceControls(capture)
-            mapping = read_json(ROOT / "firmware/generated/parameters/midi_map.json")
+            mapping = read_json(MIDI_MAP)
             editor = PublicParameterEditor(client, mapping, definition)
             controls.set("midi.usb.rx", 1)
             controls.set("midi.usb.rx.groups", midi_group_mask(definition["midi_groups"]))
@@ -3105,6 +3142,8 @@ def main():
                            "scoring every onset against the transport grid and loop conditions")
     mode.add_argument("--capture-latency", action="store_true",
                       help="Slate Capture latency and stability across fresh REAPER sessions")
+    mode.add_argument("--capture-release", action="store_true",
+                      help="Slate Capture frees the input while REAPER audio is stopped, on the running image")
     mode.add_argument("--midi-out", action="store_true",
                       help="Generated MIDI on DIN and USB under internal, USB and DIN clock, with REAPER audio")
     mode.add_argument("--integration", action="store_true",
@@ -3154,7 +3193,8 @@ def main():
     parser.add_argument("--seconds", type=float,
                         help="measured window per case; the default and maximum keep the run within "
                              f"{LIVE_RUN_LIMIT_SECONDS} s")
-    parser.add_argument("--usb-port", default="Slate")
+    parser.add_argument("--usb-port", default=APPLICATION_PORT)
+    add_din_port_argument(parser)
     add_reaper_arguments(parser)
     arguments = parser.parse_args()
     if arguments.wavetable_pair and not arguments.wavetable:
@@ -3194,6 +3234,8 @@ def main():
         raise SystemExit(run_midi_out(arguments))
     if arguments.capture_latency:
         raise SystemExit(run_capture_latency(arguments))
+    if arguments.capture_release:
+        raise SystemExit(run_capture_release(arguments))
     if arguments.output_controls:
         raise SystemExit(run_output_controls(arguments))
     if arguments.kick:

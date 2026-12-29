@@ -113,7 +113,7 @@ Generators live in `tools/slate_tools/generation/`. The `generate` task in `tool
 | `target/memory_layout.h`, `memory_layout.json`, `application_format.h`, `application_memory.ld`, `bootloader_memory.ld` | `memory_layout.py`, `memory_layout_rendering.py` | `target/stm32f405.json` |
 | `parameters/parameters.h`, `parameters.cpp`, `engine_metadata.h`, `preset_bindings.h`, `preset_limits.json`, `midi_map.json` | `parameters.py`, `parameter_rendering.py`, `preset_bindings.py`, `templates/*.in` | `parameters/parameters.json`, `parameters/identities.json`, `parameters/nrpn_layout.json`, `presets/categories.json` |
 | `midi/editor_catalog.h`, `midi/editor_catalog.json` | `editor_catalog.py` (called from `parameters.generate`) | Parameter definition and the MIDI wire contract (`midi/wire.json`) |
-| `common/display_geometry.h`, `common/midi_wire.h`, `common/public_sysex_format.h` | `shared_contracts.py` (called from the diagnostics and maintenance generators) | `platform/display.json`, `midi/wire.json`, `parameters/parameters.json`, and the generated `firmware/generated/parameters/preset_limits.json` |
+| `common/display_geometry.h`, `common/midi_wire.h`, `common/public_sysex_format.h`, `common/usb_names.h` | `shared_contracts.py` (called from the diagnostics and maintenance generators) | `platform/display.json`, `platform/usb.json`, `midi/wire.json`, `parameters/parameters.json`, and the generated `firmware/generated/parameters/preset_limits.json` |
 | `dsp/builtin_saw_rows.h` | `oscillator_waveforms.py` | `dsp/oscillator_waveforms.json` |
 | `dsp/envelope_shapes.h` | `envelope_shapes.py` | `dsp/envelope_shapes.json` |
 | `dsp/fm_algorithms.h` | `fm_algorithms.py` | `dsp/fm_algorithms.json` |

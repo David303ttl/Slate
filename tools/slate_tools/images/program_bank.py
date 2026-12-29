@@ -17,7 +17,7 @@ from slate_tools.build import parallel, toolchain
 from slate_tools.build.host import build_targets
 from slate_tools.common import preset_files
 from slate_tools.common.files import read_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS
 from slate_tools.generation import parameters
 from slate_tools.images import preset_oracle as presets
 from slate_tools.images import wavetable_author, wavetable_bank
@@ -486,7 +486,7 @@ def measure(source, *, waves=None, checks_override=None, compare_against=()):
     authored = load_authored(source, oracle, checks_override=checks_override)
     _check_against_references(authored, compare_against, oracle, {})
     build_targets('preset_host')
-    executable = ROOT / 'build/host-tests' / ('preset_host' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('preset_host' + toolchain.host_executable_suffix())
     with TemporaryDirectory(prefix='slate-bank-measure-') as temporary:
         directory = Path(temporary)
         waves = _prepare_waves(authored, waves, directory, oracle)
@@ -544,7 +544,7 @@ def build(source, output, *, waves=None, checks_override=None,
     bank_file = preset_files.kind_file(preset_files.PROGRAM)
     build_targets('preset_host')
 
-    executable = ROOT / 'build/host-tests' / ('preset_host' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('preset_host' + toolchain.host_executable_suffix())
     assembled = preset_files.SlotFile.empty(bank_file)
     fingerprints, peaks, measurements, failures = {}, [], {}, {}
     with TemporaryDirectory(prefix='slate-bank-') as temporary:

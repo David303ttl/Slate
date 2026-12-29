@@ -37,34 +37,49 @@ include(SMTG_VST3_SDK)
 smtg_setup_platform_toolset()
 set(public_sdk_SOURCE_DIR "${vst3sdk_SOURCE_DIR}/public.sdk")
 
-if(WIN32)
-    set(SLATE_CAPTURE_PLATFORM_SOURCES capture.cpp usb_device_filter.c)
-else()
-    set(SLATE_CAPTURE_PLATFORM_SOURCES capture_linux.cpp)
-endif()
-
+set(CAPTURE_NAME "Slate Capture")
 set(SLATE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../..")
-set(SLATE_FIRMWARE_INCLUDES "${SLATE_ROOT}/firmware/platform" "${SLATE_ROOT}/firmware/common")
 
-smtg_add_vst3plugin(slate_capture_vst3 PACKAGE_NAME "Slate Capture" SOURCES_LIST
-    plugin.cpp ${SLATE_CAPTURE_PLATFORM_SOURCES} "${public_sdk_SOURCE_DIR}/source/vst/vstsinglecomponenteffect.cpp")
-target_include_directories(slate_capture_vst3 PRIVATE ${SLATE_FIRMWARE_INCLUDES})
-target_compile_definitions(slate_capture_vst3 PRIVATE SLATE_CAPTURE_VERSION="${PROJECT_VERSION}")
-target_compile_features(slate_capture_vst3 PRIVATE cxx_std_17)
+function(slate_capture_compile_settings target)
+    target_compile_features(${target} PRIVATE cxx_std_17)
+    if(WIN32)
+        target_compile_definitions(${target} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+        target_compile_options(${target} PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra)
+    endif()
+endfunction()
+
 if(WIN32)
-    target_compile_definitions(slate_capture_vst3 PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
-    target_compile_options(slate_capture_vst3 PRIVATE /W4 /utf-8)
-    target_link_libraries(slate_capture_vst3 PRIVATE sdk comctl32 setupapi ksuser avrt)
+    add_library(slate_capture_core STATIC capture.cpp windows_audio_driver.cpp)
+    target_link_libraries(slate_capture_core PUBLIC setupapi ksuser avrt)
 else()
-    target_compile_options(slate_capture_vst3 PRIVATE -Wall -Wextra)
-    target_link_libraries(slate_capture_vst3 PRIVATE sdk ALSA::ALSA Threads::Threads)
+    add_library(slate_capture_core STATIC capture_linux.cpp)
+    target_link_libraries(slate_capture_core PUBLIC ALSA::ALSA Threads::Threads)
+endif()
+set_target_properties(slate_capture_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(slate_capture_core PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}" "${SLATE_ROOT}/firmware/platform" "${SLATE_ROOT}/firmware/common"
+    "${SLATE_ROOT}/firmware/generated/common")
+slate_capture_compile_settings(slate_capture_core)
+
+smtg_add_vst3plugin(slate_capture_vst3 PACKAGE_NAME "${CAPTURE_NAME}" SOURCES_LIST
+    plugin.cpp "${public_sdk_SOURCE_DIR}/source/vst/vstsinglecomponenteffect.cpp")
+target_compile_definitions(slate_capture_vst3 PRIVATE
+    SLATE_CAPTURE_NAME="${CAPTURE_NAME}" SLATE_CAPTURE_VERSION="${PROJECT_VERSION}")
+slate_capture_compile_settings(slate_capture_vst3)
+target_link_libraries(slate_capture_vst3 PRIVATE sdk slate_capture_core)
+if(WIN32)
+    target_link_libraries(slate_capture_vst3 PRIVATE comctl32)
+    # The published binary names its symbol file without the checkout path.
+    target_link_options(slate_capture_vst3 PRIVATE "/PDBALTPATH:$<TARGET_PDB_FILE_NAME:slate_capture_vst3>")
 endif()
 get_target_property(bundle slate_capture_vst3 SMTG_PLUGIN_PACKAGE_PATH)
-set(distribution "${CMAKE_CURRENT_SOURCE_DIR}/../../distr/Slate Capture.vst3")
+set(distribution "${SLATE_ROOT}/distr/${CAPTURE_NAME}.vst3")
 add_custom_target(slate_capture ALL
     COMMAND ${CMAKE_COMMAND} -E make_directory "${bundle}/Contents/Resources"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../LICENSE" "${bundle}/Contents/Resources/LICENSE"
+        "${SLATE_ROOT}/LICENSE" "${bundle}/Contents/Resources/LICENSE"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${vst3sdk_SOURCE_DIR}/LICENSE.txt" "${bundle}/Contents/Resources/VST3-SDK-LICENSE.txt"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${bundle}" "${distribution}"
@@ -73,10 +88,19 @@ add_custom_target(slate_capture ALL
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(slate_capture_buffer_test
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/host/slate_capture_buffer.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/host/host_test_main.cpp")
-    target_include_directories(slate_capture_buffer_test PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/host" ${SLATE_FIRMWARE_INCLUDES})
-    target_compile_features(slate_capture_buffer_test PRIVATE cxx_std_17)
-    add_test(NAME slate_capture_buffer COMMAND slate_capture_buffer_test)
+    set(capture_tests buffer)
+    if(WIN32)
+        list(APPEND capture_tests driver)
+        add_executable(slate_capture_input_probe input_probe.cpp)
+        slate_capture_compile_settings(slate_capture_input_probe)
+        target_link_libraries(slate_capture_input_probe PRIVATE slate_capture_core)
+    endif()
+    foreach(test IN LISTS capture_tests)
+        add_executable(slate_capture_${test}_test
+            "${SLATE_ROOT}/tests/host/slate_capture_${test}.cpp" "${SLATE_ROOT}/tests/host/host_test_main.cpp")
+        target_include_directories(slate_capture_${test}_test PRIVATE "${SLATE_ROOT}/tests/host")
+        slate_capture_compile_settings(slate_capture_${test}_test)
+        target_link_libraries(slate_capture_${test}_test PRIVATE slate_capture_core)
+        add_test(NAME slate_capture_${test} COMMAND slate_capture_${test}_test)
+    endforeach()
 endif()

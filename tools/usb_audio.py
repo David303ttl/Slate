@@ -10,8 +10,7 @@ if not sys.flags.isolated or not sys.flags.no_site:
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from slate_tools.device import usb_audio_setting
-
-MIDI_PORT = 'Slate'
+from slate_tools.device.midi_transport import APPLICATION_PORT
 
 
 def main():
@@ -20,10 +19,10 @@ def main():
     state = parser.parse_args().state
     if state == 'on':
         # A fresh OFF to ON transition starts a new USB source generation.
-        usb_audio_setting.enable(MIDI_PORT)
+        usb_audio_setting.enable(APPLICATION_PORT)
     elif state == 'off':
-        usb_audio_setting.select(MIDI_PORT, False)
-    print(f"USB Audio {'ON' if usb_audio_setting.read(MIDI_PORT)['enabled'] else 'OFF'}", flush=True)
+        usb_audio_setting.select(APPLICATION_PORT, False)
+    print(f"USB Audio {'ON' if usb_audio_setting.read(APPLICATION_PORT)['enabled'] else 'OFF'}", flush=True)
     return 0
 
 

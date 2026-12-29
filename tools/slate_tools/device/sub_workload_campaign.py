@@ -8,11 +8,12 @@ import time
 import uuid
 
 from slate_tools.common.files import JsonlEvidence
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS
 from slate_tools.device import commands
 from slate_tools.device import diagnostic_protocol as protocol
 from slate_tools.device import diagnostic_snapshot as health
 from slate_tools.device import profile_snapshot, profile_report
+from slate_tools.device.midi_transport import APPLICATION_PORT
 from slate_tools.device.parameter_controls import parameter_catalog, scalar_bits, set_value
 from slate_tools.generation.parameters import inputs
 from slate_tools.device.runtime_campaign import (
@@ -318,9 +319,9 @@ class Traffic:
                     failures.append(f'sound CC {edit["controller"]} did not publish to timbre {timbre}')
 
 
-def run(midi_port='Slate', din_port=None, seconds=None, cases=None, *, hot_path=None):
+def run(midi_port=APPLICATION_PORT, din_port=None, seconds=None, cases=None, *, hot_path=None):
     commands.require_verification(profile='timing')
-    directory = ROOT / 'build/hardware' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    directory = HARDWARE_SESSIONS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
                                            + '-sub-' + uuid.uuid4().hex)
     directory.mkdir(parents=True)
     expected = artifacts.inspection('application', timing=True)['developer_image']

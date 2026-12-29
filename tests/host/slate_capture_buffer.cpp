@@ -3,6 +3,7 @@
  */
 #include "host_test.h"
 #include "capture_buffer.h"
+#include "stream_request.h"
 
 #include <cmath>
 
@@ -91,6 +92,21 @@ bool handlesDiscontinuity() {
     if (buffer.render(boundary, left.data(), right.data(), largestBlock, 1.0f) >= largestBlock || buffer.errors() != 2)
         return false;
     return buffer.render(CaptureBuffer::disconnected, left.data(), right.data(), largestBlock, 1.0f) == 0;
+}
+
+bool catchesUpAfterStall() {
+    CaptureBuffer buffer;
+    HostChannel left{}, right{};
+    const auto target = CaptureBuffer::targetFor(packetFrames, asioBlock);
+    while (buffer.writePosition() < target)
+        pushPacket(buffer);
+    if (buffer.render(0, left.data(), right.data(), asioBlock, 1.0f) != asioBlock)
+        return false;
+    for (std::size_t frames = 0; frames < 2 * CaptureBuffer::capacityFrames; frames += packetFrames)
+        pushPacket(buffer);
+    return buffer.errors() == 1 &&
+           buffer.render(0, left.data(), right.data(), asioBlock, 1.0f) == asioBlock &&
+           buffer.errors() == 2 && buffer.queueFrames() == static_cast<float>(target);
 }
 
 bool prefillsOnConnect() {
@@ -186,6 +202,23 @@ SLATE_TEST(drift_is_tracked_at_every_block_size) {
 
 SLATE_TEST(discontinuity_is_handled) { SLATE_REQUIRE(handlesDiscontinuity()); }
 
+SLATE_TEST(stalled_host_catches_up_at_once) { SLATE_REQUIRE(catchesUpAfterStall()); }
+
 SLATE_TEST(connect_prefills_the_buffer) { SLATE_REQUIRE(prefillsOnConnect()); }
 
 SLATE_TEST(high_frequencies_stay_flat_under_drift) { SLATE_REQUIRE(preservesHighFrequencyFlatnessUnderDrift()); }
+
+SLATE_TEST(stream_request_expires_without_processing) {
+    using slate_capture::StreamRequest;
+    constexpr std::int64_t start = 5000;
+    constexpr std::int64_t block = 5;
+    StreamRequest request;
+    SLATE_REQUIRE(!request.active(start));
+    request.renew(start);
+    SLATE_REQUIRE(request.active(start + StreamRequest::lifetimeMs - 1));
+    SLATE_REQUIRE(!request.active(start + StreamRequest::lifetimeMs));
+    request.renew(start + block);
+    SLATE_REQUIRE(request.active(start + StreamRequest::lifetimeMs));
+    request.clear();
+    SLATE_REQUIRE(!request.active(start + block));
+}

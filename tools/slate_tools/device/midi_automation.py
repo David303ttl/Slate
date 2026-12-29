@@ -2,12 +2,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Send ordinary MIDI edits using the generated controller map."""
 from slate_tools.common.files import read_json, sha256_file
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import MIDI_MAP, ROOT
 from slate_tools.device.diagnostic_protocol import DATA_BITS, DATA_MASK
 from slate_tools.generation.shared_contracts import midi_wire_definition
 from slate_tools.generation.wavetable_format import FORMAT as WAVETABLE_FORMAT
 
-MIDI_MAP_PATH = ROOT / 'firmware/generated/parameters/midi_map.json'
 CONTROL_CHANGE = 0xb0
 PARAMETER_CC = midi_wire_definition()['parameter_controllers']
 SOUND_VARIANTS = (
@@ -47,11 +46,11 @@ INDEXED_VARIANTS = (
 
 
 def automation_map():
-    return read_json(MIDI_MAP_PATH)
+    return read_json(MIDI_MAP)
 
 
 def automation_map_identity():
-    return dict(path=MIDI_MAP_PATH.relative_to(ROOT).as_posix(), sha256=sha256_file(MIDI_MAP_PATH))
+    return dict(path=MIDI_MAP.relative_to(ROOT).as_posix(), sha256=sha256_file(MIDI_MAP))
 
 
 def bank_cc_messages(mapping, parameter, channel, bank):

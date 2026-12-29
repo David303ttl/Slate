@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Host execution of the production installed-image admission and hashing code."""
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 import hashlib
 from pathlib import Path
 import struct
@@ -15,7 +15,7 @@ def run(*, directory: Path | None = None):
     directory.mkdir(parents=True, exist_ok=True)
     from slate_tools.checks.host_tests import build_targets
     build_targets('image_admission')
-    executable = ROOT / 'build/host-tests' / ('image_admission' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('image_admission' + toolchain.host_executable_suffix())
     fixture=directory/'fixture.bin';checks=0
     def call(data,mode='admit',argument=None):
         nonlocal checks

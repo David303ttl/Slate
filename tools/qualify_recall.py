@@ -10,10 +10,11 @@ import time
 if not sys.flags.isolated or not sys.flags.no_site:
     raise SystemExit('Run with the pinned Python: python -I -S tools/qualify_recall.py')
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from slate_tools.common.files import read_json
+from slate_tools.common.paths import MIDI_MAP, ROOT
 from slate_tools.device.public_sysex import Client, PATTERN_KINDS, WIRE
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument, require_din_port
 from slate_tools.device.sequencer_campaign import PublicParameterEditor
 from slate_tools.device.windows_midi import MidiPort, POLL_SECONDS
 from slate_tools.generation.parameter_validation import ENGINE_NAMES, SINGLE_INSTANCE_ENGINES
@@ -44,7 +45,7 @@ class SettingsEditor(PublicParameterEditor):
     """Adds the USB-only public scalars: they have no NRPN route and are addressed by scope."""
 
     def __init__(self, client):
-        super().__init__(client, read_json(ROOT / 'firmware/generated/parameters/midi_map.json'), inputs()[0])
+        super().__init__(client, read_json(MIDI_MAP), inputs()[0])
         scalars = read_json(ROOT / 'firmware/generated/midi/editor_catalog.json')['device_parameters']
         self.scopes = {row['name']: row['scope'] for row in scalars}
         self.routes.update({row['name']: dict(address=row['address'], span=1) for row in scalars})
@@ -245,7 +246,7 @@ def run(arguments):
     with ExitStack() as stack:
         incoming = stack.enter_context(MidiPort(arguments.usb_port, incoming=True))
         usb = stack.enter_context(MidiPort(arguments.usb_port))
-        din = stack.enter_context(MidiPort(arguments.din_port))
+        din = stack.enter_context(MidiPort(require_din_port(arguments.din_port)))
         client = Client(incoming, usb)
         client.verify_identity()
         require_saved_sounds(client.live_status())
@@ -279,6 +280,6 @@ def run(arguments):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--usb-port', default='Slate')
-    parser.add_argument('--din-port', default='HDSP9632 Midi')
+    parser.add_argument('--usb-port', default=APPLICATION_PORT)
+    add_din_port_argument(parser)
     run(parser.parse_args())

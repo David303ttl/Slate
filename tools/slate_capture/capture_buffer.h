@@ -27,6 +27,7 @@ public:
     static constexpr std::size_t capacityFrames = 8192;
     static constexpr std::size_t sincTaps = 24;
     static constexpr std::size_t marginFrames = 2 * usbPacketFrames;
+    static constexpr std::size_t toleratedExcessFrames = capacityFrames / 4;
     static constexpr std::uint64_t disconnected = std::numeric_limits<std::uint64_t>::max();
 
     static constexpr std::size_t targetFor(std::size_t packetFrames, std::size_t blockFrames) noexcept {
@@ -57,14 +58,16 @@ public:
         const auto write = write_.load(std::memory_order_relaxed);
         const auto read = read_.load(std::memory_order_acquire);
         const auto accepted = std::min<std::size_t>(frames, capacityFrames - (write - read));
-        constexpr float pcmScale = 1.0f / 32768.0f;
+        constexpr float pcmScale = 1.0f / static_cast<float>(1u << (sampleBits - 1));
         for (std::size_t i = 0; i < accepted; ++i) {
             samples_[(write + i) & frameMask] = {
                 pcm[channelCount * i] * pcmScale, pcm[channelCount * i + 1] * pcmScale};
         }
         write_.store(write + accepted, std::memory_order_release);
-        if (accepted != frames)
+        const bool isFull = accepted != frames;
+        if (isFull && !wasFull_)
             countError();
+        wasFull_ = isFull;
     }
 
     std::size_t render(std::uint64_t streamStart, float* left, float* right,
@@ -115,6 +118,11 @@ private:
         if (!primed_) {
             if (write - read < target)
                 return 0;
+            read = write - target;
+            primed_ = true;
+        } else if (write - read > target + toleratedExcessFrames) {
+            countError();
+            resetReader();
             read = write - target;
             primed_ = true;
         }
@@ -221,6 +229,7 @@ private:
     float ageMinimum_ = std::numeric_limits<float>::max();
     float ageMaximum_ = std::numeric_limits<float>::lowest();
     std::size_t windowFrames_ = 0;
+    bool wasFull_ = false;
     std::uint64_t streamStart_ = disconnected;
     bool primed_ = false;
     float fraction_ = 0.0f;

@@ -6,12 +6,14 @@ from pathlib import Path
 from slate_tools.common.files import read_json
 from slate_tools.common.generated_artifacts import synchronize
 from slate_tools.common.licensing import licensed_artifacts
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import PRESET_LIMITS, ROOT, USB_DEFINITION as USB_DEFINITION_PATH
 from slate_tools.generation import wire_layouts
 
 DIRECTORY = Path('firmware/generated/common')
 DISPLAY_DEFINITION = Path('definitions/platform/display.json')
 MIDI_DEFINITION = Path('definitions/midi/wire.json')
+USB_DEFINITION = USB_DEFINITION_PATH.relative_to(ROOT)
+USB_NAME_CHARACTERS = 126
 LOCKED_DISPLAY_COLUMNS = 20
 LOCKED_DISPLAY_ROWS = 4
 LOCKED_MIDI_DATA_BITS = 7
@@ -38,6 +40,29 @@ def display_geometry(root=ROOT):
             or (data['columns'], data['rows']) != (LOCKED_DISPLAY_COLUMNS, LOCKED_DISPLAY_ROWS)):
         raise ValueError('display geometry schema/dimensions')
     return data['columns'], data['rows']
+
+
+def usb_names(root=ROOT):
+    data = read_json(root / USB_DEFINITION)
+    names = {key: value for key, value in data.items() if key != 'schema'}
+    if data.get('schema') != 1 or set(names) != {'product_name', 'editor_cable_name'}:
+        raise ValueError('USB names schema/fields')
+    for key, name in names.items():
+        if (type(name) is not str or not 0 < len(name) <= USB_NAME_CHARACTERS or not name.isascii()
+                or not name.isprintable() or set(name) & set('"\'\\')):
+            raise ValueError(f'USB {key} must be printable ASCII without quotes or backslashes')
+    return names
+
+
+def usb_names_header(names):
+    lines = ['/* Generated from definitions/platform/usb.json. Do not edit. */',
+             '#ifndef SLATE_GENERATED_USB_NAMES_H', '#define SLATE_GENERATED_USB_NAMES_H', '#include <stdint.h>']
+    for key, name in names.items():
+        symbol = f'SLATE_USB_{key.upper()}'
+        encoded = ','.join(f"'{character}',0" for character in name)
+        lines += [f'#define {symbol} "{name}"', f'#define {symbol}_UTF16LE {encoded}',
+                  f'#define {symbol}_UTF16LE_BYTES UINT32_C({len(name.encode("utf-16-le"))})']
+    return '\n'.join([*lines, '#endif', ''])
 
 
 def midi_wire_definition(root=ROOT):
@@ -111,7 +136,7 @@ def public_sysex_definition(root=ROOT, limits=None):
     if transfer_sources != {'program': 'program_portable_max_bytes', 'pattern': 'pattern_portable_max_bytes'}:
         raise ValueError('public SysEx transfer bounds')
     if limits is None:
-        limits = read_json(root / Path('firmware/generated/parameters/preset_limits.json'))
+        limits = read_json(root / PRESET_LIMITS.relative_to(ROOT))
     if any(type(limits.get(source)) is not int or limits[source] <= 0 for source in transfer_sources.values()):
         raise ValueError('public SysEx transfer bound source')
     data['transfer_max_bytes'] = {kind: limits[source] for kind, source in transfer_sources.items()}
@@ -402,6 +427,7 @@ def render(root=ROOT):
     public.extend(['}', '#endif', ''])
     return licensed_artifacts({DIRECTORY / 'display_geometry.h': geometry.encode(),
                                DIRECTORY / 'midi_wire.h': wire.encode(),
+                               DIRECTORY / 'usb_names.h': usb_names_header(usb_names(root)).encode(),
                                DIRECTORY / 'public_sysex_format.h': '\n'.join(public).encode()})
 
 

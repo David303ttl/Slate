@@ -390,6 +390,14 @@ def run():
             checks += 1
     for contaminated in (b"C:/Users/operator/Slate", b"C:\\Users\\operator\\Slate", b"PreenFM2 firmware", b"/home/operator/Slate"):
         reject(lambda: sanitization.require_clean_binary(contaminated), "artifact contains")
+    with tempfile.TemporaryDirectory(prefix="slate-bundle-") as directory:
+        bundle = Path(directory)
+        (bundle / "module.bin").write_bytes(b"\0Slate Capture.pdb\0https://slate.example/")
+        sanitization.require_clean_bundle(bundle)
+        for spelling in (str(ROOT), ROOT.as_posix(), str(ROOT).upper()):
+            for encoding in ("utf-8", "utf-16-le"):
+                (bundle / "module.bin").write_bytes(b"\0" + spelling.encode(encoding))
+                reject(lambda: sanitization.require_clean_bundle(bundle), "host path")
     clean = sanitization.root_relative_map("LOAD " + (ROOT / "firmware/application/entry.cpp").as_posix())
     assert clean == "LOAD ./firmware/application/entry.cpp"
     checks += 1

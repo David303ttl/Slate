@@ -4,7 +4,7 @@
 
 from slate_tools.build import compile_commands
 from slate_tools.build import production, toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 from slate_tools.common.files import write_json
 import json
 import os
@@ -839,7 +839,7 @@ def run():
     checks = test_configuration_options()
     from slate_tools.checks.host_tests import build_targets
     build_targets("section_memory")
-    executable = ROOT / "build" / "host-tests" / ("section_memory" + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ("section_memory" + toolchain.host_executable_suffix())
     toolchain.run([executable])
     expected_vectors = expected_vector_order()
     verify_vector_order(["__slate_stack_top__", "Reset_Handler", *p.vector_bindings()], expected_vectors)

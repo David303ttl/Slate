@@ -5,7 +5,7 @@ import struct
 import re
 
 from slate_tools.common.files import read_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import MEMORY_LAYOUT, ROOT
 
 FORMAT = read_json(ROOT / "firmware/generated/diagnostics/diagnostic_format.json")
 SNAPSHOT_VERSION = FORMAT["constants"]["snapshot_version"]
@@ -35,7 +35,7 @@ USB_TIMING_FIELDS = tuple(FORMAT['usb_timing_fields'])
 USB_TIMING_WIRE = struct.Struct('<' + 'I' * len(USB_TIMING_FIELDS))
 SCOPES = ("dac", "producer", "foreground")
 APPLICATION_STACK_BYTES = next(row["size_bytes"] for row in
-    read_json(ROOT / "firmware/generated/target/memory_layout.json")["stacks"]
+    read_json(MEMORY_LAYOUT)["stacks"]
     if row["image_name"] == "application")
 NOMINAL_ERRORS = (
     "underrun_frames", "underrun_episodes", "audio_faults",

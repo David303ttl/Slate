@@ -15,6 +15,7 @@ if not sys.flags.isolated or not sys.flags.no_site:
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from slate_tools.device.parameter_controls import set_value
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument, require_din_port
 from measure_linear import PerformanceControls
 from slate_tools.images import artifacts
 from slate_tools.common.files import write_json
@@ -427,7 +428,7 @@ def run(args):
         with ExitStack() as stack:
             incoming = stack.enter_context(MidiPort(args.usb_port, incoming=True))
             usb = stack.enter_context(MidiPort(args.usb_port))
-            din = stack.enter_context(MidiPort(args.din_port))
+            din = stack.enter_context(MidiPort(require_din_port(args.din_port)))
             capture = Capture(incoming, usb)
             client = public_sysex.Client(incoming, usb)
             client.verify_identity()
@@ -451,7 +452,7 @@ def run(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--usb-port', default='Slate')
-    parser.add_argument('--din-port', default='HDSP9632 Midi')
+    parser.add_argument('--usb-port', default=APPLICATION_PORT)
+    add_din_port_argument(parser)
     parser.add_argument('--output', type=Path, required=True)
     run(parser.parse_args())

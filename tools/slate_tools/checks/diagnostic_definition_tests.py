@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Generated diagnostic binding, status layout validation and wire agreement checks."""
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, PRESET_LIMITS, ROOT
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -83,11 +83,12 @@ def run():
     capture_phase_sequence()
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
-        for definition in (shared_contracts.DISPLAY_DEFINITION, shared_contracts.MIDI_DEFINITION):
+        for definition in (shared_contracts.DISPLAY_DEFINITION, shared_contracts.MIDI_DEFINITION,
+                           shared_contracts.USB_DEFINITION):
             path = root / definition
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((ROOT / definition).read_bytes())
-        limits = Path('firmware/generated/parameters/preset_limits.json')
+        limits = PRESET_LIMITS.relative_to(ROOT)
         (root / limits).parent.mkdir(parents=True, exist_ok=True)
         (root / limits).write_bytes((ROOT / limits).read_bytes())
         parameters = Path('definitions/parameters/parameters.json')
@@ -99,6 +100,9 @@ def run():
              ({'columns': 0}, {'columns': True}, {'rows': 2}, {'schema': True}, {'extra': 1})),
             (shared_contracts.MIDI_DEFINITION, shared_contracts.midi_data_bits,
              ({'data_bits': 8}, {'data_bits': True}, {'schema': 2}, {'extra': 1})),
+            (shared_contracts.USB_DEFINITION, shared_contracts.usb_names,
+             ({'product_name': ''}, {'product_name': 'Sl\u00e4te'}, {'product_name': 'A"B'}, {'editor_cable_name': 1},
+              {'product_name': 'S' * (shared_contracts.USB_NAME_CHARACTERS + 1)}, {'schema': 2}, {'extra': 'x'})),
         ):
             path = root / definition
             original = read_json(path)
@@ -271,7 +275,7 @@ int main() {
  std::puts("");
 }
 '''
-    path = ROOT / 'build/host-tests/diagnostic_definition_bindings.cpp'
+    path = HOST_TESTS / 'diagnostic_definition_bindings.cpp'
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.is_file() or path.read_text(encoding='utf-8') != source:
         path.write_text(source, encoding='utf-8', newline='\n')

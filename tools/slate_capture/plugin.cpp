@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstring>
 #include <iterator>
+#include <string>
 
 #if defined(_WIN32)
 extern HINSTANCE ghInst;
@@ -29,7 +30,7 @@ namespace {
 using namespace Steinberg;
 using namespace Steinberg::Vst;
 
-constexpr FIDString pluginName = "Slate Capture";
+constexpr FIDString pluginName = SLATE_CAPTURE_NAME;
 constexpr ParamID gainId = 0;
 constexpr ParamID connectedId = 1;
 constexpr ParamID errorsId = 2;
@@ -101,21 +102,17 @@ public:
     }
 
     tresult PLUGIN_API setActive(TBool active) override {
-        if (active && supportedRate()) {
+        if (active && supportedRate())
             capture_.start();
-            capture_.request(true);
-        }
-        if (!active) {
-            capture_.setConsuming(false);
-            capture_.stop();
-        }
+        else
+            capture_.request(false);
         return kResultOk;
     }
 
     tresult PLUGIN_API setProcessing(TBool processing) override {
-        capture_.setConsuming(processing != 0);
         resetReader_ = true;
         if (!processing) {
+            capture_.request(false);
             leftPeak_.store(0.0f, std::memory_order_relaxed);
             rightPeak_.store(0.0f, std::memory_order_relaxed);
         }
@@ -146,9 +143,7 @@ public:
         }
 
         const bool live = supportedRate() && data.processMode == kRealtime;
-        if (live)
-            capture_.request(true);
-        capture_.setConsuming(live);
+        capture_.request(live);
         const auto frames = static_cast<std::size_t>(data.numSamples);
         const auto gain = normalizedGain();
         if (gain != lastGain_) {
@@ -364,10 +359,13 @@ private:
     }
 
     const wchar_t* statusText() const {
+        static const auto rateText = std::to_wstring(sampleRateHz / 1000) + L" kHz";
+        static const auto wrongRateText = L"Set the DAW audio device to " + rateText;
+        static const auto connectedText = L"Slate connected · " + rateText + L" / " + std::to_wstring(sampleBits) + L"-bit";
         if (!effect_->supportedRate())
-            return L"Set the DAW audio device to 48 kHz";
+            return wrongRateText.c_str();
         switch (effect_->status()) {
-        case Capture::Status::connected: return L"Slate connected · 48 kHz / 16-bit";
+        case Capture::Status::connected: return connectedText.c_str();
         case Capture::Status::busy: return L"Slate is in use by another instance";
         case Capture::Status::ambiguous: return L"Multiple Slate USB inputs found";
         case Capture::Status::unavailable: return L"Slate USB input unavailable";
@@ -421,10 +419,6 @@ IPlugView* PLUGIN_API Effect::createView(FIDString) {
 
 using namespace Steinberg;
 using namespace Steinberg::Vst;
-
-#ifndef SLATE_CAPTURE_VERSION
-#define SLATE_CAPTURE_VERSION "0.1.1"
-#endif
 
 BEGIN_FACTORY("David303ttl", "", "", PFactoryInfo::kUnicode)
 DEF_CLASS2(INLINE_UID(0x15CC70FA, 0x820145E1, 0xB173B9A5, 0x4F39A19E),

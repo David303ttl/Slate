@@ -5,7 +5,7 @@
 from pathlib import Path
 import traceback
 
-from slate_tools.common.paths import MEMORY_LAYOUT, ROOT
+from slate_tools.common.paths import MEMORY_LAYOUT, PRESET_LIMITS, ROOT, USB_DEFINITION
 
 ICON_PNG = Path("tools/slate_tools/manager/slate_manager.png")
 ICON_ICO = Path("tools/slate_tools/manager/slate_manager.ico")
@@ -22,7 +22,8 @@ RUNTIME_DEFINITIONS = tuple(Path(path) for path in (
     "definitions/parameters/nrpn_layout.json",
     "definitions/parameters/parameters.json",
     "definitions/wavetables/format.json",
-    "firmware/generated/parameters/preset_limits.json",
+    PRESET_LIMITS.relative_to(ROOT).as_posix(),
+    USB_DEFINITION.relative_to(ROOT).as_posix(),
     MEMORY_LAYOUT.relative_to(ROOT).as_posix(),
     ICON_PNG.as_posix(),
     ICON_ICO.as_posix(),

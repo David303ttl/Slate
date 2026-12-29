@@ -15,9 +15,11 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from slate_tools.common.files import read_json, write_json
+from slate_tools.common.paths import ROOT
+from slate_tools.device.midi_transport import APPLICATION_PORT
+from slate_tools.device.reaper_capture import add_reaper_audio_argument
 from slate_tools.device import filter_gain
 
-ROOT = Path(__file__).resolve().parent.parent
 RUNNER = ROOT / "tools/qualify_sequencer_reaper.py"
 LIVE_RUN_LIMIT_SECONDS = 300
 LIVE_CASE_OVERHEAD_SECONDS = 10
@@ -34,7 +36,7 @@ def windows():
 
 def run_runner(arguments, output, *mode, dfu_exit=None):
     command = [sys.executable, "-I", "-S", str(RUNNER), *mode, "--output", str(output),
-               "--usb-port", arguments.usb_port]
+               "--usb-port", arguments.usb_port, "--audio", arguments.audio]
     if dfu_exit is not None:
         command += ["--dfu-exit", str(dfu_exit)]
     print(" ".join(command[3:]), flush=True)
@@ -91,7 +93,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="new directory for windows, reports and WAVs")
     parser.add_argument("--dfu-exit", type=Path, help="reuse this Timing DFU exit session instead of programming")
-    parser.add_argument("--usb-port", default="Slate")
+    parser.add_argument("--usb-port", default=APPLICATION_PORT)
+    add_reaper_audio_argument(parser)
     parser.add_argument("--load", action="store_true",
                         help="also run output controls and dual-timbre filter load (each up to 300 s)")
     parser.add_argument("--list", action="store_true", help="print the windows and planned seconds, then exit")

@@ -6,7 +6,7 @@ from array import array
 from pathlib import Path
 
 from slate_tools.build import toolchain
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HOST_TESTS, ROOT
 
 Q14_SCALE = 1 << 14
 WORK_DIRECTORY = ROOT / "build/waveform-tests"
@@ -30,7 +30,7 @@ class Signals:
     def __init__(self, scratch):
         from slate_tools.checks.host_tests import build_targets
         build_targets("waveform_signals")
-        self.executable = ROOT / "build/host-tests" / ("waveform_signals" + toolchain.host_executable_suffix())
+        self.executable = HOST_TESTS / ("waveform_signals" + toolchain.host_executable_suffix())
         self.scratch = Path(scratch)
 
     def _render(self, mode, output, *inputs):

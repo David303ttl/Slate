@@ -11,11 +11,12 @@ import select
 import sys
 import time
 
+from slate_tools.device.midi_transport import APPLICATION_PORT
+
 BUFFER_BYTES = 256
 TRANSFER_TIMEOUT_SECONDS = 3
 POLL_SECONDS = 0.002
 SHORT_CAPTURE_LIMIT = 4096
-APPLICATION_PORT = "Slate"
 ENUMERATION_TIMEOUT_SECONDS = 30.0
 ENUMERATION_POLL_SECONDS = 0.25
 PROC_ASOUND_ROOT = Path("/proc/asound")

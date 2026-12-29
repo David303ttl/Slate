@@ -48,6 +48,19 @@ def _path_spellings(path):
     return values
 
 
+def require_clean_bundle(bundle):
+    """Reject the checkout or home directory in any file of a published plug-in bundle."""
+    needles = {spelling.lower().encode(encoding) for path in (ROOT, Path.home()) for spelling in _path_spellings(path)
+               for encoding in ("utf-8", "utf-16-le")}
+    files = [path for path in bundle.rglob("*") if path.is_file()]
+    if not files:
+        raise RuntimeError(f"published plug-in bundle is empty: {bundle.name}")
+    for path in files:
+        data = path.read_bytes().lower()
+        if any(needle in data for needle in needles):
+            raise RuntimeError(f"published plug-in contains a host path: {path.relative_to(bundle.parent)}")
+
+
 def root_relative_map(text):
     roots = [(ROOT, ".")]
     compiler = os.environ.get("SLATE_ARM_GXX")

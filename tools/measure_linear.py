@@ -16,8 +16,9 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from slate_tools.device.parameter_controls import set_value
+from slate_tools.device.midi_transport import APPLICATION_PORT, add_din_port_argument, require_din_port
 from slate_tools.common.files import JsonlEvidence, read_json
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS, ROOT
 from slate_tools.generation import fm_algorithms
 from slate_tools.generation.parameter_validation import ENGINE_NAMES, SINGLE_INSTANCE_ENGINES, compatible_engines
 from slate_tools.images import artifacts, wavetable_bank
@@ -1374,7 +1375,7 @@ def run(arguments, window_runner=capture_window):
     commands.require_verification(profile='timing')
     identity = artifacts.inspection('application', timing=True)['developer_image']
     memory = profile_report.resources()
-    directory = ROOT / 'build/hardware' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    directory = HARDWARE_SESSIONS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
                                            + '-linear-' + uuid.uuid4().hex)
     directory.mkdir(parents=True)
     sequencer_run = getattr(arguments, 'sequencer_cases', None) is not None
@@ -1473,7 +1474,7 @@ def run(arguments, window_runner=capture_window):
     with preserve_evidence(result, save, finish), ExitStack() as stack:
         incoming = stack.enter_context(MidiPort(arguments.midi_port, incoming=True))
         ports = {key: stack.enter_context(MidiPort(name))
-                 for key, name in (('usb', arguments.midi_port), ('din', arguments.din_port))}
+                 for key, name in (('usb', arguments.midi_port), ('din', require_din_port(arguments.din_port)))}
         capture = Capture(incoming, ports['usb'])
         check_identity(capture.read(protocol.PROFILE_STATUS), identity)
         health_start = capture.read()
@@ -1695,8 +1696,8 @@ def run(arguments, window_runner=capture_window):
 
 def workload_parser():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--midi-port', default='Slate')
-    parser.add_argument('--din-port', default='HDSP9632 Midi')
+    parser.add_argument('--midi-port', default=APPLICATION_PORT)
+    add_din_port_argument(parser)
     parser.add_argument('--engines', choices=ENGINE_MIXES + KICK_MIXES, default=ENGINE_MIXES[0])
     parser.add_argument('--rates', choices=RATES, nargs='+', default=list(RATES))
     parser.add_argument('--cases', choices=CASES, nargs='+', default=CASES)

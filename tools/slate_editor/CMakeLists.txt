@@ -139,6 +139,8 @@ target_compile_options(slate_editor_vst3 PRIVATE ${SLATE_EDITOR_WARN_FLAGS})
 if(WIN32)
     target_compile_definitions(slate_editor_vst3 PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
     target_link_libraries(slate_editor_vst3 PRIVATE sdk slate_editor_ui d3d11 dxgi dwmapi)
+    # The published binary names its symbol file without the checkout path.
+    target_link_options(slate_editor_vst3 PRIVATE "/PDBALTPATH:$<TARGET_PDB_FILE_NAME:slate_editor_vst3>")
 else()
     target_link_libraries(slate_editor_vst3 PRIVATE sdk slate_editor_ui X11::X11 OpenGL::GL)
 endif()

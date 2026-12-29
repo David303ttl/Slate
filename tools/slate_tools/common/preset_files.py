@@ -9,7 +9,7 @@ import struct
 from zlib import crc32
 
 from slate_tools.common.files import read_json, write_bytes
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import PRESET_LIMITS
 
 SECTOR_BYTES = 512
 LENGTH_OFFSET = 12
@@ -19,7 +19,7 @@ LOCAL_HEADER = struct.Struct("<4sHBBHHII")
 CRC_OFFSET = LOCAL_HEADER.size - struct.calcsize("<I")
 @cache
 def local_limits():
-    return read_json(ROOT / 'firmware/generated/parameters/preset_limits.json')
+    return read_json(PRESET_LIMITS)
 
 
 @cache

@@ -8,7 +8,7 @@ import time
 import uuid
 
 from slate_tools.common.files import JsonlEvidence
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS
 from slate_tools.device import diagnostic_protocol as protocol
 from slate_tools.device import diagnostic_snapshot as snapshot
 from slate_tools.device import profile_snapshot, profile_report
@@ -350,7 +350,7 @@ def run(midi_port, din_port):
         raise RuntimeError("runtime MIDI capture currently requires Windows WinMM")
     from slate_tools.device import commands
     commands.require_verification(profile='timing')
-    directory = ROOT / "build/hardware" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex)
+    directory = HARDWARE_SESSIONS / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex)
     directory.mkdir(parents=True, exist_ok=False)
     result = dict(usb_port=midi_port, din_port=din_port, snapshots={}, phase_snapshots={}, checks={}, passed=False,
                   expected_image_verification=commands.verification_receipt(profile='timing'))

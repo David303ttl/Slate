@@ -10,16 +10,15 @@ if not sys.flags.isolated or not sys.flags.no_site:
     raise SystemExit('Run with the pinned Python: python -I -S tools/profile_scopes.py')
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS
 
-HARDWARE = ROOT / 'build' / 'hardware'
 OBSERVATIONS = '*-observations.jsonl'
 
 
 def newest_measurement():
-    candidates = sorted(path.parent for path in HARDWARE.glob(f'*/{OBSERVATIONS}'))
+    candidates = sorted(path.parent for path in HARDWARE_SESSIONS.glob(f'*/{OBSERVATIONS}'))
     if not candidates:
-        raise SystemExit(f'no measurement observations under {HARDWARE}')
+        raise SystemExit(f'no measurement observations under {HARDWARE_SESSIONS}')
     return candidates[-1]
 
 

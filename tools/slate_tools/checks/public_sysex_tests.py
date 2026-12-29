@@ -11,7 +11,7 @@ import tempfile
 
 from slate_tools.build import toolchain
 from slate_tools.checks import parameter_surface_checks
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import PRESET_LIMITS, ROOT
 from slate_tools.device import public_sysex as sysex
 from slate_tools.device.public_sysex import Client, COMMANDS, LAYOUTS, TARGETS, WIRE, decode, frame, pack, unpack
 from slate_tools.generation import editor_catalog, parameters, shared_contracts, wire_layouts
@@ -275,7 +275,7 @@ def catalog_vectors():
     assert len(embedded) == 32 and embedded == editor_catalog.generated_digest()
     assert catalog['wire']['chunk_bytes'] == 188 and catalog['wire']['max_body_bytes'] == 192
     # Per-kind portable Pattern maxima and the Program maximum bound every SLPO transfer.
-    limits = json.loads((ROOT / 'firmware/generated/parameters/preset_limits.json').read_text(encoding='utf-8'))
+    limits = json.loads(PRESET_LIMITS.read_text(encoding='utf-8'))
     assert catalog['program_categories'] == limits['program_categories']
     kinds = {kind['key']: kind['portable_max_bytes'] for kind in catalog['pattern_kinds']}
     assert kinds == {kind['key']: kind['portable_max_bytes'] for kind in limits['pattern_kinds']}
@@ -318,7 +318,7 @@ def definition_rejections():
         root = Path(directory)
         for relative in (shared_contracts.MIDI_DEFINITION, Path('definitions/parameters/parameters.json'),
                          Path('definitions/platform/display.json'),
-                         Path('firmware/generated/parameters/preset_limits.json')):
+                         PRESET_LIMITS.relative_to(ROOT)):
             (root / relative).parent.mkdir(parents=True, exist_ok=True)
             (root / relative).write_bytes((ROOT / relative).read_bytes())
         assert shared_contracts.public_sysex_definition(root)['chunk_bytes'] == 188

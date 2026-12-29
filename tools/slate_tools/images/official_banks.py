@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from slate_tools.build import host, toolchain
 from slate_tools.common import preset_files
 from slate_tools.common.files import read_json
-from slate_tools.common.paths import PROGRAM_BANK_PACKAGE, ROOT
+from slate_tools.common.paths import HOST_TESTS, PROGRAM_BANK_PACKAGE, ROOT
 from slate_tools.images import pattern_bank, program_bank, project_files, wavetable_author, wavetable_bank
 
 CATALOG = ROOT / 'definitions/presets/official_banks.json'
@@ -110,7 +110,7 @@ def run(*, generate=False):
     official = catalog()
     _check_inventory(official, generate=generate)
     host.build_targets('program_bank_reader')
-    executable = ROOT / 'build/host-tests' / ('program_bank_reader' + toolchain.host_executable_suffix())
+    executable = HOST_TESTS / ('program_bank_reader' + toolchain.host_executable_suffix())
     with TemporaryDirectory(prefix='slate-official-banks-') as temporary:
         work = Path(temporary)
         previous, heard, staged, references = [], {}, {}, {}

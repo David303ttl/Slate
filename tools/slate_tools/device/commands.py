@@ -11,7 +11,7 @@ import uuid
 import platform
 
 from slate_tools.build import production
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS, ROOT
 from slate_tools.command_contract import (
     ARG_HARDWARE_BOOT,
     ARG_SESSION,
@@ -39,7 +39,7 @@ PREVIEW_TASKS = DEVICE_PREVIEW_TASKS
 SESSION_TIMEOUT_SECONDS = 900
 GIT_TIMEOUT_SECONDS = 10
 SESSION_TIMESTAMP_FORMAT = "%Y%m%dT%H%M%SZ"
-EVIDENCE_DIRECTORY = ROOT / "build" / "hardware"
+EVIDENCE_DIRECTORY = HARDWARE_SESSIONS
 
 
 def verification_receipt(profile="normal"):

@@ -6,6 +6,7 @@ import json
 import struct
 from pathlib import Path
 from slate_tools.common.licensing import licensed_artifacts
+from slate_tools.common.paths import MIDI_MAP, PRESET_LIMITS, ROOT
 from slate_tools.generation import editor_catalog, preset_bindings, randomize_metadata, shared_contracts
 from slate_tools.generation.wavetable_format import FORMAT
 from slate_tools.generation.parameter_validation import (symbol, require, ENGINE_NAMES, ENGINE_MASKS, MIDI_CC_COUNT, GENERATED_FLOAT_DECIMAL_DIGITS,
@@ -22,7 +23,7 @@ from slate_tools.generation.parameter_validation import (symbol, require, ENGINE
                                   MIDI_NRPN_ADDRESS_RADIX)
 
 DIRECTORY = Path('firmware/generated/parameters')
-MIDI_MAP_PATH = DIRECTORY / 'midi_map.json'
+MIDI_MAP_PATH = MIDI_MAP.relative_to(ROOT)
 REFERENCE_DIRECTORY = Path('docs/generated/parameters')
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 
@@ -832,6 +833,6 @@ def render(definition, allocations):
         artifacts[DIRECTORY / 'preset_bindings.h'] = (
             template.replace('@SCALAR_CODEC@', codec_enum).replace('@BINDINGS@', header).encode('utf-8')
         )
-        artifacts[DIRECTORY / 'preset_limits.json'] = (json.dumps(local_limits, indent=2) + '\n').encode('utf-8')
+        artifacts[PRESET_LIMITS.relative_to(ROOT)] = (json.dumps(local_limits, indent=2) + '\n').encode('utf-8')
         artifacts.update(editor_catalog.render(definition, allocations, mapping, local_limits))
     return licensed_artifacts(artifacts)

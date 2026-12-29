@@ -11,16 +11,15 @@ if not sys.flags.isolated or not sys.flags.no_site:
     raise SystemExit('Run with the pinned Python: python -I -S tools/flash_guarded.py')
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from slate_tools.common.paths import ROOT
+from slate_tools.common.paths import HARDWARE_SESSIONS, ROOT
 
-HARDWARE = ROOT / 'build' / 'hardware'
 DEVICE_SESSION = re.compile(r'^\d{8}T\d{6}Z-[0-9a-f]{32}$')
 PROFILES = ('normal', 'timing')
 
 
 def sessions():
-    return {path.name for path in HARDWARE.glob('*') if path.is_dir() and DEVICE_SESSION.match(path.name)} \
-        if HARDWARE.is_dir() else set()
+    return {path.name for path in HARDWARE_SESSIONS.glob('*') if path.is_dir() and DEVICE_SESSION.match(path.name)} \
+        if HARDWARE_SESSIONS.is_dir() else set()
 
 
 def run(*arguments):
